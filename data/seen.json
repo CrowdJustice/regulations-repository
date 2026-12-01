@@ -4136,6 +4136,13 @@
     "source": "sra-news",
     "hash": "360956c036252ace"
   },
+  "https://www.sra.org.uk/news/news/releases/corporate-strategy-consultation": {
+    "decision": "ignored",
+    "reason": "This is a consultation on the SRA's own corporate strategy and priorities; it proposes no new rule, guidance or requirement on how law firms must operate.",
+    "date": "2026-12-01",
+    "source": "sra-news",
+    "hash": "f3c920fe1d4605c7"
+  },
   "https://www.sra.org.uk/news/news/releases/data-2026": {
     "decision": "ignored",
     "reason": "The item gives statistics on misconduct reports and investigations and sets no new rule, proposal, decision or guidance for firms.",
@@ -4373,6 +4380,13 @@
     "date": "2026-11-20",
     "source": "sra-consultations",
     "hash": "c91d9318ea15906c"
+  },
+  "https://www.sra.org.uk/sra/consultations/consultation-listing/corporate-strategy-2027-30/?s=o": {
+    "decision": "ignored",
+    "reason": "This consultation is on the SRA's own corporate strategy and priorities for 2027-30; it proposes no concrete rule or guidance that changes how law firms must operate.",
+    "date": "2026-12-01",
+    "source": "sra-consultations",
+    "hash": "b11f20ab13ac790f"
   },
   "https://www.sra.org.uk/sra/consultations/consultation-listing/first-tier-complaints/?s=c": {
     "decision": "ignored",
