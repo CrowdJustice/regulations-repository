@@ -302,17 +302,21 @@
       '<div class="main"><h3>' + esc(a.title) + '</h3><p>' + esc(a.detail) + src + '</p>' + (gone ? '<span class="result">Removed from the page.</span>' : '') + '</div>' +
       '<div class="acts">' + actions(a.key, buttons) + '</div></div>';
   }
+  /* Two views. The main one is short: what is waiting for a decision, then what was published. Ignored pages are a click away. */
   function renderActivity() {
-    var all = activity();
-    var match = { all: function () { return true; }, needs: function (a) { return a.kind === 'needs'; }, published: function (a) { return a.kind === 'new' || a.kind === 'updated' || a.kind === 'inforce'; }, ignored: function (a) { return a.kind === 'ignored'; }, problem: function (a) { return a.kind === 'problem'; } };
-    var chips = [['all', 'All'], ['needs', 'Needs you'], ['published', 'Published'], ['ignored', 'Ignored'], ['problem', 'Problems']];
-    var list = all.filter(function (a) { return state.filter === 'all' || (a.kind !== 'quiet' && match[state.filter](a)); });
+    var all = activity().filter(function (a) { return a.kind !== 'quiet'; });
+    var ignored = all.filter(function (a) { return a.kind === 'ignored'; });
+    var needs = all.filter(function (a) { return a.kind === 'needs'; });
+    var showIgnored = state.filter === 'ignored';
+    var list = showIgnored ? ignored : all.filter(function (a) { return a.kind !== 'ignored' && a.kind !== 'needs'; });
+    var chips = [['all', 'What happened'], ['ignored', 'Ignored pages ' + ignored.length]];
     var html = '<div class="bar"><div class="chips" role="group" aria-label="Show">' + chips.map(function (c) {
-      var n = c[0] === 'all' ? '' : ' ' + all.filter(function (a) { return a.kind !== 'quiet' && match[c[0]](a); }).length;
-      return '<button type="button" class="chip" data-filter="' + c[0] + '" aria-pressed="' + (state.filter === c[0]) + '">' + c[1] + n + '</button>';
+      return '<button type="button" class="chip" data-filter="' + c[0] + '" aria-pressed="' + (showIgnored === (c[0] === 'ignored')) + '">' + c[1] + '</button>';
     }).join('') + '</div></div>';
-    if (!list.length) html += '<div class="panel"><div class="empty">' + (all.length ? 'Nothing here.' : 'No checks have run for ' + esc(data.cfg.countries[state.c].name) + ' yet.') + '</div></div>';
-    else {
+    if (!showIgnored && needs.length) html += '<div class="panel"><div class="day">Waiting for your decision</div>' + needs.map(activityRow).join('') + '</div>';
+    if (!list.length) {
+      if (showIgnored || !needs.length) html += '<div class="panel"><div class="empty">' + (showIgnored ? 'No ignored pages in the last ' + LOG_DAYS + ' days.' : 'Nothing was published in the last ' + LOG_DAYS + ' days.') + '</div></div>';
+    } else {
       var days = [];
       list.forEach(function (a) { if (days.indexOf(a.day) === -1) days.push(a.day); });
       html += '<div class="panel">' + days.map(function (d) {
@@ -322,7 +326,6 @@
     $('view').innerHTML = html;
   }
 
-  /* Changes */
   function lastChanged(r) { var h = r.history || []; return h.length ? h[h.length - 1].date : r.last_checked; }
   function matching() {
     var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -571,10 +574,11 @@
       (connected
         ? '<p>This browser is connected. Every action you take here is saved to the repository under your GitHub account.</p>'
         : '<p>Every action here is saved to the repository, so GitHub needs to know it is you. You do this once per browser.</p>' +
-          '<ol class="steps"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub’s new token page</a>.</li>' +
+          '<ol class="steps"><li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('Regulation tracker admin') + '&target_name=' + encodeURIComponent(REPO.split('/')[0]) + '&actions=write&contents=read" target="_blank" rel="noopener noreferrer">GitHub’s new token page</a>. The name and permissions are filled in for you.</li>' +
+          '<li>Check <strong>Resource owner</strong> says <strong>' + esc(REPO.split('/')[0]) + '</strong>.</li>' +
           '<li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick <strong>' + esc(REPO.split('/')[1]) + '</strong>.</li>' +
-          '<li>Under <strong>Permissions</strong>, set <strong>Actions</strong> to <strong>Read and write</strong> and <strong>Contents</strong> to <strong>Read-only</strong>.</li>' +
-          '<li>Generate the token, copy it and paste it below.</li></ol>' +
+          '<li>Check <strong>Permissions</strong> shows <strong>Actions: Read and write</strong> and <strong>Contents: Read-only</strong>. Add them if not.</li>' +
+          '<li>Press <strong>Generate token</strong>, copy it and paste it below.</li></ol>' +
           '<form id="connect-form" class="field"><label for="f-token">Token</label><input class="input" id="f-token" type="password" autocomplete="off" placeholder="github_pat_…" required>' +
           '<p class="hint" id="connect-error" hidden></p></form>' +
           '<p class="hint">The token is kept in this browser only. It is never saved in the repository.</p>') +
