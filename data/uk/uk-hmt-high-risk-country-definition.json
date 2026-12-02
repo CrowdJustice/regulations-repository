@@ -1,0 +1,37 @@
+{
+  "id": "uk-hmt-high-risk-country-definition",
+  "country": "uk",
+  "status": "live",
+  "regulator": "HM Treasury",
+  "title": "High-risk third countries for enhanced due diligence now follow FATF lists",
+  "summary": "Since 23 January 2024, a high-risk third country under the Money Laundering Regulations means any country on the FATF's call-for-action or increased-monitoring lists, as those lists stand at the time.",
+  "what_changes": [
+    "Regulation 33(3)(a) now defines a high-risk third country as one named on either of two lists published by the FATF.",
+    "The two lists are High-Risk Jurisdictions subject to a Call for Action and Jurisdictions under Increased Monitoring.",
+    "The FATF lists apply as they have effect from time to time, so changes to them flow through without new UK legislation.",
+    "Schedule 3ZA, the fixed UK list of high-risk third countries, was removed from the Money Laundering Regulations."
+  ],
+  "applies_to": [
+    "aml"
+  ],
+  "who_it_applies_to": "Law firms doing work in scope of the Money Laundering Regulations that must apply enhanced due diligence for high-risk third countries.",
+  "topic": "AML and ID checks",
+  "stage": "in_force",
+  "dates": {
+    "decided": "2024-01-22",
+    "in_force": "2024-01-23"
+  },
+  "source": {
+    "name": "legislation.gov.uk",
+    "url": "http://www.legislation.gov.uk/uksi/2024/69/made"
+  },
+  "last_checked": "2026-12-02",
+  "history": [
+    {
+      "date": "2024-01-22",
+      "event": "Regulations made on 22 January 2024 and in force from 23 January 2024.",
+      "url": "http://www.legislation.gov.uk/uksi/2024/69/made"
+    }
+  ],
+  "admin_notes": []
+}
