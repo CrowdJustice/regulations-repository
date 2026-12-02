@@ -1,0 +1,37 @@
+{
+  "id": "uk-gov-trade-sanctions-civil-enforcement",
+  "country": "uk",
+  "status": "live",
+  "regulator": "UK Government",
+  "title": "Civil penalties and breach reporting duty for trade sanctions",
+  "summary": "Since 10 October 2024, law firms must report known or suspected trade sanctions breaches they learn of through their legal work. The government can also impose civil penalties for trade, aircraft and shipping sanctions breaches.",
+  "what_changes": [
+    "Firms and sole practitioners providing legal or notarial services must report known or suspected trade sanctions breaches as soon as practicable.",
+    "The duty applies where the information came to the firm while providing legal services. Failing to report is an offence.",
+    "Civil penalties can be imposed on the balance of probabilities, even where the person did not know or suspect a breach.",
+    "Penalties can be up to £1 million or 50% of the breach's value, whichever is higher. Partners, members and directors can also be penalised."
+  ],
+  "applies_to": [
+    "all"
+  ],
+  "who_it_applies_to": "All UK law firms and sole practitioners providing legal or notarial services, including for conduct wholly or partly outside the UK.",
+  "topic": "Sanctions",
+  "stage": "in_force",
+  "dates": {
+    "decided": "2024-09-11",
+    "in_force": "2024-10-10"
+  },
+  "source": {
+    "name": "legislation.gov.uk",
+    "url": "http://www.legislation.gov.uk/uksi/2024/948/2026-05-20"
+  },
+  "last_checked": "2026-12-02",
+  "history": [
+    {
+      "date": "2024-09-12",
+      "event": "Regulations made on 11 September 2024 and in force from 10 October 2024.",
+      "url": "http://www.legislation.gov.uk/uksi/2024/948/2026-05-20"
+    }
+  ],
+  "admin_notes": []
+}
