@@ -1,0 +1,37 @@
+{
+  "id": "uk-fcdo-russia-legal-advisory-services",
+  "country": "uk",
+  "status": "live",
+  "regulator": "FCDO",
+  "title": "Russia sanctions ban on legal advisory services narrowed and clarified",
+  "summary": "Since 6 September 2024, the Russia sanctions ban on legal advisory services to non-UK persons applies only where the adviser knows the services enable a relevant activity. New exceptions cover sanctions compliance advice.",
+  "what_changes": [
+    "The ban applies only where a person knows the object or effect of the services is to enable or facilitate a relevant activity outside the UK.",
+    "Exceptions cover advice on UK statutory or regulatory obligations and on compliance with sanctions or criminal law in any jurisdiction.",
+    "Advice on Russian laws that frustrate sanctions, and on retaliatory punitive measures, is also excepted.",
+    "The definition now refers to courts, tribunals and proceedings in any jurisdiction, and excludes advice on insurance or reinsurance claims."
+  ],
+  "applies_to": [
+    "all"
+  ],
+  "who_it_applies_to": "All UK law firms, as UK persons bound by the Russia sanctions, especially those advising non-UK clients on matters linked to Russia.",
+  "topic": "Sanctions",
+  "stage": "in_force",
+  "dates": {
+    "decided": "2024-09-04",
+    "in_force": "2024-09-06"
+  },
+  "source": {
+    "name": "legislation.gov.uk",
+    "url": "http://www.legislation.gov.uk/uksi/2024/900/made"
+  },
+  "last_checked": "2026-12-02",
+  "history": [
+    {
+      "date": "2024-09-05",
+      "event": "Regulations made on 4 September 2024 and in force from 6 September 2024.",
+      "url": "http://www.legislation.gov.uk/uksi/2024/900/made"
+    }
+  ],
+  "admin_notes": []
+}
