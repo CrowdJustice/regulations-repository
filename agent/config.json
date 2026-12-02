@@ -13,7 +13,8 @@
     "au": {
       "name": "Australia",
       "adjective": "Australian",
-      "timezone": "Australia/Sydney"
+      "timezone": "Australia/Sydney",
+      "public": false
     }
   },
   "digest": {

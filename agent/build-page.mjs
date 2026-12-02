@@ -46,6 +46,8 @@ if (args['demo-signup']) data.digest = { demo: true, privacy_url: digest.privacy
 else if (digest.portal_id && Object.keys(forms).length) data.digest = { portal_id: digest.portal_id, forms, subscription_id: digest.subscription_id || undefined, privacy_url: digest.privacy_url };
 
 for (const [code, country] of Object.entries(cfg.countries)) {
+  // A country marked "public": false in config.json is still checked every day, but is not shown yet.
+  if (country.public === false) continue;
   const records = (await store.loadRecords(code)).filter((r) => r.status === 'live');
   if (!records.length) continue;
   const regulators = [...new Set((await store.loadSources(code)).filter((s) => s.enabled).map((s) => s.regulator))];
@@ -117,4 +119,4 @@ for (const [code, country] of Object.entries(cfg.countries)) {
 
 await writeFile(path.join(outDir, 'tracker.json'), `${JSON.stringify({ built_at: new Date().toISOString(), ...data }, null, 1)}\n`);
 if (args.fragment) await writeFile(path.resolve(args.fragment), fragment);
-console.log(`Built ${path.relative(root, outDir) || '.'}: ${data.records.length} changes across ${Object.keys(data.countries).length} countries, plus the data, the email feeds (${Object.entries(feeds).map(([c, n]) => `${c}: ${n}`).join(', ')}) and the admin page.`);
+console.log(`Built ${path.relative(root, outDir) || '.'}: ${data.records.length} changes across ${Object.keys(data.countries).length} ${Object.keys(data.countries).length === 1 ? 'country' : 'countries'}, plus the data, the email feeds (${Object.entries(feeds).map(([c, n]) => `${c}: ${n}`).join(', ')}) and the admin page.`);
