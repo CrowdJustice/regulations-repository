@@ -240,7 +240,7 @@ button { cursor: pointer; }
 .hero-su input[type="email"]:focus { outline: none; }
 .hero-su .btn { border-radius: 999px; padding: 9px 18px; font-size: 15px; white-space: nowrap; }
 .hero-su .btn[disabled], .hero-su .signup-msg { min-height: 0; }
-.hero-su .signup-small { margin-top: 10px; }
+.hero-su .signup-msg:not(:empty) { margin-top: 8px; }
 .hero-su .signup-done { justify-content: center; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
 .signup { background: var(--green-surface); border-radius: 18px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 36px; align-items: center; }
 .signup h2 { font-size: 22px; letter-spacing: -0.025em; }
@@ -390,7 +390,6 @@ footer p + p { margin-top: 6px; }
             <button type="submit" class="btn btn-dark" data-label="Get the monthly email">Get the monthly email</button>
           </div>
           <p class="signup-msg" role="alert"></p>
-          <p class="signup-small">Unsubscribe any time. <a data-privacy href="https://www.legl.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
         </form>
         <div class="signup-done su-done" tabindex="-1" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
@@ -459,6 +458,7 @@ footer p + p { margin-top: 6px; }
   <div class="wrap">
     <p id="sources-line"></p>
     <p id="checked-line"></p>
+    <p id="privacy-line" hidden><a data-privacy href="https://www.legl.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
   </div>
 </footer>
 
@@ -832,6 +832,7 @@ footer p + p { margin-top: 6px; }
     var on = signupOn();
     $('signup-sec').hidden = !on;
     $('hero-su').hidden = !on;
+    $('privacy-line').hidden = !on;
     if (!on) return;
     $('signup-sub').textContent = 'One email a month with what changed in ' + DATA.countries[state.c].adj + ' legal regulation.';
     if (DATA.digest.privacy_url) all('[data-privacy]').forEach(function (a) { a.href = DATA.digest.privacy_url; });

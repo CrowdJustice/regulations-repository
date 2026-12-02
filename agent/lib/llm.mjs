@@ -31,15 +31,22 @@ function runClaude(args, input, cwd) {
 
 // Tests set TRACKER_AI_STUB to a file of ready-made answers, so a run can be rehearsed with no AI:
 // { "writer": { "<item url>": answer }, "checker": { "<record id>": answer } }. A checker answer that is missing passes.
+// An answer can be a list: the first call gets the first, the next call the next, and the last one repeats.
+const asked = {};
+function nextAnswer(kind, key, answer) {
+  if (!Array.isArray(answer)) return answer;
+  const n = asked[`${kind} ${key}`] = (asked[`${kind} ${key}`] ?? -1) + 1;
+  return answer[Math.min(n, answer.length - 1)];
+}
 async function rehearsed({ prompt, schema }) {
   const stub = JSON.parse(await readFile(process.env.TRACKER_AI_STUB, 'utf8'));
   if (schema.properties.decision) {
     const url = prompt.match(/^url: (\S+)$/m)?.[1];
     if (!stub.writer?.[url]) throw new Error(`no rehearsed answer for ${url}`);
-    return { data: structuredClone(stub.writer[url]), cost: 0 };
+    return { data: structuredClone(nextAnswer('writer', url, stub.writer[url])), cost: 0 };
   }
-  const id = prompt.match(/"id": "([^"]+)"/)?.[1];
-  return { data: stub.checker?.[id] ?? { pass: true, problems: [], duplicate_of: null }, cost: 0 };
+  const id = prompt.match(/<proposed_record>[\s\S]*?"id": "([^"]+)"/)?.[1] ?? prompt.match(/"id": "([^"]+)"/)?.[1];
+  return { data: nextAnswer('checker', id, stub.checker?.[id]) ?? { pass: true, problems: [], duplicate_of: null }, cost: 0 };
 }
 
 export async function ask({ system, prompt, schema, model }) {

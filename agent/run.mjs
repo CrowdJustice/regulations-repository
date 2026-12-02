@@ -4,14 +4,15 @@
 //
 //   node agent/run.mjs [--commit] [--recheck] [--country uk] [--source sra-news]
 //                      [--since YYYY-MM-DD] [--today YYYY-MM-DD] [--root DIR]
-//                      [--pages N] [--max-items N] [--max-minutes N] [--include URL]
+//                      [--pages N] [--max-items N] [--max-minutes N] [--include URL] [--retry-held]
 //
 //   --pages        also read this many older listing pages per source, for a look further back
 //   --max-items    how many pages to read per source in one run (default: max_items_per_source in config.json)
 //   --max-minutes  stop taking new pages after this long; the next run carries on where this one stopped
 //   --include      an admin asked for this one page, which the assistant had ignored, to be added
+//   --retry-held   give every held item one more go, telling the writer why it was held
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
 import { appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { createStore } from './lib/store.mjs';
@@ -33,6 +34,8 @@ const pages = Math.max(1, Number(args.pages ?? 1));
 const maxItems = Math.max(1, Number(args['max-items'] ?? cfg.max_items_per_source));
 const deadline = args['max-minutes'] ? Date.now() + Number(args['max-minutes']) * 60000 : Infinity;
 const TIME_LIMIT = 'Time limit reached. The next run carries on from here.';
+// How many drafts the writer gets for one page. Each rejection, by the rules or by the checker, goes back to it with the reasons.
+const MAX_DRAFTS = 3;
 
 const run = { date: today, since, countries: [], sources: [], published: [], updated: [], now_in_force: [], held: [], ignored: [], due_check: [], source_problems: [], already_seen: 0, cost_usd: 0, stopped_early: null };
 const seen = await store.loadSeen();
@@ -52,6 +55,7 @@ const prompts = {
 
 try {
   if (args.include) await includePage(args.include);
+  else if (args['retry-held']) await retryHeld();
   else {
     for (const country of countries) {
       const sources = sourcesOf[country];
@@ -87,13 +91,13 @@ try {
 }
 
 // After the sources are read, so news that a start date has moved gets in before the change is marked as started.
-if (!args.include) for (const country of countries) await startDueChanges(await store.loadRecords(country), country);
+if (!args.include && !args['retry-held']) for (const country of countries) await startDueChanges(await store.loadRecords(country), country);
 
 await finish();
 
 // ---------------------------------------------------------------------------
 
-async function handle(item, source, country, records, { isRecheck = false, requested = false } = {}) {
+async function handle(item, source, country, records, { isRecheck = false, requested = false, retry = null } = {}) {
   const url = normaliseUrl(item.url);
   const day = todayIn(country);
   let text;
@@ -106,7 +110,7 @@ async function handle(item, source, country, records, { isRecheck = false, reque
   }
   const before = seen[url];
   // A listing can show a page again because its date moved. If the words are the same, there is nothing to do.
-  if (!isRecheck && !requested && before && before.decision !== 'failed' && before.hash === hash(text)) {
+  if (!isRecheck && !requested && !retry && before && before.decision !== 'failed' && before.hash === hash(text)) {
     seen[url] = { ...before, ...(item.date ? { listed: item.date } : {}) };
     return;
   }
@@ -119,53 +123,45 @@ async function handle(item, source, country, records, { isRecheck = false, reque
   let out;
   let record;
   let prev = null;
-  let problems = [];
+  // "problems" is what an admin reads if the item ends up held; "feedback" is what the writer is told to fix.
+  let problems = retry?.reasons ?? [];
+  let feedback = retry ? { reasons: retry.reasons, draft: retry.draft } : null;
+  const reject = (reasons, advice = reasons) => { problems = reasons; feedback = { reasons: advice, draft: out.record }; };
   try {
-    // The writer gets one chance to fix a draft that breaks the rules.
-    for (let attempt = 0; attempt < 2; attempt++) {
-      out = await writer({ country, day, source, item, text, records, requested, feedback: attempt ? problems : null });
-      if (out.decision === 'ignore' || !out.record) break;
+    for (let attempt = 0; attempt < MAX_DRAFTS; attempt++) {
+      out = await writer({ country, day, source, item, text, records, requested, feedback });
+      aiWorked();
+      if (out.decision === 'ignore' || !out.record) return ignore(out.reason);
       prev = out.decision === 'update' ? records.find((r) => r.id === out.record_id) ?? null : null;
-      if (out.decision === 'update' && !prev) {
-        problems = [`there is no existing change with id "${out.record_id}"`];
-        continue;
-      }
+      if (out.decision === 'update' && !prev) { reject([`there is no existing change with id "${out.record_id}"`]); continue; }
       record = buildRecord(out, prev, item, country);
-      problems = [...validateRecord(record, cfg, day), ...(prev ? validateUpdate(prev, record) : []), ...historyProblems(out)];
-      if (!problems.length) break;
+      const broken = [...validateRecord(record, cfg, day), ...(prev ? validateUpdate(prev, record) : []), ...historyProblems(out)];
+      if (broken.length) { reject(broken); continue; }
+
+      if (out.decision === 'new') {
+        if (isRecheck) return ignore('a re-check cannot create a new change');
+        // The look-back rule, for listings that show no dates (a dated listing was filtered before the page was read).
+        // The page's own date is used, or failing that the exact date the change reached its stage.
+        const stageDate = record.dates[STAGE_DATE[record.stage]];
+        const pageDate = validDate(out.published, day) ?? (/^\d{4}-\d{2}-\d{2}$/.test(stageDate ?? '') ? stageDate : null);
+        if (!requested && !retry && !item.date && pageDate && pageDate < since) return ignore(`published ${pageDate}, before the look-back date ${since}`, { too_old: pageDate });
+        const duplicate = findDuplicate(record, records);
+        if (duplicate) { reject([`possible duplicate of ${duplicate.id}: ${duplicate.why}`], [sameChange(duplicate.id, duplicate.why)]); continue; }
+      } else if (!isMaterialChange(prev, record)) {
+        return ignore('no fact changed; rewording alone is not an update');
+      }
+
+      const verdict = await checker({ country, day, text, record, prev, records });
+      aiWorked();
+      if (verdict.pass && !verdict.duplicate_of) { problems = []; break; }
+      const said = verdict.problems.length || verdict.duplicate_of ? verdict.problems : ['the checker did not pass it'];
+      reject([...said, ...(verdict.duplicate_of ? [`duplicate of ${verdict.duplicate_of}`] : [])],
+        [...said, ...(verdict.duplicate_of ? [sameChange(verdict.duplicate_of, 'a second reader judged it the same change')] : [])]);
     }
   } catch (error) {
     return aiFailed(item, url, source, country, error, isRecheck);
   }
-  aiWorked();
-
-  if (out.decision === 'ignore' || !out.record) return ignore(out.reason);
-  if (problems.length) return hold({ item, url, source, country, record, prev, reasons: problems, remember });
-
-  if (out.decision === 'new') {
-    if (isRecheck) return ignore('a re-check cannot create a new change');
-    // The look-back rule, for listings that show no dates (a dated listing was filtered before the page was read).
-    // The page's own date is used, or failing that the exact date the change reached its stage.
-    const stageDate = record.dates[STAGE_DATE[record.stage]];
-    const pageDate = validDate(out.published, day) ?? (/^\d{4}-\d{2}-\d{2}$/.test(stageDate ?? '') ? stageDate : null);
-    if (!requested && !item.date && pageDate && pageDate < since) return ignore(`published ${pageDate}, before the look-back date ${since}`, { too_old: pageDate });
-    const duplicate = findDuplicate(record, records);
-    if (duplicate) return hold({ item, url, source, country, record, prev, reasons: [`possible duplicate of ${duplicate.id}: ${duplicate.why}`], remember });
-  } else if (!isMaterialChange(prev, record)) {
-    return ignore('no fact changed; rewording alone is not an update');
-  }
-
-  let verdict;
-  try {
-    verdict = await checker({ country, day, text, record, prev, records });
-  } catch (error) {
-    return aiFailed(item, url, source, country, error, isRecheck);
-  }
-  aiWorked();
-  if (!verdict.pass || verdict.duplicate_of) {
-    const reasons = [...verdict.problems, ...(verdict.duplicate_of ? [`duplicate of ${verdict.duplicate_of}`] : [])];
-    return hold({ item, url, source, country, record, prev, reasons: reasons.length ? reasons : ['the checker did not pass it'], remember });
-  }
+  if (problems.length) return hold({ item, url, source, country, record, prev, reasons: problems, remember, retried: Boolean(retry) });
 
   const file = await store.saveRecord(record);
   if (prev) records[records.indexOf(prev)] = record;
@@ -177,13 +173,18 @@ async function handle(item, source, country, records, { isRecheck = false, reque
   if (args.commit) store.commit([file], `${prev ? 'Update' : 'New'}: ${record.title}`, `${record.id}\n${url}`);
 }
 
+// What the writer is told when its draft looks like a change the tracker already holds.
+function sameChange(id, why) {
+  return `this looks like the change the tracker already holds as "${id}" (${why}). If it is the same change, answer "update" for that id, or "ignore" if this page adds no new fact to it. Keep "new" only if it is a different change, and then make the title and summary say what is different`;
+}
+
 async function writer({ country, day, source, item, text, records, requested, feedback }) {
   const prompt = [
     `Today is ${day}. Country: ${country}.`,
     `<existing_changes>\n${JSON.stringify(records.map(forWriter), null, 1)}\n</existing_changes>`,
     `<item>\nsource: ${source.regulator} (${source.covers})\nurl: ${item.url}\nlisted_title: ${item.title || 'not given'}\nlisted_date: ${item.date ?? 'not given'}\n<page_text>\n${text}\n</page_text>\n</item>`,
     requested ? '<admin_request>\nAn admin has read this page and asked for it to be on the tracker. Choose `new`, or `update` if the tracker already holds the change. Choose `ignore` only if the page has nothing to do with rules or guidance for law firms. Every other rule still applies.\n</admin_request>' : '',
-    feedback ? `<fix>\nYour previous answer was rejected for the reasons below. Answer again and fix every one.\n- ${feedback.join('\n- ')}\n</fix>` : '',
+    feedback ? `<fix>\nYour previous answer was rejected for the reasons below. Answer again and fix every one. Where a statement is not supported by the page, take it out or say only what the page says; never defend it.\n- ${feedback.reasons.join('\n- ')}\n<previous_record>\n${JSON.stringify(feedback.draft ?? null, null, 1)}\n</previous_record>\n</fix>` : '',
   ].filter(Boolean).join('\n\n');
   const { data, cost } = await ask({ system: `${prompts.writer}\n\n${allowedValues(country)}`, prompt, schema: WRITER_ANSWER, model: cfg.model });
   run.cost_usd += cost;
@@ -239,7 +240,7 @@ function historyProblems(out) {
   return [];
 }
 
-async function hold({ item, url, source, country, record, prev, reasons, remember }) {
+async function hold({ item, url, source, country, record, prev, reasons, remember, retried = false }) {
   // Safe as a file name, and never the same for two different pages.
   const label = String(record?.id ?? new URL(url).pathname.split('/').filter(Boolean).pop() ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'item';
   const name = `${today}-${label}-${hash(url).slice(0, 6)}`;
@@ -250,9 +251,38 @@ async function hold({ item, url, source, country, record, prev, reasons, remembe
     would_be: prev ? 'update' : 'new',
     proposed_record: record ?? null,
     current_record: prev,
+    ...(retried ? { retried: true } : {}),
   });
   remember({ decision: 'held', review_file: path.relative(store.root, file) });
   run.held.push({ title: record?.title ?? item.title, url, reasons, country, source: source.id, review_file: path.relative(store.root, file) });
+}
+
+// One more go at everything that is held, with the reasons it was held. What passes is published; what the writer now
+// sees is nothing new is dropped; what fails again stays held, marked as retried so it is not tried a third time.
+async function retryHeld() {
+  const dir = path.join(store.root, 'review');
+  const names = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.json')).sort();
+  const loaded = {};
+  for (const name of names) {
+    if (Date.now() > deadline) throw new Error(TIME_LIMIT);
+    const file = path.join(dir, name);
+    const held = JSON.parse(await readFile(file, 'utf8'));
+    const country = held.proposed_record?.country ?? held.current_record?.country ?? countries.find((c) => name.includes(`-${c}-`));
+    if (held.retried || !country || !countries.includes(country)) continue;
+    const source = (await store.loadSources(country)).find((s) => s.id === held.item.source);
+    if (!source) continue;
+    if (!run.countries.includes(country)) run.countries.push(country);
+    loaded[country] ??= await store.loadRecords(country);
+    const url = normaliseUrl(held.item.url);
+    const before = seen[url];
+    await handle({ url, title: held.item.title ?? '', date: null }, source, country, loaded[country], { retry: { reasons: held.reasons, draft: held.proposed_record } });
+    // Not read or not answered this time: leave it exactly as it was.
+    if (!seen[url] || seen[url] === before || seen[url].decision === 'failed') { if (before) seen[url] = before; continue; }
+    // Held again on the same day, it was written back under the same name: that file is the new one, so it stays.
+    const again = seen[url].decision === 'held' && path.resolve(store.root, seen[url].review_file) === file;
+    if (!again) await unlink(file);
+    if (args.commit) store.git('add', '-A', 'review');
+  }
 }
 
 // One page an admin asked for, after the assistant had ignored it. It skips the look-back rule; every other check still applies.
@@ -440,7 +470,7 @@ function parseArgs(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i].replace(/^--/, '');
-    if (['commit', 'recheck'].includes(key)) out[key] = true;
+    if (['commit', 'recheck', 'retry-held'].includes(key)) out[key] = true;
     else out[key] = argv[++i];
   }
   return out;

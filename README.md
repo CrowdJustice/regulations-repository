@@ -41,7 +41,7 @@ The repo is the database. Every change to it is a dated commit that can be undon
    - a stage never moves backwards;
    - a new change is rejected if it shares an id, a source page or a near-identical title with an existing one.
 4. **Check with a second reader.** A separate AI pass, which never saw the first one's reasoning, compares the record with the source. It fails anything unsupported, wrongly dated or duplicated.
-5. **Publish or hold.** A record that passes everything is saved as its own commit. Anything else goes to `review/` and waits for the admin.
+5. **Fix, publish or hold.** A draft that fails a check goes back to the writer with the reasons, up to three drafts in all. One that passes everything is saved as its own commit. Only what still fails goes to `review/` and waits for the admin.
 6. **Notify.** The run opens a GitHub issue listing every new change, every update, everything held and every problem. GitHub emails it to people watching the repo.
 
 Three things happen without the AI:

@@ -193,3 +193,66 @@ test('undoing an undo is refused', () => {
   assert.match(again.stderr, /already an undo/);
   assert.equal(JSON.parse(readFileSync(file, 'utf8')).summary, rec.summary, 'the bad update does not come back');
 });
+
+test('a draft the checker rejects goes back to the writer, and is published once it is fixed', () => {
+  const page = `${SITE}/news/fix-me`;
+  const t = tracker({
+    sources: news,
+    pages: { [`${SITE}/news/`]: listing(['fix-me']), [page]: body('A rule with a wrong date at first') },
+    answers: { [page]: [fresh('fix-me', '2026-11-10', { summary: 'From 1 May, firms must do fix-me.' }), fresh('fix-me', '2026-11-10')] },
+    checker: { 'uk-reg-fix-me': [{ pass: false, problems: ['"1 May" is not in the source'], duplicate_of: null }, { pass: true, problems: [], duplicate_of: null }] },
+  });
+  const first = t.run();
+  assert.equal(first.code, 0, first.out);
+  assert.equal(first.log.held.length, 0, 'nothing waits for a person');
+  assert.equal(t.json('data/uk/uk-reg-fix-me.json').summary, 'From a date, firms must do fix-me.', 'the corrected draft is the one published');
+});
+
+test('a draft that repeats an existing change is turned into an update of it', () => {
+  const first = `${SITE}/news/rule`, second = `${SITE}/news/rule-again`;
+  const t = tracker({
+    sources: news,
+    pages: { [`${SITE}/news/`]: listing(['rule']), [first]: body('A rule'), [second]: body('The same rule, now decided') },
+    answers: { [first]: fresh('rule', '2026-11-10') },
+  });
+  t.run();
+  t.setPages({ [`${SITE}/news/`]: listing(['rule', 'rule-again']), [first]: body('A rule'), [second]: body('The same rule, now decided') });
+  const decided = { stage: 'decided', dates: { proposed: '2026-11-10', decided: '2026-11-14' } };
+  t.setAnswers({ [second]: [
+    fresh('rule-two', '2026-11-14', { title: 'Rule about rule' }), // same title as the change already held
+    { decision: 'update', reason: 'The rule was decided.', record_id: 'uk-reg-rule', published: '2026-11-14', history_event: 'Rule decided.', record: record('rule', decided) },
+  ] });
+  const next = t.run();
+  assert.equal(next.code, 0, next.out);
+  assert.equal(next.log.held.length, 0);
+  assert.equal(next.log.updated[0].id, 'uk-reg-rule');
+  assert.ok(!t.has('data/uk/uk-reg-rule-two.json'), 'no second record for the same change');
+  assert.equal(t.json('data/uk/uk-reg-rule.json').stage, 'decided');
+});
+
+test('held items get one more go: what passes is published, what fails stays held and is not tried again', () => {
+  const good = `${SITE}/news/good`, bad = `${SITE}/news/bad`;
+  const fails = { pass: false, problems: ['a claim is not in the source'], duplicate_of: null };
+  const t = tracker({
+    sources: news,
+    pages: { [`${SITE}/news/`]: listing(['good', 'bad']), [good]: body('A good rule'), [bad]: body('A bad rule') },
+    answers: { [good]: fresh('good', '2026-11-10'), [bad]: fresh('bad', '2026-11-10') },
+    checker: { 'uk-reg-good': fails, 'uk-reg-bad': fails },
+  });
+  assert.equal(t.run().log.held.length, 2, 'both are held after three drafts each');
+
+  t.setAnswers({ [good]: fresh('good', '2026-11-10'), [bad]: fresh('bad', '2026-11-10') }, { 'uk-reg-bad': fails });
+  const retry = t.run('--retry-held');
+  assert.equal(retry.code, 0, retry.out);
+  assert.ok(t.has('data/uk/uk-reg-good.json'), 'the one that now passes is published: ' + retry.out);
+  assert.equal(retry.seen[good].decision, 'new');
+  const left = readdirSync(path.join(t.root, 'review'));
+  assert.equal(left.length, 1, 'only the one that failed again is still held');
+  assert.equal(t.json(`review/${left[0]}`).retried, true);
+  assert.equal(t.json(`review/${left[0]}`).proposed_record.id, 'uk-reg-bad');
+
+  t.setAnswers({});
+  const third = t.run('--retry-held');
+  assert.equal(third.log.source_problems.length, 0, 'a retried item is left alone: ' + third.out);
+  assert.equal(readdirSync(path.join(t.root, 'review')).length, 1);
+});

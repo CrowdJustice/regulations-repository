@@ -15,6 +15,10 @@ on:
       include:
         description: "Add this one page that the assistant ignored. The admin page fills this in."
         required: false
+      retry_held:
+        description: "Give every held item one more go. What passes is published; what fails again stays held."
+        type: boolean
+        default: false
       request:
         description: "Lets the admin page follow this run. Leave it empty."
         required: false
@@ -37,6 +41,7 @@ jobs:
       SINCE: ${{ inputs.since }}
       SOURCE: ${{ inputs.source }}
       INCLUDE: ${{ inputs.include }}
+      RETRY_HELD: ${{ inputs.retry_held }}
     steps:
       - name: Skip when no AI credential is set
         if: env.HAS_AI != 'true'
@@ -75,6 +80,8 @@ jobs:
           args=(--commit --max-minutes 300)
           if [ -n "$INCLUDE" ]; then
             args+=(--include "$INCLUDE")
+          elif [ "$RETRY_HELD" = "true" ]; then
+            args+=(--retry-held)
           else
             # A look further back also reads older listing pages, and more pages per source.
             if [ -n "$SINCE" ]; then args+=(--since "$SINCE" --pages 15 --max-items 250); fi
