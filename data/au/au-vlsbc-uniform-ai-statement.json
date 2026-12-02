@@ -1,0 +1,36 @@
+{
+  "id": "au-vlsbc-uniform-ai-statement",
+  "country": "au",
+  "status": "live",
+  "regulator": "VLSB+C",
+  "title": "Joint regulator statement on lawyers' use of AI",
+  "summary": "Legal regulators in NSW, Victoria and WA have jointly issued a statement on using AI. It says lawyers' existing ethical duties apply to AI use just as they apply to the rest of their work.",
+  "what_changes": [
+    "Lawyers using AI tools must still keep client information confidential, give independent advice, and work honestly, competently and diligently.",
+    "Costs charged for AI-assisted work must remain fair, reasonable and proportionate.",
+    "Regulators recommend clear, risk-based AI policies and limiting AI to lower-risk tasks, such as an initial draft of an email.",
+    "Regulators recommend telling clients and the court when and how AI was used, where necessary or required by court rules."
+  ],
+  "applies_to": [
+    "uniform"
+  ],
+  "who_it_applies_to": "Solicitors in NSW, and solicitors and barristers in Victoria and WA, who use AI tools in legal work.",
+  "topic": "Technology and AI",
+  "stage": "guidance",
+  "dates": {
+    "published": "2024-12-06"
+  },
+  "source": {
+    "name": "VLSB+C",
+    "url": "https://lsbc.vic.gov.au/news-updates/news/statement-use-artificial-intelligence-australian-legal-practice"
+  },
+  "last_checked": "2026-12-02",
+  "history": [
+    {
+      "date": "2024-12-06",
+      "event": "Regulators in the three Uniform Law states jointly issued a statement on lawyers' use of AI.",
+      "url": "https://lsbc.vic.gov.au/news-updates/news/statement-use-artificial-intelligence-australian-legal-practice"
+    }
+  ],
+  "admin_notes": []
+}
