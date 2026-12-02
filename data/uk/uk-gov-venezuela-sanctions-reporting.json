@@ -1,0 +1,37 @@
+{
+  "id": "uk-gov-venezuela-sanctions-reporting",
+  "country": "uk",
+  "status": "live",
+  "regulator": "UK Government",
+  "title": "Venezuela sanctions: annual frozen asset reports and required payment exception",
+  "summary": "Since 5 December 2024, anyone who knows or has reasonable cause to suspect they hold a designated person's funds under the Venezuela sanctions must report them to HM Treasury each year.",
+  "what_changes": [
+    "Anyone who knows or suspects they hold a designated person's funds must report them to HM Treasury by 30 November each year, as at 30 September.",
+    "Failing to make the annual report without reasonable excuse is an offence.",
+    "Asset-freeze rules expressly cover funds made available to entities a designated person owns or controls.",
+    "Some statutory payments, such as to HMRC or the registrar of companies, are allowed but must be reported to HM Treasury without delay."
+  ],
+  "applies_to": [
+    "money"
+  ],
+  "who_it_applies_to": "Law firms that hold funds or economic resources of people designated under the Venezuela sanctions, or that make statutory payments on their behalf.",
+  "topic": "Sanctions",
+  "stage": "in_force",
+  "dates": {
+    "decided": "2024-11-12",
+    "in_force": "2024-12-05"
+  },
+  "source": {
+    "name": "legislation.gov.uk",
+    "url": "http://www.legislation.gov.uk/uksi/2024/1157/made"
+  },
+  "last_checked": "2026-12-02",
+  "history": [
+    {
+      "date": "2024-11-14",
+      "event": "Regulations made on 12 November 2024; main provisions in force from 5 December 2024.",
+      "url": "http://www.legislation.gov.uk/uksi/2024/1157/made"
+    }
+  ],
+  "admin_notes": []
+}
