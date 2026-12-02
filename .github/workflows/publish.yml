@@ -3,6 +3,7 @@ name: Publish the feed
 # Builds the tracker's output from what is on main and puts it on the "published" branch:
 #   tracker.json  the data, for the Legl website to show
 #   index.html    the same data as a ready-made page
+#   feed-uk.xml   what is new, for HubSpot to read and send as the monthly email (one per country)
 #   admin.html    the admin page, to download and open on an admin's own computer
 # Nothing is hosted from here. It runs after every daily check and admin action, and when main changes.
 
@@ -45,8 +46,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan published
           git rm -rfq .
-          cp "$RUNNER_TEMP"/out/index.html "$RUNNER_TEMP"/out/admin.html "$RUNNER_TEMP"/out/tracker.json .
+          cp "$RUNNER_TEMP"/out/index.html "$RUNNER_TEMP"/out/admin.html "$RUNNER_TEMP"/out/tracker.json "$RUNNER_TEMP"/out/feed-*.xml .
           echo "Built by the Publish the feed workflow. Do not edit; change the main branch instead." > README.md
-          git add index.html admin.html tracker.json README.md
+          git add index.html admin.html tracker.json feed-*.xml README.md
           git commit -q -m "Publish $(date -u +'%Y-%m-%d %H:%M') UTC"
           git push -q --force origin published

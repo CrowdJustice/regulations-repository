@@ -16,6 +16,16 @@
       "timezone": "Australia/Sydney"
     }
   },
+  "digest": {
+    "portal_id": "2013273",
+    "forms": {
+      "uk": "",
+      "au": ""
+    },
+    "subscription_id": "",
+    "site_url": "",
+    "privacy_url": "https://www.legl.com/privacy-policy"
+  },
   "limits": {
     "title": 80,
     "summary": 240,

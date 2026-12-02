@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: quiet nav (country picker top right) → question + the timeline as the hero (in force ● Today ○ coming up, with earlier/later arrows) → search and filters as plain text → one list panel with a date column → detail drawer. Tokens follow the new legl.com. */
+/* Layout: quiet nav (country picker) → question + email sign-up + key dates as a rail of cards you slide along (in force ● Today ○ coming up) → topic, search and stage tabs → one list panel with a date column → email sign-up → detail drawer. Tokens follow the new legl.com. */
 :root {
   --page: #F7F8FA;
   --card: #FFFFFF;
@@ -25,6 +25,7 @@
   --indigo-tint: #DCDAFA;
   --blue: #00739F;
   --blue-surface: #EBF9FF;
+  --red: #B42318;
   --btn: #1B1B1B;
   --btn-ink: #FFFFFF;
   --logo: #01B88E;
@@ -55,6 +56,7 @@
     --indigo-tint: #2F2B55;
     --blue: #70D4FF;
     --blue-surface: #0F2A36;
+  --red: #FDA29B;
     --btn: #F2F2F2;
     --btn-ink: #111213;
     --logo: #FFFFFF;
@@ -84,6 +86,7 @@
   --indigo-tint: #2F2B55;
   --blue: #70D4FF;
   --blue-surface: #0F2A36;
+  --red: #FDA29B;
   --btn: #F2F2F2;
   --btn-ink: #111213;
   --logo: #FFFFFF;
@@ -128,78 +131,79 @@ button { cursor: pointer; }
 .country-menu button:hover { background: var(--sunk); }
 .country-menu .tick { width: 16px; height: 16px; color: var(--green); }
 
-/* Hero: the question, answered by the timeline */
-.hero { padding-block: 60px 12px; background: radial-gradient(60% 120% at 50% 0%, var(--glow), transparent 70%); }
+/* Hero: the question, then the key dates as one rail you slide along */
+.hero { padding-block: 56px 8px; background: radial-gradient(60% 120% at 50% 0%, var(--glow), transparent 70%); }
 .hero h1 { font-size: clamp(30px, 4.8vw, 46px); letter-spacing: -0.035em; text-align: center; }
+.lede { margin: 14px auto 0; max-width: 54ch; text-align: center; font-size: 17px; color: var(--body); text-wrap: balance; }
+.eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
 
-.tl { margin-top: 56px; display: flex; align-items: flex-start; }
-.tl-nav { flex: none; width: 32px; height: 32px; margin-top: -8px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; }
-.tl-nav:hover { border-color: var(--ink); }
-.tl-nav[disabled] { visibility: hidden; }
-.tl-nav svg { width: 16px; height: 16px; }
-.tl-nav span { display: none; }
-.tl-nav.prev { margin-right: 12px; }
-.tl-nav.next { margin-left: 12px; }
+.rail { margin-top: 44px; }
+.rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-bottom: 10px; }
+.rail-nav { display: flex; gap: 8px; }
+.rail-nav button { min-width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; transition: border-color .15s, opacity .15s; }
+.rail-nav button:hover { border-color: var(--ink); }
+.rail-nav button[disabled] { opacity: 0.35; cursor: default; border-color: var(--line); }
+.rail-nav svg { width: 16px; height: 16px; }
+.rail-nav .home { padding-inline: 14px; font-size: 14px; font-weight: 500; }
+.rail-nav .home[disabled] { opacity: 0; pointer-events: none; }
+/* The track bleeds to the page edge so cards slide under a soft fade instead of being cut off. */
+.rail-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; margin-inline: -20px; padding: 8px 20px 18px; --fade-l: 0px; --fade-r: 0px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); }
+.rail-track::-webkit-scrollbar { display: none; }
+.rail-track.more-l { --fade-l: 20px; }
+.rail-track.more-r { --fade-r: 44px; }
+.rail-track > :first-child { margin-left: auto; }
+.rail-track > :last-child { margin-right: auto; }
 
-.kd { position: relative; flex: 1 1 0; min-width: 0; text-align: left; background: none; border: 0; padding: 30px 20px 0 0; display: grid; gap: 2px; align-content: start; color: inherit; }
-.kd.lead { flex-grow: 1.35; }
-.kd::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: var(--green-mid); }
-.kd.future::before { background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
-.kd .dot { position: absolute; top: 1px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--green-mid); box-shadow: 0 0 0 4px var(--page); }
-.kd.future .dot { background: var(--page); border: 2px solid var(--indigo); }
-.kd.lead .dot { top: -1px; width: 18px; height: 18px; box-shadow: 0 0 0 4px var(--green-tint); }
-.kd.lead.future .dot { border-width: 3px; box-shadow: 0 0 0 4px var(--indigo-tint); }
-.kd .lbl { font-size: 12px; color: var(--muted); }
-.kd.lead .lbl { font-size: 13px; font-weight: 600; color: var(--green); }
-.kd.lead.future .lbl { color: var(--indigo); }
-.kd b { font-size: 15px; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
-.kd.lead b { font-size: 24px; letter-spacing: -0.03em; line-height: 1.2; }
-.kd .t { font-size: 14px; color: var(--muted); line-height: 1.4; }
-.kd.lead .t { font-size: 16px; color: var(--ink); font-weight: 500; line-height: 1.35; margin-top: 2px; }
-.kd small { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.kd:hover .t { color: var(--green); }
-.kd.lead.future:hover .t { color: var(--indigo); }
+.stop { position: relative; flex: 0 0 268px; display: flex; padding: 30px 16px 0 0; scroll-snap-align: start; }
+.stop:last-child { flex-basis: 252px; padding-right: 0; }
+.stop::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: var(--green-mid); }
+.stop.future::before { background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
+.stop > .dot { position: absolute; top: 1px; left: 16px; width: 14px; height: 14px; border-radius: 50%; background: var(--green-mid); box-shadow: 0 0 0 4px var(--page); }
+.stop.latest > .dot { box-shadow: 0 0 0 4px var(--green-tint); }
+.stop.future > .dot { background: var(--page); border: 2px solid var(--muted); }
 
-.today { position: relative; flex: 0 0 92px; padding: 30px 0 0; display: grid; justify-items: center; align-content: start; }
-.today::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--green-mid) 50%, transparent 50%), repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
-.today::after { content: ""; position: absolute; top: -6px; left: 50%; width: 2px; height: 28px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
-.today b { font-size: 12px; color: var(--ink); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-.today small { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.kd { flex: 1; min-width: 0; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 12px; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.kd:hover { border-color: var(--line-strong); box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08); transform: translateY(-2px); }
+.kd-when { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; line-height: 1.35; }
+.kd-title { font-size: 15px; line-height: 1.4; color: var(--body); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.kd-foot { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--muted); min-width: 0; }
+.kd-foot .reg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kd-foot .go { flex: none; margin: 0; width: 16px; height: 16px; color: var(--muted); transition: transform .15s, color .15s; }
+.kd:hover .go { color: var(--ink); transform: translateX(2px); }
+
+.stop.now { flex-basis: 124px; }
+.stop.now::before { background: linear-gradient(90deg, var(--green-mid) 54px, transparent 54px), repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
+.stop.now:last-child { flex-basis: 108px; }
+.stop.now:last-child::before { right: 54px; background: var(--green-mid); }
+.stop.now::after { content: ""; position: absolute; top: 26px; bottom: 0; left: 53.5px; width: 1px; background: repeating-linear-gradient(180deg, var(--line-strong) 0 4px, transparent 4px 8px); }
+.now-tag { position: absolute; top: -3px; left: 54px; transform: translateX(-50%); background: var(--ink); color: var(--page); font-size: 12px; font-weight: 600; line-height: 22px; padding: 0 10px; border-radius: 999px; white-space: nowrap; }
+.now-tag span { font-weight: 400; opacity: 0.75; margin-left: 5px; }
 .tl-empty { margin-top: 40px; text-align: center; color: var(--muted); }
 
 /* Section head */
 .sec { padding-top: 64px; }
-.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; margin-bottom: 16px; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; margin-bottom: 8px; }
 .sec-head h2 { font-size: 20px; }
-.search { position: relative; flex: 0 1 280px; }
+.tools { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.search { position: relative; flex: 0 1 240px; min-width: 0; }
 .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); }
 .search input { width: 100%; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px 8px 34px; font-size: 14px; color: var(--ink); }
 .search input::placeholder { color: var(--muted); }
-.search input:focus { outline: none; border-color: var(--line-strong); }
+.search input:hover, .pick:hover { border-color: var(--line-strong); }
+.search input:focus, .pick:focus { outline: none; border-color: var(--ink); }
+.pick { flex: none; max-width: 100%; border: 1px solid var(--line); background-color: var(--card); border-radius: 999px; padding: 8px 32px 8px 14px; font-size: 14px; font-weight: 500; color: var(--ink); appearance: none; cursor: pointer; field-sizing: content; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 54%, calc(100% - 13px) 54%; background-size: 5px 5px; background-repeat: no-repeat; }
 
-/* Filters (plain, no box) */
-.tabs-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
-.tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+/* Stage tabs: the one filter row */
+.tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; min-width: 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 0 11px; margin-bottom: -1px; font-size: 15px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 0 11px; font-size: 15px; color: var(--muted); font-weight: 500; white-space: nowrap; }
 .tabs button .n { font-size: 12px; color: var(--muted); margin-left: 4px; font-weight: 400; }
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.selects { display: flex; gap: 16px; padding-bottom: 6px; }
-.sel { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); min-width: 0; }
-.sel select { border: 0; background: transparent; font-size: 14px; color: var(--ink); font-weight: 500; padding: 4px 18px 4px 0; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%; background-size: 5px 5px; background-repeat: no-repeat; cursor: pointer; field-sizing: content; max-width: 100%; }
-.firm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 16px 18px; }
-.firm-label { font-size: 14px; color: var(--muted); margin-right: 4px; }
-.fchip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 14px; color: var(--body); }
-.fchip:hover { border-color: var(--line-strong); }
-.fchip svg { width: 13px; height: 13px; display: none; }
-.fchip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--card); }
-.fchip[aria-pressed="true"] svg { display: block; }
-.clear { background: none; border: 0; padding: 0 4px; font-size: 14px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
 /* List panel */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-.panel-head { display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; padding: 10px 22px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.yr { padding: 7px 22px; background: var(--page); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
 .row { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); text-align: left; display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; padding: 20px 22px; align-items: start; }
 .row:hover { background: var(--page); }
 .row:last-child { border-bottom: 0; }
@@ -209,7 +213,7 @@ button { cursor: pointer; }
 .what { display: grid; gap: 5px; min-width: 0; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
 .what h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
-.what p { font-size: 15px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.what p { font-size: 15px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .applies { font-size: 13px; color: var(--muted); }
 .applies b { color: var(--body); font-weight: 500; }
 .go { width: 18px; height: 18px; color: var(--line-strong); margin-top: 3px; }
@@ -217,6 +221,7 @@ button { cursor: pointer; }
 .more-btn { width: 100%; border: 0; border-top: 1px solid var(--line); background: var(--card); padding: 16px; font-size: 14px; font-weight: 500; color: var(--ink); }
 .more-btn:hover { background: var(--page); }
 .empty { padding: 36px 22px; text-align: center; color: var(--muted); font-size: 15px; }
+.empty button { background: none; border: 0; padding: 0; margin-left: 6px; font-size: 15px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
 .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -224,6 +229,39 @@ button { cursor: pointer; }
 .pill.s1 { background: var(--indigo-surface); color: var(--indigo); }
 .pill.s2 { background: var(--green-surface); color: var(--green); }
 .pill.sg { background: var(--blue-surface); color: var(--blue); }
+
+/* Email sign-up */
+.nav-end { display: flex; align-items: center; gap: 8px; }
+.hero-su { margin: 26px auto 0; max-width: 460px; text-align: center; }
+.hero-su .su-row { display: flex; gap: 6px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+.hero-su .su-row:focus-within { border-color: var(--ink); }
+.hero-su input[type="email"] { flex: 1; min-width: 0; border: 0; background: transparent; padding: 8px 6px 8px 16px; font-size: 16px; color: var(--ink); }
+.hero-su input[type="email"]::placeholder { color: var(--muted); }
+.hero-su input[type="email"]:focus { outline: none; }
+.hero-su .btn { border-radius: 999px; padding: 9px 18px; font-size: 15px; white-space: nowrap; }
+.hero-su .btn[disabled], .hero-su .signup-msg { min-height: 0; }
+.hero-su .signup-small { margin-top: 10px; }
+.hero-su .signup-done { justify-content: center; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+.signup { background: var(--green-surface); border-radius: 18px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 36px; align-items: center; }
+.signup h2 { font-size: 22px; letter-spacing: -0.025em; }
+.signup-copy p { margin-top: 8px; font-size: 15px; color: var(--body); max-width: 40ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.signup-row { display: flex; gap: 8px; }
+.signup input[type="email"] { flex: 1; min-width: 0; border: 1px solid var(--line-strong); background: var(--card); border-radius: 8px; padding: 10px 12px; font-size: 16px; color: var(--ink); }
+.signup input[type="email"]::placeholder { color: var(--muted); }
+.signup input[type="email"]:focus { outline: 2px solid var(--green-mid); outline-offset: 1px; border-color: var(--green-mid); }
+.signup input[aria-invalid="true"] { border-color: var(--red); }
+.hero-su .su-row:has(input[aria-invalid="true"]) { border-color: var(--red); }
+.signup .btn { border-radius: 8px; padding: 10px 18px; font-size: 15px; white-space: nowrap; justify-content: center; }
+.signup .btn[disabled] { opacity: 0.6; cursor: default; }
+.signup-msg { min-height: 20px; margin-top: 6px; font-size: 13px; color: var(--red); }
+.signup-small { font-size: 13px; color: var(--muted); }
+.signup-done { display: flex; gap: 12px; align-items: flex-start; }
+.signup-done:focus { outline: none; }
+.signup-done svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--green); }
+.signup-done b { display: block; color: var(--ink); font-weight: 600; }
+.signup-done span { font-size: 15px; color: var(--body); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 footer { padding-block: 40px 56px; }
 footer p { font-size: 13px; color: var(--muted); max-width: 72ch; }
@@ -273,31 +311,38 @@ footer p + p { margin-top: 6px; }
 @media (max-width: 720px) {
   .hero { padding-block: 40px 4px; }
   .brand span:last-child, .brand .sep { display: none; }
-  .tl { margin-top: 36px; flex-direction: column; align-items: stretch; }
-  .tl-nav { width: auto; height: auto; margin: 0 0 14px 30px; align-self: flex-start; border: 0; border-radius: 0; background: none; color: var(--green); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-  .tl-nav.next { margin: 0 0 0 30px; }
-  .tl-nav svg { display: none; }
-  .tl-nav span { display: inline; }
-  .tl-nav[disabled] { display: none; }
-  .kd, .kd.lead { flex: none; padding: 0 0 22px 32px; }
-  .kd::before { top: 0; bottom: 0; left: 8px; right: auto; width: 2px; height: auto; }
-  .kd.future::before { background: repeating-linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 11px); }
-  .kd .dot { top: 3px; left: 2px; }
-  .kd.lead .dot { top: 2px; left: 0; }
-  .today { flex: none; padding: 2px 0 22px 32px; justify-items: start; grid-auto-flow: column; gap: 8px; align-items: baseline; justify-content: start; }
-  .today::before { top: 0; bottom: 0; left: 8px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--green-mid) 50%, transparent 50%), repeating-linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 11px); }
-  .today::after { top: 11px; left: -1px; width: 20px; height: 2px; margin-left: 0; }
+  .lede { font-size: 16px; }
+  .rail { margin-top: 32px; }
+  .rail-nav button[data-slide] { display: none; }
+  .rail-head { min-height: 0; }
+  .stop { flex-basis: min(74vw, 284px); padding-right: 12px; }
+  .stop:last-child { flex-basis: calc(min(74vw, 284px) - 12px); }
+  .stop.now { flex-basis: 96px; }
+  .stop.now::before { background: linear-gradient(90deg, var(--green-mid) 42px, transparent 42px), repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
+  .stop.now::after { left: 41.5px; }
+  .stop.now:last-child { flex-basis: 84px; }
+  .stop.now:last-child::before { right: 42px; }
+  .now-tag { left: 42px; }
+  .now-tag span { display: none; }
+  .rail-track.more-r { --fade-r: 24px; }
+  .signup { grid-template-columns: 1fr; padding: 22px 18px; }
+  .signup-row { flex-direction: column; }
+  .hero-su .btn { padding-inline: 14px; }
   .sec { padding-top: 44px; }
-  .search { flex: 1 1 100%; }
-  .selects { width: 100%; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 10px; }
-  .panel-head { display: none; }
+  .tools { flex: 1 1 100%; }
+  .search { flex: 1 1 0; }
+  .yr { padding-inline: 16px; }
   .row { grid-template-columns: 1fr auto; padding: 18px 16px; gap: 8px 10px; }
   .when { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; gap: 6px; align-items: baseline; }
   .when b { font-size: 14px; }
   .go { grid-column: 2; grid-row: 2; }
   .drawer-body { padding: 20px 16px 28px; }
 }
+@media (hover: none) { .kd:hover { transform: none; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .kd, .kd-foot .go { transition: none; } .kd:hover { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
+  .rail-track { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
   .drawer { animation: slide .22s ease-out; }
   @keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
@@ -315,6 +360,7 @@ footer p + p { margin-top: 6px; }
       <span class="sep" aria-hidden="true"></span>
       <span>Regulation tracker</span>
     </div>
+    <div class="nav-end">
     <div class="country">
       <button type="button" class="country-btn" id="country-btn" aria-haspopup="true" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
@@ -326,6 +372,7 @@ footer p + p { margin-top: 6px; }
         <button type="button" role="menuitemradio" data-country="au">Australia<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
       </div>
     </div>
+    </div>
   </div>
 </header>
 
@@ -333,29 +380,77 @@ footer p + p { margin-top: 6px; }
   <section class="hero">
     <div class="wrap wide">
       <h1 id="hero-title">What's changed in UK legal regulation?</h1>
-      <div id="tl-holder"></div>
+      <p class="lede">Rules, guidance and consultations that affect law firms, checked daily against official sources.</p>
+      <div class="hero-su" id="hero-su" hidden>
+        <form class="su-form" novalidate>
+          <label class="sr" for="email-top">Work email</label>
+          <div class="su-row">
+            <input type="email" id="email-top" name="email" autocomplete="email" inputmode="email" placeholder="Work email">
+            <input type="text" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn btn-dark" data-label="Get the monthly email">Get the monthly email</button>
+          </div>
+          <p class="signup-msg" role="alert"></p>
+          <p class="signup-small">Unsubscribe any time. <a data-privacy href="https://www.legl.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
+        </form>
+        <div class="signup-done su-done" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          <p><b>You're on the list</b><span class="su-done-text"></span></p>
+        </div>
+      </div>
+      <div class="rail" id="rail">
+        <div class="rail-head">
+          <h2 class="eyebrow" id="rail-title">Key dates</h2>
+          <div class="rail-nav" id="rail-nav">
+            <button type="button" class="home" id="rail-home">Today</button>
+            <button type="button" data-slide="-1" aria-label="Earlier dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button type="button" data-slide="1" aria-label="Later dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="rail-track" id="track" role="group" aria-labelledby="rail-title"></div>
+      </div>
+      <p class="tl-empty" id="tl-empty" hidden>No key dates yet.</p>
     </div>
   </section>
 
   <section class="wrap sec">
     <div class="sec-head">
       <h2>All changes</h2>
-      <label class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="search" placeholder="Search changes" autocomplete="off" aria-label="Search changes">
-      </label>
-    </div>
-    <div class="tabs-row">
-      <div class="tabs" id="tabs" role="group" aria-label="Stage"></div>
-      <div class="selects">
-        <label class="sel" for="topic">Topic <select id="topic"></select></label>
-        <label class="sel" for="sort">Sort <select id="sort"><option value="recent">Most recent</option><option value="soon">Takes effect soonest</option></select></label>
+      <div class="tools">
+        <select class="pick" id="topic" aria-label="Topic"></select>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search" placeholder="Search" autocomplete="off" aria-label="Search changes">
+        </label>
       </div>
     </div>
-    <div class="firm" id="firm"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Stage"></div>
     <div class="panel">
-      <div class="panel-head"><span>Date</span><span>Change</span><span></span></div>
       <div id="list"></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="signup-sec" hidden>
+    <div class="signup">
+      <div class="signup-copy">
+        <h2>Get the changes by email</h2>
+        <p id="signup-sub"></p>
+      </div>
+      <div>
+        <form class="su-form" novalidate>
+          <label class="sr" for="email">Work email</label>
+          <div class="signup-row">
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="Work email">
+            <input type="text" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn btn-dark" data-label="Subscribe">Subscribe</button>
+          </div>
+          <p class="signup-msg" role="alert"></p>
+          <p class="signup-small">Unsubscribe any time. <a data-privacy href="https://www.legl.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
+        </form>
+        <div class="signup-done su-done" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          <p><b>You're on the list</b><span class="su-done-text"></span></p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -372,8 +467,7 @@ footer p + p { margin-top: 6px; }
 
 <script>
 (function () {
-  var PAGE = 5;
-  var WINDOW = 5;
+  var PAGE = 12;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var STAGE = { proposed: 'Proposed', decided: 'Decided', in_force: 'In force', guidance: 'Guidance' };
   var STAGE_CLASS = { proposed: 's0', decided: 's1', in_force: 's2', guidance: 'sg' };
@@ -381,6 +475,8 @@ footer p + p { margin-top: 6px; }
 
   /* TRACKER-DATA:START. Sample data in the same shape as the files in data/. */
   var DATA = {
+    checked: '2026-11-16',
+    digest: { demo: true, privacy_url: 'https://www.legl.com/privacy-policy' },
     countries: {
       uk: {
         name: 'United Kingdom', adj: 'UK',
@@ -525,7 +621,7 @@ footer p + p { margin-top: 6px; }
   var now = new Date();
   var TODAY = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
 
-  var state = { c: 'uk', stage: 'all', topic: 'all', sort: 'recent', firm: [], q: '', shown: PAGE, start: null, lastFocus: null };
+  var state = { c: 'uk', stage: 'all', topic: 'all', q: '', shown: PAGE, lastFocus: null };
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
 
@@ -538,6 +634,13 @@ footer p + p { margin-top: 6px; }
     return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
   }
   function startText(r) { return r.dates.in_force_text || fmt(r.dates.in_force); }
+  /* Where a change sits on the timeline: its start date, or failing that a year the regulator has named. */
+  function startKey(r) {
+    if (r.dates.in_force) return r.dates.in_force;
+    var year = /\b(20\d\d)\b/.exec(r.dates.in_force_text || '');
+    return year ? year[1] : '';
+  }
+  function ahead(d) { return Boolean(d) && d >= TODAY.slice(0, d.length); }
   function relative(d) {
     if (d.length < 10) return '';
     var days = Math.round((Date.parse(d) - Date.parse(TODAY)) / 864e5);
@@ -553,76 +656,115 @@ footer p + p { margin-top: 6px; }
   function mine() { return DATA.records.filter(function (r) { return r.country === state.c && r.status === 'live'; }); }
   function stageDate(r) { return r.dates[STAGE_DATE[r.stage]] || ''; }
   function pill(r) { return '<span class="pill ' + STAGE_CLASS[r.stage] + '"><span class="dot"></span>' + STAGE[r.stage] + '</span>'; }
-  function lowerFirst(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  /* "By early 2027" reads on after a label; "September" must keep its capital. */
+  function lowerFirst(s) { return /^(By|From|In|On|Early|Late|Mid|Paused|Not|No|After|Before|During|Around|Until|Within|Later|Subject|When|Once|Expected|Spring|Summer|Autumn|Winter|To)\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
   function startLine(r) {
-    if (r.stage === 'decided') return r.dates.in_force ? (r.dates.in_force_text ? 'Expected ' + lowerFirst(r.dates.in_force_text) : 'Starts ' + fmt(r.dates.in_force)) : 'Start date not set';
-    if (r.stage === 'proposed') return 'Start date not set';
+    if (r.stage === 'decided') return r.dates.in_force ? (r.dates.in_force_text ? 'Expected ' + lowerFirst(r.dates.in_force_text) : 'Starts ' + fmt(r.dates.in_force)) : '';
+    if (r.stage === 'proposed' && r.dates.in_force_text) return 'Start: ' + lowerFirst(r.dates.in_force_text);
     return '';
   }
   function dateCol(r) {
     var p = stageDate(r).split('-');
-    if (p.length === 1) return '<b>' + esc(p[0]) + '</b><small></small>';
-    if (p.length === 2) return '<b>' + MONTHS[+p[1] - 1] + '</b><small>' + p[0] + '</small>';
-    return '<b>' + (+p[2]) + ' ' + MONTHS[+p[1] - 1] + '</b><small>' + p[0] + '</small>';
+    if (p.length === 1) return '<b>During</b><small>the year</small>';
+    return '<b>' + (p.length === 3 ? (+p[2]) + ' ' : '') + MONTHS[+p[1] - 1] + '</b>';
   }
   function hay(r) { return [r.regulator, r.topic, r.title, r.summary, r.who_it_applies_to, r.what_changes.join(' '), STAGE[r.stage]].join(' ').toLowerCase(); }
 
-  function filtered() {
+  /* Topic and search narrow the list; the stage tabs then split what is left. */
+  function narrowed() {
     var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    var list = mine().filter(function (r) {
-      if (state.stage !== 'all' && r.stage !== state.stage) return false;
+    return mine().filter(function (r) {
       if (state.topic !== 'all' && r.topic !== state.topic) return false;
-      if (state.firm.length && r.applies_to.indexOf('all') === -1) {
-        // A chip can stand for several keys: "NSW, Victoria or WA" also finds a change that applies in Victoria alone.
-        var keys = DATA.countries[state.c].applies_to;
-        var wanted = [];
-        state.firm.forEach(function (k) { wanted = wanted.concat([k], (keys[k] && keys[k].includes) || []); });
-        if (!r.applies_to.some(function (k) { return wanted.indexOf(k) !== -1; })) return false;
-      }
-      if (words.length) { var h = hay(r); if (!words.every(function (w) { return h.indexOf(w) !== -1; })) return false; }
-      return true;
+      if (!words.length) return true;
+      var h = hay(r);
+      return words.every(function (w) { return h.indexOf(w) !== -1; });
     });
-    var soon = function (r) { return r.stage === 'decided' && r.dates.in_force ? periodStart(r.dates.in_force) : '9999'; };
-    list.sort(function (a, b) {
-      if (state.sort === 'soon' && soon(a) !== soon(b)) return soon(a) < soon(b) ? -1 : 1;
-      return periodStart(stageDate(a)) < periodStart(stageDate(b)) ? 1 : -1;
-    });
-    return list;
+  }
+  function filtered() {
+    return narrowed().filter(function (r) { return state.stage === 'all' || r.stage === state.stage; })
+      .sort(function (a, b) { return periodStart(stageDate(a)) < periodStart(stageDate(b)) ? 1 : -1; });
   }
 
-  /* Timeline: everything in force, oldest to newest, then today, then every decided change by start date. */
+  /* Timeline: everything in force, oldest to newest, then today, then what is coming by start date. */
   function sequence() {
-    var past = mine().filter(function (r) { return r.stage === 'in_force' && r.dates.in_force; })
-      .sort(function (a, b) { return periodStart(a.dates.in_force) < periodStart(b.dates.in_force) ? -1 : 1; });
-    var future = mine().filter(function (r) { return r.stage === 'decided' && r.dates.in_force; })
-      .sort(function (a, b) { return periodStart(a.dates.in_force) < periodStart(b.dates.in_force) ? -1 : 1; });
-    var seq = past.map(function (r, i) { return { r: r, future: false, lead: i === past.length - 1 }; });
+    var byStart = function (a, b) { return periodStart(startKey(a)) < periodStart(startKey(b)) ? -1 : 1; };
+    var past = mine().filter(function (r) { return r.stage === 'in_force' && r.dates.in_force; }).sort(byStart);
+    var future = mine().filter(function (r) { return (r.stage === 'decided' || r.stage === 'proposed') && ahead(startKey(r)); }).sort(byStart);
+    var seq = past.map(function (r, i) { return { r: r, latest: i === past.length - 1 }; });
     seq.push({ today: true });
-    return seq.concat(future.map(function (r, i) { return { r: r, future: true, lead: i === 0 }; }));
+    return seq.concat(future.map(function (r) { return { r: r, future: true }; }));
   }
+
+  var GO = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
   function renderTimeline() {
     var seq = sequence();
-    if (seq.length === 1) { $('tl-holder').innerHTML = '<p class="tl-empty">No key dates yet.</p>'; return; }
-    var todayAt = seq.findIndex(function (s) { return s.today; });
-    var maxStart = Math.max(0, seq.length - WINDOW);
-    if (state.start === null) state.start = Math.min(maxStart, Math.max(0, todayAt - 2));
-    state.start = Math.min(maxStart, Math.max(0, state.start));
-    var view = seq.slice(state.start, state.start + WINDOW);
+    var none = seq.length === 1;
+    $('rail').hidden = none;
+    $('tl-empty').hidden = !none;
+    if (none) return;
     var t = TODAY.split('-');
-    var arrow = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
-    var html = '<button type="button" class="tl-nav prev" data-shift="-1" aria-label="Earlier dates"' + (state.start > 0 ? '' : ' disabled') + '>' + arrow('m15 6-6 6 6 6') + '<span>Show earlier</span></button>';
-    html += view.map(function (s) {
-      if (s.today) return '<div class="today"><b>Today</b><small>' + (+t[2]) + ' ' + MONTHS[+t[1] - 1] + '</small></div>';
+    var html = seq.map(function (s) {
+      if (s.today) return '<div class="stop now"><span class="now-tag">Today<span>' + (+t[2]) + ' ' + MONTHS[+t[1] - 1] + '</span></span></div>';
       var r = s.r;
-      var label = s.future ? (s.lead ? 'Next up' : 'Coming up') : (s.lead ? 'Latest in force' : 'In force');
-      var rel = s.lead ? relative(r.dates.in_force) : '';
-      return '<button type="button" class="kd' + (s.future ? ' future' : '') + (s.lead ? ' lead' : '') + '" data-open="' + r.id + '"><span class="dot"></span>' +
-        '<span class="lbl">' + label + '</span><b>' + esc(s.future ? startText(r) : fmt(r.dates.in_force)) + '</b>' +
-        '<span class="t">' + esc(r.title) + '</span><small>' + esc(r.regulator) + (rel ? ' · ' + rel : '') + '</small></button>';
+      return '<div class="stop' + (s.future ? ' future' : '') + (s.latest ? ' latest' : '') + '"><span class="dot"></span>' +
+        '<button type="button" class="kd" data-open="' + r.id + '">' +
+        '<span class="kd-when">' + esc(s.future ? startText(r) : fmt(r.dates.in_force)) + '</span>' +
+        '<span class="kd-title">' + esc(r.title) + '</span>' +
+        '<span class="kd-foot">' + pill(r) + '<span class="reg">' + esc(r.regulator) + '</span>' + GO + '</span></button></div>';
     }).join('');
-    html += '<button type="button" class="tl-nav next" data-shift="1" aria-label="Later dates"' + (state.start < maxStart ? '' : ' disabled') + '>' + arrow('m9 6 6 6-6 6') + '<span>Show later</span></button>';
-    $('tl-holder').innerHTML = '<div class="tl" role="group" aria-label="Key dates">' + html + '</div>';
+    var track = $('track');
+    track.innerHTML = html;
+    // Open on today: the latest changes to its left, what is coming to its right.
+    var stops = railStops();
+    var past = track.querySelectorAll('.stop:not(.future):not(.now)').length;
+    var room = Math.floor((track.clientWidth - 360) / 268); // past cards that fit beside today and one card after it
+    railHome = railAt = Math.max(0, Math.min(stops.length - 1, past - Math.max(1, room)));
+    railWidth = 0;
+    railJump(stops[railAt] || 0);
+    railState();
+  }
+
+  /* Arrows and edge fades follow the scroll position, however the track was moved. */
+  var railAt = 0, railHome = 0, railWidth = 0;
+  function railJump(x) {
+    var track = $('track');
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = x;
+    track.style.scrollBehavior = '';
+  }
+  function railState() {
+    var track = $('track');
+    var stops = railStops();
+    if (railWidth && track.clientWidth !== railWidth) {
+      // The window changed width (a resize, a phone turned round): keep the same card at the left edge.
+      railJump(stops[Math.min(railAt, stops.length - 1)] || 0);
+    } else {
+      stops.forEach(function (x, i) { if (Math.abs(x - track.scrollLeft) < Math.abs(stops[railAt] - track.scrollLeft)) railAt = i; });
+    }
+    railWidth = track.clientWidth;
+    var max = track.scrollWidth - track.clientWidth;
+    var left = track.scrollLeft > 4, right = track.scrollLeft < max - 4;
+    track.classList.toggle('more-l', left);
+    track.classList.toggle('more-r', right);
+    $('rail-nav').hidden = max <= 4;
+    document.querySelector('[data-slide="-1"]').disabled = !left;
+    document.querySelector('[data-slide="1"]').disabled = !right;
+    $('rail-home').disabled = Math.abs(track.scrollLeft - Math.min(max, stops[railHome] || 0)) < 4;
+  }
+  /* Where the track rests with each card lined up at its left edge. */
+  function railStops() {
+    var track = $('track');
+    return [].map.call(track.querySelectorAll('.stop:not(.now)'), function (el) { return el.offsetLeft - track.offsetLeft - 20; });
+  }
+  function slide(dir) {
+    var track = $('track');
+    var stops = railStops();
+    if (!stops.length) return;
+    var at = 0;
+    stops.forEach(function (x, i) { if (x <= track.scrollLeft + 2) at = i; });
+    var by = Math.max(1, Math.floor(track.clientWidth / 268) - 1);
+    track.scrollTo({ left: stops[Math.max(0, Math.min(stops.length - 1, at + dir * by))] });
   }
 
   function renderTop() {
@@ -630,10 +772,11 @@ footer p + p { margin-top: 6px; }
     $('country-name').textContent = C.name;
     $('hero-title').textContent = 'What’s changed in ' + C.adj + ' legal regulation?';
     $('sources-line').textContent = 'Sources: ' + C.sources + '.';
-    var checked = mine().map(function (r) { return r.last_checked; }).sort().pop();
+    var checked = DATA.checked || mine().map(function (r) { return r.last_checked; }).sort().pop();
     $('checked-line').textContent = 'Checked every morning against the official source' + (checked ? ', last on ' + fmt(checked) : '') + '. Summaries are for information only and are not legal advice.';
     // Only countries that have changes are offered.
     document.querySelector('.country').hidden = Object.keys(DATA.countries).length < 2;
+    renderSignup();
     document.querySelectorAll('[data-country]').forEach(function (b) {
       var on = b.getAttribute('data-country') === state.c;
       b.hidden = !DATA.countries[b.getAttribute('data-country')];
@@ -643,43 +786,93 @@ footer p + p { margin-top: 6px; }
   }
 
   function renderFilters() {
-    var all = mine();
-    var counts = { all: all.length, in_force: 0, decided: 0, proposed: 0, guidance: 0 };
-    all.forEach(function (r) { counts[r.stage]++; });
+    var all = mine(), some = narrowed();
+    var counts = { all: some.length, in_force: 0, decided: 0, proposed: 0, guidance: 0 };
+    var has = {}, topics = {};
+    some.forEach(function (r) { counts[r.stage]++; });
+    all.forEach(function (r) { has[r.stage] = true; topics[r.topic] = (topics[r.topic] || 0) + 1; });
     var tabs = [['all', 'All'], ['in_force', 'In force'], ['decided', 'Decided'], ['proposed', 'Proposed'], ['guidance', 'Guidance']];
-    $('tabs').innerHTML = tabs.filter(function (t) { return t[0] === 'all' || counts[t[0]]; }).map(function (t) {
+    $('tabs').innerHTML = tabs.filter(function (t) { return t[0] === 'all' || has[t[0]]; }).map(function (t) {
       return '<button type="button" data-stage="' + t[0] + '" aria-pressed="' + (state.stage === t[0]) + '">' + t[1] + '<span class="n">' + counts[t[0]] + '</span></button>';
     }).join('');
-    var topics = {};
-    all.forEach(function (r) { topics[r.topic] = true; });
-    var tl = Object.keys(topics).sort();
-    if (state.topic !== 'all' && tl.indexOf(state.topic) === -1) state.topic = 'all';
-    $('topic').innerHTML = '<option value="all">All</option>' + tl.map(function (t) { return '<option' + (t === state.topic ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
-    $('sort').value = state.sort;
-    var tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
-    var keys = DATA.countries[state.c].applies_to;
-    var any = state.stage !== 'all' || state.topic !== 'all' || state.firm.length || state.sort !== 'recent' || state.q;
-    $('firm').innerHTML = '<span class="firm-label">My firm does this:</span>' + Object.keys(keys).filter(function (k) { return keys[k].chip; }).map(function (k) {
-      return '<button type="button" class="fchip" data-firm="' + k + '" aria-pressed="' + (state.firm.indexOf(k) !== -1) + '">' + tick + esc(keys[k].chip) + '</button>';
-    }).join('') + (any ? '<button type="button" class="clear" id="clear">Clear</button>' : '');
+    // Biggest topics first; "Other" always last.
+    var names = Object.keys(topics).sort(function (a, b) { return (a === 'Other') - (b === 'Other') || topics[b] - topics[a] || (a < b ? -1 : 1); });
+    if (state.topic !== 'all' && names.indexOf(state.topic) === -1) state.topic = 'all';
+    $('topic').innerHTML = '<option value="all">All topics</option>' + names.map(function (t) {
+      return '<option value="' + esc(t) + '"' + (t === state.topic ? ' selected' : '') + '>' + esc(t) + ' (' + topics[t] + ')</option>';
+    }).join('');
   }
 
   function renderList() {
     var list = filtered();
     var A = DATA.countries[state.c].applies_to;
-    var arrow = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-    if (!list.length) { $('list').innerHTML = '<div class="empty">No changes match. Try removing a filter.</div>'; return; }
+    if (!list.length) { $('list').innerHTML = '<div class="empty">No changes match.<button type="button" id="reset">Show all</button></div>'; return; }
+    // Newest first reads as a diary: one band per year, so the date column only needs the day.
+    var year = '';
     var rows = list.slice(0, state.shown).map(function (r) {
       var start = startLine(r);
-      return '<button type="button" class="row" data-open="' + r.id + '">' +
+      var y = stageDate(r).slice(0, 4);
+      var band = y !== year ? '<div class="yr">' + esc(y) + '</div>' : '';
+      year = y;
+      return band + '<button type="button" class="row" data-open="' + r.id + '">' +
         '<span class="when">' + dateCol(r) + '</span>' +
         '<span class="what"><span class="meta">' + pill(r) + '<span>' + esc(r.regulator) + (start ? ' · ' + esc(start) : '') + '</span></span>' +
         '<h3>' + esc(r.title) + '</h3><p>' + esc(r.summary) + '</p>' +
         '<span class="applies">Applies to <b>' + r.applies_to.map(function (k) { return esc(A[k].label); }).join(', ') + '</b></span></span>' +
-        arrow + '</button>';
+        GO + '</button>';
     }).join('');
     var left = list.length - state.shown;
     $('list').innerHTML = rows + (left > 0 ? '<button type="button" class="more-btn" id="more">Show ' + Math.min(left, PAGE) + ' more</button>' : '');
+  }
+
+  /* Email sign-up. Shown only when the build knows which HubSpot form to send to (or in a demo build). */
+  function signupOn() { var d = DATA.digest; return Boolean(d && (d.demo || (d.forms && d.forms[state.c]))); }
+  function all(sel) { return [].slice.call(document.querySelectorAll(sel)); }
+  function renderSignup() {
+    var on = signupOn();
+    $('signup-sec').hidden = !on;
+    $('hero-su').hidden = !on;
+    if (!on) return;
+    $('signup-sub').textContent = 'One email a month with what changed in ' + DATA.countries[state.c].adj + ' legal regulation.';
+    if (DATA.digest.privacy_url) all('[data-privacy]').forEach(function (a) { a.href = DATA.digest.privacy_url; });
+    all('.su-form').forEach(function (form) { form.hidden = false; signupError(form, ''); });
+    all('.su-done').forEach(function (done) { done.hidden = true; });
+  }
+  function signupError(form, text) {
+    form.querySelector('.signup-msg').textContent = text;
+    if (text) form.elements.email.setAttribute('aria-invalid', 'true'); else form.elements.email.removeAttribute('aria-invalid');
+  }
+  function sendSignup(email) {
+    var d = DATA.digest;
+    if (d.demo) return new Promise(function (done) { setTimeout(done, 500); });
+    var body = { fields: [{ name: 'email', value: email }], context: { pageUri: location.href, pageName: document.title } };
+    if (d.subscription_id) {
+      body.legalConsentOptions = { consent: { consentToProcess: true, text: 'I agree to Legl storing my email address to send me this update.',
+        communications: [{ value: true, subscriptionTypeId: d.subscription_id, text: 'I agree to receive the monthly regulation tracker email from Legl.' }] } };
+    }
+    return fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + encodeURIComponent(d.portal_id) + '/' + encodeURIComponent(d.forms[state.c]), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (res) { if (!res.ok) throw new Error('HubSpot answered ' + res.status); });
+  }
+  function onSignup(e) {
+    var form = e.target.closest('.su-form');
+    if (!form) return;
+    e.preventDefault();
+    var email = form.elements.email.value.trim();
+    if (form.elements.website.value) return; // filled in only by bots
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { signupError(form, 'Enter a full email address.'); form.elements.email.focus(); return; }
+    signupError(form, '');
+    var go = form.querySelector('button[type="submit"]');
+    go.disabled = true; go.textContent = 'Subscribing…';
+    sendSignup(email).then(function () {
+      // One sign-up answers both boxes on the page.
+      all('.su-form').forEach(function (f) { f.hidden = true; f.reset(); });
+      all('.su-done-text').forEach(function (el) { el.textContent = 'We’ll send ' + email + ' the ' + DATA.countries[state.c].adj + ' changes at the start of each month.'; });
+      all('.su-done').forEach(function (done) { done.hidden = false; });
+      form.parentNode.querySelector('.su-done').focus();
+    }).catch(function () {
+      signupError(form, 'That didn’t go through. Please try again in a moment.');
+    }).then(function () { go.disabled = false; go.textContent = go.getAttribute('data-label'); });
   }
 
   function renderAll() { renderTop(); renderTimeline(); renderFilters(); renderList(); }
@@ -715,12 +908,15 @@ footer p + p { margin-top: 6px; }
           '<a class="btn" href="' + esc(r.source.url) + '" target="_blank" rel="noopener">Read on ' + esc(r.source.name) + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>' +
         '<div class="hook"><p>Getting your firm ready for changes like this? Legl helps law firms onboard clients, run AML checks and take payments in one place.</p><div class="row-end"><a class="btn btn-dark" href="https://www.legl.com" target="_blank" rel="noopener">See how Legl helps</a></div></div>' +
       '</div>';
+    setHash(r.id);
     $('drawer').hidden = false;
     $('scrim').hidden = false;
     document.body.classList.add('locked');
     $('close').focus();
   }
+  function setHash(id) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
   function closeDrawer() {
+    setHash('');
     $('drawer').hidden = true;
     $('scrim').hidden = true;
     document.body.classList.remove('locked');
@@ -730,7 +926,7 @@ footer p + p { margin-top: 6px; }
   /* Country */
   function setCountry(c) {
     if (!DATA.countries[c]) return;
-    state.c = c; state.stage = 'all'; state.topic = 'all'; state.firm = []; state.sort = 'recent'; state.q = ''; state.shown = PAGE; state.start = null;
+    state.c = c; state.stage = 'all'; state.topic = 'all'; state.q = ''; state.shown = PAGE;
     $('search').value = '';
     try { localStorage.setItem('legl-tracker-country', c); } catch (e) {}
     renderAll();
@@ -744,42 +940,35 @@ footer p + p { margin-top: 6px; }
   /* Events */
   $('country-btn').addEventListener('click', function (e) { e.stopPropagation(); toggleMenu($('country-menu').hidden); });
   $('search').addEventListener('input', function (e) {
-    var had = Boolean(state.q);
     state.q = e.target.value.trim();
-    state.shown = PAGE;
-    if (had !== Boolean(state.q)) renderFilters();
-    renderList();
+    refreshList();
   });
   $('topic').addEventListener('change', function (e) { state.topic = e.target.value; refreshList(); });
-  $('sort').addEventListener('change', function (e) { state.sort = e.target.value; refreshList(); });
   $('scrim').addEventListener('click', closeDrawer);
+  document.addEventListener('submit', onSignup);
+  document.addEventListener('input', function (e) {
+    var form = e.target.name === 'email' && e.target.closest('.su-form');
+    if (form && form.querySelector('.signup-msg').textContent) signupError(form, '');
+  });
+  var railTick = 0;
+  var railSoon = function () { cancelAnimationFrame(railTick); railTick = requestAnimationFrame(railState); };
+  $('track').addEventListener('scroll', railSoon, { passive: true });
+  window.addEventListener('resize', railSoon);
 
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t.closest('.country')) toggleMenu(false);
     var cb = t.closest('[data-country]');
     if (cb) { toggleMenu(false); setCountry(cb.getAttribute('data-country')); return; }
-    var shift = t.closest('[data-shift]');
-    if (shift) {
-      var dir = +shift.getAttribute('data-shift');
-      state.start += dir;
-      renderTimeline();
-      var same = document.querySelector('[data-shift="' + dir + '"]');
-      (same && !same.disabled ? same : document.querySelector('[data-shift="' + (-dir) + '"]')).focus();
-      return;
-    }
+    var sl = t.closest('[data-slide]');
+    if (sl) { slide(+sl.getAttribute('data-slide')); return; }
     var op = t.closest('[data-open]');
     if (op) { openDrawer(op.getAttribute('data-open')); return; }
     if (t.closest('#close')) { closeDrawer(); return; }
     var st = t.closest('[data-stage]');
     if (st) { state.stage = st.getAttribute('data-stage'); refreshList(); return; }
-    var fm = t.closest('[data-firm]');
-    if (fm) {
-      var k = fm.getAttribute('data-firm'), i = state.firm.indexOf(k);
-      if (i === -1) state.firm.push(k); else state.firm.splice(i, 1);
-      refreshList(); return;
-    }
-    if (t.closest('#clear')) { state.stage = 'all'; state.topic = 'all'; state.firm = []; state.sort = 'recent'; state.q = ''; $('search').value = ''; refreshList(); return; }
+    if (t.closest('#reset')) { state.stage = 'all'; state.topic = 'all'; state.q = ''; $('search').value = ''; refreshList(); return; }
+    if (t.closest('#rail-home')) { $('track').scrollTo({ left: railStops()[railHome] || 0 }); return; }
     if (t.closest('#more')) { state.shown += PAGE; renderList(); return; }
   });
   document.addEventListener('keydown', function (e) {
@@ -787,10 +976,14 @@ footer p + p { margin-top: 6px; }
   });
 
   var start = Object.keys(DATA.countries)[0];
-  var h = (location.hash || '').replace('#', '');
-  if (DATA.countries[h]) start = h;
+  var h = decodeURIComponent((location.hash || '').replace('#', ''));
+  var linked = byId(h);
+  if (linked && (linked.status !== 'live' || !DATA.countries[linked.country])) linked = null;
+  if (linked) start = linked.country;
+  else if (DATA.countries[h]) start = h;
   else { try { var saved = localStorage.getItem('legl-tracker-country'); if (DATA.countries[saved]) start = saved; } catch (e) {} }
   state.c = start;
   renderAll();
+  if (linked) openDrawer(linked.id);
 })();
 </script>

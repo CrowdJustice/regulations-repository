@@ -136,6 +136,10 @@ Nothing is hosted from this repository. After every daily check and admin action
 
 **The admin page:** download `admin.html` from the `published` branch and open it in a browser. It is not on any website, so there is nothing public to find. Download it again after the admin page itself changes.
 
+**Monthly email:** each build also writes `feed-uk.xml` and `feed-au.xml` to the `published` branch. A feed lists what the daily check added, updated or moved into force in the last 45 days (never what a run of the past loaded, and never an archived change). HubSpot reads it on the 1st of each month and emails what is new. Set `digest.site_url` in `agent/config.json` once the tracker has an address, so the email links to the tracker instead of the official source.
+
+**Email sign-up:** the public page has a sign-up box for a monthly email. It stays hidden until `digest.forms` in `agent/config.json` names the HubSpot form for a country, then it sends the address straight to that form. `node agent/build-page.mjs --demo-signup yes` shows it in a preview without sending anything.
+
 ## To switch it on
 
 Everything is built and tested. Two things are left.

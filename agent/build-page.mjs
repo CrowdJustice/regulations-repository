@@ -1,15 +1,18 @@
 #!/usr/bin/env node
-// Builds the tracker's output into site/: the public page (index.html), its data alone (tracker.json) and the admin page (admin.html).
+// Builds the tracker's output into site/: the public page (index.html), its data alone (tracker.json),
+// a "what's new" feed per country for the monthly email (feed-uk.xml) and the admin page (admin.html).
 // The public page gets the live records from data/. The admin page gets no data at all: it reads the repository itself.
 //
-//   node agent/build-page.mjs [--out DIR] [--root DIR] [--fragment FILE]
+//   node agent/build-page.mjs [--out DIR] [--root DIR] [--fragment FILE] [--demo-signup yes]
 //
 // --fragment also writes the public page without the <html> wrapper, for previews that add their own.
+// --demo-signup shows the email sign-up in a preview before the HubSpot form exists; it sends nothing.
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { createStore } from './lib/store.mjs';
+import { feedItems, buildFeed } from './lib/feed.mjs';
 
 const agentDir = import.meta.dirname;
 const args = {};
@@ -30,6 +33,17 @@ function fill(text, name, content) {
 
 const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0] ?? '');
 const data = { countries: {}, records: [] };
+
+// The date of the last run, so the page can say when it was last checked even on a day with nothing new.
+const logDir = path.join(root, 'data', 'log');
+const runFiles = (await readdir(logDir).catch(() => [])).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+if (runFiles.length) data.checked = runFiles.at(-1).slice(0, 10);
+
+// The email sign-up appears for a country only once its HubSpot form is named in config.json.
+const digest = cfg.digest ?? {};
+const forms = Object.fromEntries(Object.entries(digest.forms ?? {}).filter(([, id]) => id));
+if (args['demo-signup']) data.digest = { demo: true, privacy_url: digest.privacy_url };
+else if (digest.portal_id && Object.keys(forms).length) data.digest = { portal_id: digest.portal_id, forms, subscription_id: digest.subscription_id || undefined, privacy_url: digest.privacy_url };
 
 for (const [code, country] of Object.entries(cfg.countries)) {
   const records = (await store.loadRecords(code)).filter((r) => r.status === 'live');
@@ -88,6 +102,19 @@ await mkdir(outDir, { recursive: true });
 await writeFile(path.join(outDir, 'index.html'), publicPage);
 await writeFile(path.join(outDir, 'admin.html'), adminPage);
 // The same data on its own, for a website that wants to show the tracker in its own design.
+// ---- The "what's new" feeds ----
+
+const today = new Date().toISOString().slice(0, 10);
+const runs = [];
+for (const file of runFiles.slice(-60)) runs.push(...[].concat(JSON.parse(await readFile(path.join(logDir, file), 'utf8'))));
+const feeds = {};
+for (const [code, country] of Object.entries(cfg.countries)) {
+  if (!data.countries[code]) continue;
+  const items = feedItems({ runs, records: await store.loadRecords(code), country: code, today });
+  feeds[code] = items.length;
+  await writeFile(path.join(outDir, `feed-${code}.xml`), buildFeed({ items, country: code, name: country.name, adjective: country.adjective, labels: cfg.applies_to[code], siteUrl: digest.site_url, today }));
+}
+
 await writeFile(path.join(outDir, 'tracker.json'), `${JSON.stringify({ built_at: new Date().toISOString(), ...data }, null, 1)}\n`);
 if (args.fragment) await writeFile(path.resolve(args.fragment), fragment);
-console.log(`Built ${path.relative(root, outDir) || '.'}: ${data.records.length} changes across ${Object.keys(data.countries).length} countries, plus the data feed and the admin page.`);
+console.log(`Built ${path.relative(root, outDir) || '.'}: ${data.records.length} changes across ${Object.keys(data.countries).length} countries, plus the data, the email feeds (${Object.entries(feeds).map(([c, n]) => `${c}: ${n}`).join(', ')}) and the admin page.`);
