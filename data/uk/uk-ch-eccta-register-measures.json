@@ -1,0 +1,36 @@
+{
+  "id": "uk-ch-eccta-register-measures",
+  "country": "uk",
+  "status": "live",
+  "regulator": "Companies House",
+  "title": "New Companies House powers and duties on addresses, email and lawful purpose",
+  "summary": "Since 4 March 2024, Companies House has stronger powers to query and remove inaccurate information. Companies must have an appropriate registered office and give a registered email address.",
+  "what_changes": [
+    "All companies must have an appropriate registered office address at all times. A PO Box cannot be used as the registered office.",
+    "All companies must give Companies House a registered email address.",
+    "Subscribers must confirm a company is formed for a lawful purpose. Confirmation statements must confirm its future activities will be lawful.",
+    "Companies House can query information, ask for evidence, check company names more strictly and remove inaccurate information."
+  ],
+  "applies_to": [
+    "corporate"
+  ],
+  "who_it_applies_to": "Firms that form companies or file with Companies House for client companies, and incorporated firms with their own filing duties.",
+  "topic": "Fraud and economic crime",
+  "stage": "in_force",
+  "dates": {
+    "in_force": "2024-03-04"
+  },
+  "source": {
+    "name": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/companies-house-begins-phased-roll-out-of-new-powers-to-tackle-fraud"
+  },
+  "last_checked": "2026-12-02",
+  "history": [
+    {
+      "date": "2024-03-04",
+      "event": "First Economic Crime and Corporate Transparency Act measures came into force on 4 March 2024.",
+      "url": "https://www.gov.uk/government/news/companies-house-begins-phased-roll-out-of-new-powers-to-tackle-fraud"
+    }
+  ],
+  "admin_notes": []
+}
