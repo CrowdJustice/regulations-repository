@@ -103,5 +103,85 @@
     "cost_usd": 0,
     "stopped_early": null,
     "finished_at": "2026-12-02T06:41:15.208Z"
+  },
+  {
+    "date": "2026-12-02",
+    "since": "2026-10-03",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [],
+    "published": [
+      {
+        "id": "au-agd-privacy-act-reform",
+        "country": "au",
+        "title": "Draft bill to strengthen the Privacy Act 1988",
+        "regulator": "AGD",
+        "stage": "proposed",
+        "source": "https://consultations.ag.gov.au/rights-and-protections/privacy-reform",
+        "summary": "The Australian Government has released the Exposure Draft Privacy Amendment (Personal Data Protection) Bill 2026 to modernise and strengthen privacy law. The Bill is a draft and the government is still considering it."
+      },
+      {
+        "id": "uk-gov-iran-sanctions-expansion",
+        "country": "uk",
+        "title": "Wider UK sanctions on Iran covering finance, investment, bonds, gold and energy",
+        "regulator": "UK Government",
+        "stage": "in_force",
+        "source": "http://www.legislation.gov.uk/uksi/2026/983/made",
+        "summary": "Since 29 September 2026, the UK's Iran sanctions include new bans on lending to, investing in and forming joint ventures with Iranian energy and nuclear-linked businesses, and on services that help Iran issue bonds."
+      },
+      {
+        "id": "uk-sra-prescribed-event-notifications",
+        "country": "uk",
+        "title": "Firms to notify SRA of mergers, acquisitions and holding client money",
+        "regulator": "SRA",
+        "stage": "proposed",
+        "source": "https://www.sra.org.uk/news/news/releases/consumer-protection-review-consultation-2026",
+        "summary": "The SRA has proposed a new rule that would require law firms to notify it of set events. These are starting to hold or receive client money, and merging with or acquiring other firms."
+      }
+    ],
+    "updated": [
+      {
+        "id": "uk-sra-solicitor-competence-statement",
+        "country": "uk",
+        "title": "Updates to the Statement of Solicitor Competence and FLK proposed",
+        "regulator": "SRA",
+        "stage": "proposed",
+        "source": "https://www.sra.org.uk/sra/consultations/consultation-listing/review-competence/?s=o",
+        "summary": "The SRA is consulting on updates to the Statement of Solicitor Competence and the SQE functioning legal knowledge. The Statement sets the competence standards expected of all solicitors throughout their careers.",
+        "what_changed": [
+          "in force date not set → 2027-09",
+          "in force text date September; year not stated → not set",
+          "summary reworded",
+          "what changes reworded"
+        ],
+        "event": "Consultation page confirmed final versions are due in April 2027, with changes taking effect from September 2027."
+      }
+    ],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "The Economic Crime and Corporate Transparency Act 2023 (Commencement No. 4) Regulations 2025",
+        "url": "http://www.legislation.gov.uk/uksi/2025/349/made",
+        "reason": "This 2025 commencement order doesn't say which organisations the failure to prevent fraud offence covers, so no one can accurately be listed as covered; its identity verification measures are already in uk-ch-identity-verification.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "Client money in legal services: Notifying the SRA of changes to help identify and act on risks",
+        "url": "https://www.sra.org.uk/sra/consultations/consultation-listing/identify-risks/?s=c",
+        "reason": "The tracker already holds this consultation as uk-sra-prescribed-event-notifications, and the closed consultation page changes no stage, date, scope or requirement.",
+        "country": "uk",
+        "source": "sra-consultations"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 0,
+    "cost_usd": 1.38,
+    "stopped_early": null,
+    "finished_at": "2026-12-02T11:19:46.078Z"
   }
 ]

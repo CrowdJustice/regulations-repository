@@ -128,12 +128,11 @@
     "listed": "2025-03-03"
   },
   "http://www.legislation.gov.uk/uksi/2025/349/made": {
-    "decision": "held",
-    "review_file": "review/2026-11-20-uk-dbt-failure-to-prevent-fraud-0522e4.json",
-    "date": "2026-11-20",
+    "decision": "ignored",
+    "reason": "This 2025 commencement order doesn't say which organisations the failure to prevent fraud offence covers, so no one can accurately be listed as covered; its identity verification measures are already in uk-ch-identity-verification.",
+    "date": "2026-12-02",
     "source": "legislation-new",
-    "hash": "774c9eb8780ad297",
-    "listed": "2025-03-14"
+    "hash": "51b66829086a2904"
   },
   "http://www.legislation.gov.uk/uksi/2025/394/made": {
     "decision": "ignored",
@@ -280,12 +279,11 @@
     "listed": "2026-01-23"
   },
   "http://www.legislation.gov.uk/uksi/2026/983/made": {
-    "decision": "held",
-    "review_file": "review/2026-11-20-uk-gov-iran-sanctions-expansion-ee73e9.json",
-    "date": "2026-11-20",
+    "decision": "new",
+    "record_id": "uk-gov-iran-sanctions-expansion",
+    "date": "2026-12-02",
     "source": "legislation-new",
-    "hash": "31c8eda42aac124a",
-    "listed": "2026-09-08"
+    "hash": "31c8eda42aac124a"
   },
   "http://www.legislation.gov.uk/wsi/2025/395/made": {
     "decision": "ignored",
@@ -499,9 +497,9 @@
     "hash": "51e202ad8113a3bd"
   },
   "https://consultations.ag.gov.au/rights-and-protections/privacy-reform": {
-    "decision": "held",
-    "review_file": "review/2026-11-20-au-agd-privacy-act-reform-35049d.json",
-    "date": "2026-11-20",
+    "decision": "new",
+    "record_id": "au-agd-privacy-act-reform",
+    "date": "2026-12-02",
     "source": "agd-consultations",
     "hash": "0e7af263ad02e2e5"
   },
@@ -4130,9 +4128,9 @@
     "hash": "dc0b4d965706add2"
   },
   "https://www.sra.org.uk/news/news/releases/consumer-protection-review-consultation-2026": {
-    "decision": "held",
-    "review_file": "review/2026-11-20-uk-sra-prescribed-event-notifications-78efe3.json",
-    "date": "2026-11-20",
+    "decision": "new",
+    "record_id": "uk-sra-prescribed-event-notifications",
+    "date": "2026-12-02",
     "source": "sra-news",
     "hash": "360956c036252ace"
   },
@@ -4396,9 +4394,9 @@
     "hash": "4d59d9903b3dc953"
   },
   "https://www.sra.org.uk/sra/consultations/consultation-listing/identify-risks/?s=c": {
-    "decision": "held",
-    "review_file": "review/2026-11-20-uk-sra-prescribed-notifiable-events-6cbc92.json",
-    "date": "2026-11-20",
+    "decision": "ignored",
+    "reason": "The tracker already holds this consultation as uk-sra-prescribed-event-notifications, and the closed consultation page changes no stage, date, scope or requirement.",
+    "date": "2026-12-02",
     "source": "sra-consultations",
     "hash": "08d38ed869f61529"
   },
@@ -4424,9 +4422,9 @@
     "hash": "8087e2b25a413e4f"
   },
   "https://www.sra.org.uk/sra/consultations/consultation-listing/review-competence/?s=o": {
-    "decision": "held",
-    "review_file": "review/2026-11-16-uk-sra-solicitor-competence-statement.json",
-    "date": "2026-11-16",
+    "decision": "updated",
+    "record_id": "uk-sra-solicitor-competence-statement",
+    "date": "2026-12-02",
     "source": "sra-consultations",
     "hash": "f51126317b506248"
   },
