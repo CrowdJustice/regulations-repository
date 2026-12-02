@@ -851,7 +851,7 @@ footer p + p { margin-top: 6px; }
     var body = { fields: [{ name: 'email', value: email }], context: { pageUri: location.href, pageName: document.title } };
     if (d.subscription_id) {
       body.legalConsentOptions = { consent: { consentToProcess: true, text: 'I agree to Legl storing my email address to send me this update.',
-        communications: [{ value: true, subscriptionTypeId: d.subscription_id, text: 'I agree to receive the monthly regulation tracker email from Legl.' }] } };
+        communications: [{ value: true, subscriptionTypeId: Number(d.subscription_id), text: 'I agree to receive the monthly regulation tracker email from Legl.' }] } };
     }
     return fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + encodeURIComponent(d.portal_id) + '/' + encodeURIComponent(d.forms[state.c]), {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
