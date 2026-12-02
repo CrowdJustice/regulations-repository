@@ -1,0 +1,37 @@
+{
+  "id": "au-vlsbc-bank-impersonation-scams",
+  "country": "au",
+  "status": "live",
+  "regulator": "VLSB+C",
+  "title": "Warning on bank impersonation scams targeting law practice trust accounts",
+  "summary": "The VLSB+C warns of a significant rise in scammers posing as a law practice's bank to get information that lets them steal money from the practice's trust accounts.",
+  "what_changes": [
+    "Scammers make calls look like they come from the bank's number and fake messages so they appear in genuine bank message threads.",
+    "Scammers ask for passwords, account numbers, one-time codes, PINs or tokens, or for funds to be moved to a 'safe account'.",
+    "Recommends contacting the bank separately, using contact details from the banking app, bank website, statement or card.",
+    "Recommends reporting incidents, including near misses, to the banks involved and to the VLSB+C through its lawyer enquiry form."
+  ],
+  "applies_to": [
+    "vic",
+    "trust"
+  ],
+  "who_it_applies_to": "Victorian law practices that hold trust money, and the lawyers who deal with their bank accounts.",
+  "topic": "Fraud and economic crime",
+  "stage": "guidance",
+  "dates": {
+    "published": "2024-12-04"
+  },
+  "source": {
+    "name": "VLSB+C",
+    "url": "https://lsbc.vic.gov.au/news-updates/news/warning-increase-impersonation-scams-targeting-law-practice-bank-accounts"
+  },
+  "last_checked": "2026-12-02",
+  "history": [
+    {
+      "date": "2024-12-04",
+      "event": "VLSB+C warned of a rise in bank impersonation scams targeting law practice trust accounts.",
+      "url": "https://lsbc.vic.gov.au/news-updates/news/warning-increase-impersonation-scams-targeting-law-practice-bank-accounts"
+    }
+  ],
+  "admin_notes": []
+}
