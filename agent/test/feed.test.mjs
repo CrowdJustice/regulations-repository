@@ -53,7 +53,8 @@ test('the feed is valid RSS, escapes text, and links to the tracker once it has 
   assert.match(bare, /<guid isPermaLink="false">uk-a:2026-11-27<\/guid>/);
   assert.match(bare, /<pubDate>Fri, 27 Nov 2026 07:00:00 GMT<\/pubDate>/);
   assert.match(bare, /A &lt;summary&gt; &amp; more\./);
-  assert.match(bare, /Applies to: All firms/);
+  assert.match(bare, /Applies to <span[^>]*>All firms<\/span>/);
+  assert.match(bare, /<a href="https:\/\/example.org\/uk-a"[^>]*>Fees &amp; &lt;costs&gt;<\/a>/, 'the item carries its own linked title');
   const placed = buildFeed({ ...base, siteUrl: 'https://www.legl.com/regulation-tracker' });
   assert.match(placed, /<link>https:\/\/www.legl.com\/regulation-tracker#uk-a<\/link>/);
   // Every tag that opens also closes.

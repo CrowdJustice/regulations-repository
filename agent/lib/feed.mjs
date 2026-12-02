@@ -5,6 +5,9 @@
 
 const STAGE = { proposed: 'Proposed', decided: 'Decided', in_force: 'In force', guidance: 'Guidance' };
 const DAY = 864e5;
+// The stage label's colours in the email: [background, text]. They match the public page.
+const PILL = { proposed: ['#FFF3D6', '#8A5C00'], decided: ['#EFEEFF', '#4F46E5'], in_force: ['#E6F8F4', '#018568'], guidance: ['#EBF9FF', '#00739F'] };
+const FONT = 'font-family:Lato,Tahoma,Arial,sans-serif;';
 
 const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -38,11 +41,21 @@ export function buildFeed({ items, country, name, adjective, labels, siteUrl, to
   const stamp = (date) => new Date(`${date}T07:00:00Z`).toUTCString();
   const entries = items.map(({ date, record: r }) => {
     const applies = r.applies_to.map((key) => labels[key]?.label ?? key).join(', ');
-    const body = `<p><strong>${esc(STAGE[r.stage] ?? r.stage)}</strong> · ${esc(r.regulator)}</p><p>${esc(r.summary)}</p><p>Applies to: ${esc(applies)}</p>`;
+    const link = esc(siteUrl ? `${siteUrl}#${r.id}` : r.source.url);
+    const [pillBg, pillInk] = PILL[r.stage] ?? PILL.guidance;
+    // The whole item as the email shows it. Styles are written on each tag because email programs ignore style sheets.
+    const body = [
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:20px 0;border-top:1px solid #E5E7EB;">',
+      `<p style="margin:0 0 10px;${FONT}font-size:13px;line-height:20px;color:#6B7280;"><span style="background-color:${pillBg};color:${pillInk};font-weight:bold;padding:3px 9px;border-radius:10px;">${esc(STAGE[r.stage] ?? r.stage)}</span>&nbsp;&nbsp;${esc(r.regulator)}</p>`,
+      `<p style="margin:0 0 6px;${FONT}font-size:18px;line-height:25px;font-weight:bold;"><a href="${link}" style="color:#1B1B1B;text-decoration:none;">${esc(r.title)}</a></p>`,
+      `<p style="margin:0 0 10px;${FONT}font-size:15px;line-height:23px;color:#3F444B;">${esc(r.summary)}</p>`,
+      `<p style="margin:0;${FONT}font-size:13px;line-height:20px;color:#6B7280;">Applies to <span style="color:#3F444B;">${esc(applies)}</span> &nbsp;&middot;&nbsp; <a href="${link}" style="color:#018568;font-weight:bold;text-decoration:none;">Read more &rarr;</a></p>`,
+      '</td></tr></table>',
+    ].join('');
     return [
       '  <item>',
       `    <title>${esc(r.title)}</title>`,
-      `    <link>${esc(siteUrl ? `${siteUrl}#${r.id}` : r.source.url)}</link>`,
+      `    <link>${link}</link>`,
       `    <guid isPermaLink="false">${esc(`${r.id}:${date}`)}</guid>`,
       `    <pubDate>${stamp(date)}</pubDate>`,
       `    <category>${esc(r.topic)}</category>`,
