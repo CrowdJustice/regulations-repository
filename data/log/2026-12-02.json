@@ -183,5 +183,910 @@
     "cost_usd": 1.38,
     "stopped_early": null,
     "finished_at": "2026-12-02T11:19:46.078Z"
+  },
+  {
+    "date": "2026-12-02",
+    "since": "2024-01-01",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 50,
+        "relevant": 50,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 12,
+        "relevant": 12,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 110,
+        "relevant": 110,
+        "read": 35
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 600,
+        "relevant": 29,
+        "read": 3
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 400,
+        "relevant": 166,
+        "read": 34
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 200,
+        "relevant": 81,
+        "read": 5
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 6180,
+        "relevant": 70,
+        "read": 33
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 32,
+        "relevant": 32,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 149,
+        "relevant": 149,
+        "read": 2
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 5,
+        "relevant": 5,
+        "read": 0
+      }
+    ],
+    "published": [
+      {
+        "id": "uk-ch-eccta-register-measures",
+        "country": "uk",
+        "title": "New Companies House powers and duties on addresses, email and lawful purpose",
+        "regulator": "Companies House",
+        "stage": "in_force",
+        "source": "https://www.gov.uk/government/news/companies-house-begins-phased-roll-out-of-new-powers-to-tackle-fraud",
+        "summary": "Since 4 March 2024, Companies House has stronger powers to query and remove inaccurate information. Companies must have an appropriate registered office and give a registered email address."
+      },
+      {
+        "id": "uk-hmt-high-risk-country-definition",
+        "country": "uk",
+        "title": "High-risk third countries for enhanced due diligence now follow FATF lists",
+        "regulator": "HM Treasury",
+        "stage": "in_force",
+        "source": "http://www.legislation.gov.uk/uksi/2024/69/made",
+        "summary": "Since 23 January 2024, a high-risk third country under the Money Laundering Regulations means any country on the FATF's call-for-action or increased-monitoring lists, as those lists stand at the time."
+      },
+      {
+        "id": "uk-fcdo-russia-legal-advisory-services",
+        "country": "uk",
+        "title": "Russia sanctions ban on legal advisory services narrowed and clarified",
+        "regulator": "FCDO",
+        "stage": "in_force",
+        "source": "http://www.legislation.gov.uk/uksi/2024/900/made",
+        "summary": "Since 6 September 2024, the Russia sanctions ban on legal advisory services to non-UK persons applies only where the adviser knows the services enable a relevant activity. New exceptions cover sanctions compliance advice."
+      },
+      {
+        "id": "uk-gov-trade-sanctions-civil-enforcement",
+        "country": "uk",
+        "title": "Civil penalties and breach reporting duty for trade sanctions",
+        "regulator": "UK Government",
+        "stage": "in_force",
+        "source": "http://www.legislation.gov.uk/uksi/2024/948/2026-05-20",
+        "summary": "Since 10 October 2024, law firms must report known or suspected trade sanctions breaches they learn of through their legal work. The government can also impose civil penalties for trade, aircraft and shipping sanctions breaches."
+      },
+      {
+        "id": "uk-gov-venezuela-sanctions-reporting",
+        "country": "uk",
+        "title": "Venezuela sanctions: annual frozen asset reports and required payment exception",
+        "regulator": "UK Government",
+        "stage": "in_force",
+        "source": "http://www.legislation.gov.uk/uksi/2024/1157/made",
+        "summary": "Since 5 December 2024, anyone who knows or has reasonable cause to suspect they hold a designated person's funds under the Venezuela sanctions must report them to HM Treasury each year."
+      },
+      {
+        "id": "au-vlsbc-uniform-ai-statement",
+        "country": "au",
+        "title": "Joint regulator statement on lawyers' use of AI",
+        "regulator": "VLSB+C",
+        "stage": "guidance",
+        "source": "https://lsbc.vic.gov.au/news-updates/news/statement-use-artificial-intelligence-australian-legal-practice",
+        "summary": "Legal regulators in NSW, Victoria and WA have jointly issued a statement on using AI. It says lawyers' existing ethical duties apply to AI use just as they apply to the rest of their work."
+      },
+      {
+        "id": "au-vlsbc-bank-impersonation-scams",
+        "country": "au",
+        "title": "Warning on bank impersonation scams targeting law practice trust accounts",
+        "regulator": "VLSB+C",
+        "stage": "guidance",
+        "source": "https://lsbc.vic.gov.au/news-updates/news/warning-increase-impersonation-scams-targeting-law-practice-bank-accounts",
+        "summary": "The VLSB+C warns of a significant rise in scammers posing as a law practice's bank to get information that lets them steal money from the practice's trust accounts."
+      }
+    ],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Matthew Hill to step down as LSB Chief Executive",
+        "url": "https://legalservicesboard.org.uk/news/matthew-hill-to-step-down-as-lsb-chief-executive",
+        "reason": "The item is an LSB announcement about a chief executive stepping down. Appointments and departures are not regulatory changes that affect how law firms operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s Blog – 23 January 2024",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-23-january-2024",
+        "reason": "This is a 2024 chair's blog about a board meeting. It contains no new or amended rule, consultation, decision or guidance for firms, and the later LSB ethics policy is already tracked.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB announces new appointment to the Office for Legal Complaints: Georgina Philippou",
+        "url": "https://legalservicesboard.org.uk/news/lsb-announces-new-appointment-to-the-office-for-legal-complaints-georgina-philippou",
+        "reason": "This is an appointment announcement for the Office for Legal Complaints board, not a change to rules, guidance or how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Evidence NDAs used to cover up illegal conduct, promote imbalances of power and restrict access to justice published by the Legal Services Board",
+        "url": "https://legalservicesboard.org.uk/news/evidence-ndas-used-to-cover-up-illegal-conduct-promote-imbalances-of-power-and-restrict-access-to-justice-published-by-the-legal-services-board",
+        "reason": "This is a 2024 LSB summary of evidence from a call for evidence on misuse of NDAs; it is research that sets no new rule, proposal or guidance for firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Legal Services Board announces new Consumer Panel Chair",
+        "url": "https://legalservicesboard.org.uk/news/legal-services-board-announces-new-consumer-panel-chair",
+        "reason": "This is an announcement of an appointment to the Legal Services Consumer Panel, not a change to rules, guidance or how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "ACCA designation cancellation in force from 29 February 2024",
+        "url": "https://legalservicesboard.org.uk/news/acca-designation-cancellation",
+        "reason": "This is a 2024 notice that ACCA stopped being an approved regulator, and all its authorised persons had already moved or stopped offering probate services, so it does not change how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s Blog 27 February 2024",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-27-february-2024",
+        "reason": "This is a 2024 blog post by the LSB Chair about a Board meeting and discussions with a minister, so it does not introduce, propose or decide any rule or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Legal Services Board confirms interim leadership arrangements",
+        "url": "https://legalservicesboard.org.uk/news/legal-services-board-confirms-interim-leadership-arrangements",
+        "reason": "This is an announcement about interim leadership appointments at the LSB, not a change to rules or guidance affecting how law firms operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB publishes plans to strengthen regulatory oversight in the public interest",
+        "url": "https://legalservicesboard.org.uk/news/lsb-publishes-plans-to-strengthen-regulatory-oversight-in-the-public-interest",
+        "reason": "This is the LSB's 2024/25 business plan, a corporate planning document from 2024 that does not change any rule or tell firms how to act.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s Blog: 26 March 2024",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-26-march-2024",
+        "reason": "This 2024 LSB Chair's blog is about board business: the business plan, budgets, the Consumer Panel work plan and a conference. It makes no new rule, decision or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB to review SRA regulatory actions in the lead-up to the collapse of SSB Group",
+        "url": "https://legalservicesboard.org.uk/news/lsb-to-review-sra-regulatory-actions-in-the-lead-up-to-the-collapse-of-ssb-group",
+        "reason": "This is an announcement that the LSB will review the SRA's own regulatory actions. It does not change any rule, guidance or requirement for law firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Two in three people have legal problems, but many don’t get professional help",
+        "url": "https://legalservicesboard.org.uk/news/two-in-three-people-have-legal-problems-but-many-dont-get-professional-help",
+        "reason": "This is a research publication (the Legal Needs Survey 2023) with statistics, not a rule, proposal, decision or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB issues guidance to regulators to spur innovation and widen access to legal services",
+        "url": "https://legalservicesboard.org.uk/news/lsb-issues-guidance-to-regulators-to-spur-innovation-and-widen-access-to-legal-services",
+        "reason": "This is 2024 LSB statutory guidance telling regulators to encourage technology and innovation; it puts no direct requirements or expectations on law firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB publishes update on approach to regulating AI use",
+        "url": "https://legalservicesboard.org.uk/news/lsb-publishes-update-on-approach-to-regulating-ai-use",
+        "reason": "This is a 2024 LSB policy update to government on its overall approach to AI regulation; it sets no new rule or guidance on how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s blog April 2024",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-april-2024",
+        "reason": "This is an old blog post by the LSB chair, from May 2024, about board discussions and research, and it sets no new rule, proposal or guidance for firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB bolsters requirements on how lawyers handle consumer complaints",
+        "url": "https://legalservicesboard.org.uk/news/lsb-bolsters-requirements-on-how-lawyers-handle-consumer-complaints",
+        "reason": "This 2024 LSB policy tells regulators how to improve first-tier complaints handling; the firm-facing change is already tracked as the SRA's complaints proposals, and this item adds no new fact.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB publishes scope of review into SRA actions in the lead-up to SSB Group collapse",
+        "url": "https://legalservicesboard.org.uk/news/lsb-publishes-scope-of-review-into-sra-intervention-into-ssb-group",
+        "reason": "The item announces the scope of an LSB review into the SRA's actions before the SSB Group collapse, which is not a rule change, proposal or guidance affecting how law firms operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB publishes research into litigation funding",
+        "url": "https://legalservicesboard.org.uk/news/lsb-publishes-research-into-litigation-funding",
+        "reason": "This is a research report about litigation funding, and research is out of scope; it does not change any rule or tell firms how to act.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB announces Christine Nwaokolo as a Board member",
+        "url": "https://legalservicesboard.org.uk/news/lsb-announces-christine-nwaokolo-as-a-board-member",
+        "reason": "This is an announcement of LSB board appointments, which does not change how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Legal Services Board announces new Chief Executive",
+        "url": "https://legalservicesboard.org.uk/news/legal-services-board-announces-new-chief-executive",
+        "reason": "This is an announcement of a new LSB Chief Executive, which does not change how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Update on our independent SRA review related to Axiom Ince – 29 May 2024",
+        "url": "https://legalservicesboard.org.uk/news/update-on-our-independent-sra-reviews-related-to-axiom-ince-29-may-2024",
+        "reason": "This is a 2024 notice that the LSB has delayed publishing its review of the SRA's handling of Axiom Ince, and it does not change any rule or guidance for law firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s Blog – June 2024",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-june-2024",
+        "reason": "This is a 2024 blog post from the LSB Chair about a board meeting. It mentions appointments, draft principles and the annual report, but it sets no new rule, decision or guidance for law firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Update on our independent SRA review related to Axiom Ince – 9 July 2024",
+        "url": "https://legalservicesboard.org.uk/news/update-on-our-independent-sra-review-related-to-axiom-ince-9-july-2024",
+        "reason": "This is a progress update on the LSB's independent review of the SRA's handling of Axiom Ince, not a change to rules or guidance that affects how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB annual report shows progress in driving up standards and ensuring regulation increases public trust",
+        "url": "https://legalservicesboard.org.uk/news/lsb-annual-report-shows-progress-in-driving-up-standards-and-ensuring-regulation-increases-public-trust",
+        "reason": "This is the LSB's annual report from 2024, which the tracker excludes, and it sets no new rule, guidance or deadline for firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s Blog 23 July 2024",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-23-july-2024",
+        "reason": "This is a 2024 board blog post. It only mentions draft LSB guidance for regulators that had not yet gone to consultation, and it sets no rule or guidance that law firms have to follow.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Legal Services Board unveils interactive map and research to drive action to enhance legal sector diversity",
+        "url": "https://legalservicesboard.org.uk/news/legal-services-board-unveils-interactive-map-and-research-to-drive-action-to-enhance-legal-sector-diversity",
+        "reason": "This is an LSB research release (a diversity systems map and a judicial pipeline study) with no new or amended rule, consultation, decision or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s blog: looking ahead to 2025–26",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-looking-ahead-to-2025-26",
+        "reason": "This is a 2024 blog post by the LSB Chair about strategy and priorities, and it sets no new rule, proposal, decision or guidance for firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "LSB appoints barrister to the Office for Legal Complaints",
+        "url": "https://legalservicesboard.org.uk/news/lsb-appoints-barrister-to-the-office-for-legal-complaints",
+        "reason": "This is an appointment to the Office for Legal Complaints board, not a change to how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Enforcement action begun against SRA following Axiom Ince review",
+        "url": "https://legalservicesboard.org.uk/news/enforcement-action-begun-against-sra-following-axiom-ince-review",
+        "reason": "This is enforcement action by the LSB against the SRA after the Axiom Ince review. It sets no new rule, proposal or guidance for how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s blog: enforcement action against the SRA following Axiom Ince review",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-enforcement-action-sra-axiom-ince",
+        "reason": "This is a chair's blog about the LSB's enforcement action against the SRA, the SDT budget and events, so it does not change any rule or guidance that law firms must follow.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Consultation launched on how legal regulators can fight economic crime",
+        "url": "https://legalservicesboard.org.uk/news/consultation-launched-on-how-legal-regulators-can-fight-economic-crime",
+        "reason": "This is a 2024 LSB consultation on draft guidance for regulators, not firms; it closed in February 2025, and this item gives no current status, so a record now would be stale and possibly wrong.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Join Us at the 2025 Reshaping Legal Services Annual Conference!",
+        "url": "https://legalservicesboard.org.uk/news/join-us-at-the-2025-reshaping-legal-services-annual-conference",
+        "reason": "This is an event announcement for a conference, not a regulatory change affecting how law firms operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Professional ethics and consumer protections among future priorities for oversight regulator",
+        "url": "https://legalservicesboard.org.uk/news/professional-ethics-and-consumer-protections-among-future-priorities-for-oversight-regulator",
+        "reason": "This is a 2024 consultation on the LSB's business plan and budget. It sets out priorities and fees but does not change how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Chair’s blog: priorities for 2025/26",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-priorities-for-2025-26",
+        "reason": "This is a chair's blog post about LSB business plan priorities and budgets. It is not a new rule, decision or guidance that firms must act on.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "We’re hosting a Board Apprentice in 2025",
+        "url": "https://legalservicesboard.org.uk/news/were-hosting-a-board-apprentice-in-2025",
+        "reason": "This is an LSB news item about a board appointment. It is not a rule, consultation, decision or guidance that affects how law firms operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Economic Crime and Corporate Transparency Act 2023: Factsheets",
+        "url": "https://www.gov.uk/government/publications/economic-crime-and-corporate-transparency-act-2023-factsheets",
+        "reason": "This is a 2024 index page of background factsheets about the Economic Crime and Corporate Transparency Act. It sets no new rule, proposal, decision or guidance on how firms must act, and the tracker already covers the related measures.",
+        "country": "uk",
+        "source": "hmt-aml"
+      },
+      {
+        "title": "Anti-money laundering and countering the financing of terrorism: Supervision Report 2022-23",
+        "url": "https://www.gov.uk/government/publications/anti-money-laundering-and-countering-the-financing-of-terrorism-supervision-report-2022-23",
+        "reason": "This is an annual report on how AML supervisors performed in 2022-23, so it is not a rule, proposal, decision or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "hmt-aml"
+      },
+      {
+        "title": "Anti-money laundering and countering the financing of terrorism: Supervision Report 2020-22",
+        "url": "https://www.gov.uk/government/publications/anti-money-laundering-and-countering-the-financing-of-terrorism-supervision-report-2020-22",
+        "reason": "This is an annual supervision report with statistics and a data correction, not a change to rules or guidance for law firms.",
+        "country": "uk",
+        "source": "hmt-aml"
+      },
+      {
+        "title": "Incorporated companies in the UK January to March 2025",
+        "url": "https://www.gov.uk/government/statistics/announcements/incorporated-companies-in-the-uk-january-to-march-2025",
+        "reason": "This is a Companies House announcement of a statistics release, not a rule, proposal, decision or guidance that changes how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "First changes to UK company law expected on 4 March",
+        "url": "https://www.gov.uk/government/news/first-changes-to-uk-company-law-expected-on-4-march",
+        "reason": "This is a January 2024 news story giving only a target date (\"not earlier than 4 March\") that still depended on secondary legislation, so it cannot reliably support a record of what came into force or when.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Incorporated companies in the UK October to December 2023",
+        "url": "https://www.gov.uk/government/statistics/incorporated-companies-in-the-uk-october-to-december-2023",
+        "reason": "This is a quarterly statistics release on company incorporations and removals, not a rule, proposal, decision or guidance affecting how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Corporate transparency survey: free draw rules",
+        "url": "https://www.gov.uk/government/publications/corporate-transparency-survey-free-draw-rules",
+        "reason": "These are the rules for a prize draw linked to a Companies House survey, so they do not change how a law firm must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Change registered office of a LLP in liquidation, restoration or with a default address",
+        "url": "https://www.gov.uk/government/publications/change-registered-office-of-a-llp-in-liquidation-or-restoration",
+        "reason": "This is a routine Companies House filing form for changing an LLP's registered office, not a new or amended rule, proposal or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Change registered office of a company in liquidation, restoration or with a default address",
+        "url": "https://www.gov.uk/government/publications/change-registered-office-of-a-company-in-liquidation-or-restoration",
+        "reason": "This is a Companies House filing form for changing a registered office in particular cases, not a new rule, decision or guidance, and it adds nothing new to the existing register-measures record.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Apply to change an address (RP07)",
+        "url": "https://www.gov.uk/government/publications/apply-to-change-a-companys-disputed-registered-office-address-rp07",
+        "reason": "This is a Companies House form page (RP07) for disputing an address. It adds no new rule or guidance. Its last update, on 4 March 2024, belongs to the ECCTA register measures the tracker already holds.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Change a registered office address: limited liability partnership (LL AD01c)",
+        "url": "https://www.gov.uk/government/publications/change-a-registered-office-address-limited-liability-partnership-ll-ad01c",
+        "reason": "This is an administrative Companies House form page, updated for ECCTA measures that the tracker already covers in uk-ch-eccta-register-measures, and it adds no new fact.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Change a registered office address (AD01c)",
+        "url": "https://www.gov.uk/government/publications/change-a-registered-office-address-ad01c",
+        "reason": "This is a Companies House filing form that was updated for the ECCTA measures, and the tracker already covers those measures in uk-ch-eccta-register-measures, so there is no new fact.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Change a registered office address: limited liability partnership (LL AD01)",
+        "url": "https://www.gov.uk/government/publications/change-a-registered-office-address-limited-liability-partnership-ll-ad01",
+        "reason": "This is an administrative form page for changing an LLP registered office. It adds no new fact beyond the March 2024 ECCTA measures already tracked in uk-ch-eccta-register-measures.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Incorporated companies in the UK January to March 2024",
+        "url": "https://www.gov.uk/government/statistics/incorporated-companies-in-the-uk-january-to-march-2024",
+        "reason": "This is a quarterly statistics release on company register numbers. It does not change any rule, guidance or obligation for law firms.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Set up and run a limited partnership",
+        "url": "https://www.gov.uk/guidance/set-up-and-run-a-limited-partnership",
+        "reason": "This is general how-to guidance on setting up a limited partnership, and the only recent change was a fee and VAT threshold update in May 2024, so there is no new regulatory change affecting how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register a charge to secure debentures for a limited liability partnership (LL MR10)",
+        "url": "https://www.gov.uk/government/publications/register-a-charge-to-secure-debentures-for-a-limited-liability-partnership-ll-mr10",
+        "reason": "This is a Companies House filing form page, and its only update was a fee change in May 2024. A form or fee notice is not a regulatory change that affects how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register a charge: property acquired by a limited liability partnership (LL MR09)",
+        "url": "https://www.gov.uk/government/publications/register-a-charge-property-acquired-by-a-limited-liability-partnership-ll-mr09",
+        "reason": "This is a Companies House filing form page whose latest update was a fee change in May 2024, so it is a fee notice and form rather than a regulatory change affecting how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Particulars of charge created by a limited liability partnership (LL MR08)",
+        "url": "https://www.gov.uk/government/publications/particulars-of-charge-created-by-a-limited-liability-partnership-ll-mr08",
+        "reason": "This is a Companies House filing form page whose only recent change was a fee update, so it is not a regulatory change affecting how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register charge to secure series of debentures for a limited liability partnership (LL MR03)",
+        "url": "https://www.gov.uk/government/publications/register-charge-to-secure-series-of-debentures-for-a-limited-liability-partnership-ll-mr03",
+        "reason": "This is a Companies House filing form page, and its only recent update was a fee change in May 2024. It changes no rule and has no guidance law firms need to act on.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register a charge: property or undertaking acquired by limited liability partnership (LL MR02)",
+        "url": "https://www.gov.uk/government/publications/register-a-charge-property-or-undertaking-acquired-by-limited-liability-partnership-ll-mr02",
+        "reason": "This is a Companies House filing form page whose last update only changed fees, so it is not a regulatory change that affects how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register particulars of a charge created by a limited liability partnership (LL MR01)",
+        "url": "https://www.gov.uk/government/publications/register-particulars-of-a-charge-created-by-a-limited-liability-partnership-ll-mr01",
+        "reason": "This is a Companies House filing form page, and its last update was only a fee change in May 2024. A form or fee notice is not a change in regulation that affects how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register a charge to secure debentures with no instrument (MR10)",
+        "url": "https://www.gov.uk/government/publications/register-a-charge-to-secure-debentures-no-instrument-mr10",
+        "reason": "This is a Companies House form page (MR10) whose only recent change was a fee update, so it is a form and fee notice, not a change to rules or guidance for law firms.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register a charge: property acquired, no instrument (MR09)",
+        "url": "https://www.gov.uk/government/publications/register-a-charge-property-acquired-no-instrument-mr09",
+        "reason": "This is a Companies House filing form page (MR09) whose only recent change was a fee update, so it is a fee notice and form rather than a rule change, consultation or guidance affecting how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register a charge where there is no instrument (MR08)",
+        "url": "https://www.gov.uk/government/publications/register-a-charge-where-there-is-no-instrument-mr08",
+        "reason": "This is the Companies House MR08 form page, and its last update on 1 May 2024 was only a fee change, so it brings in no new rule, guidance or proposal for law firms.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Register a charge to secure a series of debentures (MR03)",
+        "url": "https://www.gov.uk/government/publications/register-a-charge-to-secure-a-series-of-debentures-mr03",
+        "reason": "This is a Companies House filing form page whose last update was a fee change, and it doesn't change how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Companies House makes progress on implementing reforms",
+        "url": "https://www.gov.uk/government/news/companies-house-makes-progress-on-implementing-reforms",
+        "reason": "This is a news story about a progress report to Parliament. It adds no new rule, date or requirement for firms, and the tracker already covers the 4 March 2024 measures it mentions.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Economic Crime and Corporate Transparency Act 2023: progress report",
+        "url": "https://www.gov.uk/government/publications/economic-crime-and-corporate-transparency-act-2023-progress-report",
+        "reason": "This is a progress report on how the Act was implemented. It sets no new rule, makes no decision and gives no guidance on how firms must act.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Flat management and right to manage companies",
+        "url": "https://www.gov.uk/government/publications/flat-management-and-right-to-manage-rtm-companies",
+        "reason": "This is general Companies House guidance on setting up flat management and RTM companies. Its last update only removed a link to a withdrawn learning tool, so it adds no new rule or requirement for law firms.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Incorporated companies in the UK April to June 2024",
+        "url": "https://www.gov.uk/government/statistics/incorporated-companies-in-the-uk-april-to-june-2024",
+        "reason": "This is a quarterly statistics release on the size of the companies register, and statistics are outside the tracker's scope.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Companies House implements new powers with new non-compliance penalties",
+        "url": "https://www.gov.uk/government/news/companies-house-implements-new-powers-with-new-non-compliance-penalties",
+        "reason": "This 2024 press release announces Companies House enforcement and financial penalty powers in general terms, with no new rule, date or law-firm obligation, so there is no change to track.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "The value of corporate transparency in tackling crime",
+        "url": "https://www.gov.uk/government/publications/the-value-of-corporate-transparency-in-tackling-crime",
+        "reason": "This is research and analysis on the value of company register information, not a rule, proposal, decision or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Incorporated companies in the UK July to September 2024",
+        "url": "https://www.gov.uk/government/statistics/incorporated-companies-in-the-uk-july-to-september-2024",
+        "reason": "This is a quarterly statistics release on the size of the company register, and it does not change how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Economic Crime and Corporate Transparency Act 2023",
+        "url": "https://www.gov.uk/government/collections/economic-crime-and-corporate-transparency-bill-2022",
+        "reason": "This is a collection page that only lists links to existing ECCTA documents and gives no new rule, date or requirement; the measures it links to are already tracked or are not new.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Companies House management information: monitoring of new powers",
+        "url": "https://www.gov.uk/government/statistical-data-sets/companies-house-management-information-monitoring-of-new-powers",
+        "reason": "This is a one-off set of Companies House statistics on how it used its new powers. It changes no rule and gives no guidance, so it does not affect how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Companies register activities: statistical release April 2023 to March 2024",
+        "url": "https://www.gov.uk/government/statistics/companies-register-activities-statistical-release-april-2023-to-march-2024",
+        "reason": "This is an official statistics release about Companies House register activity, not a rule, proposal, decision or guidance affecting how law firms operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Incorporated companies in the UK January to March 2027",
+        "url": "https://www.gov.uk/government/statistics/announcements/incorporated-companies-in-the-uk-january-to-march-2027",
+        "reason": "This is a notice announcing when a statistics release will be published, not a change to regulation or guidance affecting law firms.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Permitted travel allowances for sanctions licence applications",
+        "url": "https://www.gov.uk/government/publications/financial-sanctions-guidance-for-travel",
+        "reason": "This 2024 OFSI guidance covers licence applications for designated people's travel costs; it does not change how law firms must operate and gives no new fact.",
+        "country": "uk",
+        "source": "ofsi"
+      },
+      {
+        "title": "How 'ownership and control' applies to public officials under financial sanctions",
+        "url": "https://www.gov.uk/government/publications/ownership-and-control-public-officials-and-control-guidance",
+        "reason": "This is a 2023 guidance page whose only update was a link change in August 2024, and the page text gives no substance to describe accurately.",
+        "country": "uk",
+        "source": "ofsi"
+      },
+      {
+        "title": "Imposition of monetary penalty: Integral Concierge Services Limited",
+        "url": "https://www.gov.uk/government/publications/disclosure-notice-27-september-2024",
+        "reason": "This is enforcement action against a named company (an OFSI monetary penalty), not a change to rules or guidance.",
+        "country": "uk",
+        "source": "ofsi"
+      },
+      {
+        "title": "Penalty issued for breaches linked to Russia's invasion of Ukraine",
+        "url": "https://www.gov.uk/government/news/penalty-issued-for-breaches-linked-to-russias-invasion-of-ukraine",
+        "reason": "This is an enforcement action against a named firm (a monetary penalty on Integral Concierge Services), not a new rule, proposal or guidance for law firms.",
+        "country": "uk",
+        "source": "ofsi"
+      },
+      {
+        "title": "New Sanctions under Domestic Counter-Terrorism Regulations",
+        "url": "https://www.gov.uk/government/news/new-sanctions-under-domestic-counter-terrorism-regulations",
+        "reason": "This is a designation of a named individual and company under an existing sanctions regime, which counts as enforcement against named people, not a change to rules or guidance.",
+        "country": "uk",
+        "source": "ofsi"
+      },
+      {
+        "title": "The Register of Overseas Entities (Annotation and Removal) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/53/2025-03-13",
+        "reason": "This is a 2024 instrument, in force since 4 March 2024, that mainly gives the Companies House registrar powers to annotate and remove material on the Register of Overseas Entities; it adds no new firm duty, and the 2025 version only reworded its start-date provision.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Legal Services Act 2007 (Approved Regulator) Order 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/140/2024-02-29",
+        "reason": "The Order only removes ACCA's status as an approved regulator for probate work and does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Registrar of Companies (Fees) (Register of Overseas Entities) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/153/2026-02-01",
+        "reason": "This is a fee instrument setting Companies House charges for the Register of Overseas Entities, and fee notices are outside the tracker's scope.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Haiti (Sanctions) (Amendment) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/178/made",
+        "reason": "A technical correction to Haiti arms-embargo wording, with no significant impact expected, does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Russia (Sanctions) (EU Exit) (Amendment) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/218/made",
+        "reason": "This 2024 Russia sanctions amendment is a narrow trade ban on importing Russian-origin diamonds processed in other countries, with related offences, and it does not materially change how law firms operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Economic Crime and Corporate Transparency Act 2023 (Commencement No. 2 and Transitional Provision) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/269/made",
+        "reason": "This 2024 order started Economic Crime and Corporate Transparency Act 2023 measures on 4 March 2024, which are already held as in force from that date (uk-ch-eccta-register-measures). It adds no new requirement, and the page names the legal-regulator provisions only by section title.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Data Protection Act 2018 (Amendment of Schedule 2 Exemptions) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/342/made",
+        "reason": "The regulations only change the Home Secretary's safeguards when using the Data Protection Act immigration exemption, and they place no new duty on law firms.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Russia (Sanctions) (Overseas Territories) (Amendment) Order 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/370/made",
+        "reason": "This 2024 Order only applies the Russia sanctions changes to British overseas territories, and its explanatory note says it has no significant impact in the UK, so it does not change how UK law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Economic Crime and Corporate Transparency Act 2023 (Consequential, Supplementary and Incidental Provisions) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/410/2025-03-13",
+        "reason": "These are technical follow-on amendments, made in 2024, to Companies House disclosure rules and cross-references after the Economic Crime and Corporate Transparency Act 2023; they add no new duty for law firms.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Economic Crime and Corporate Transparency Act 2023 (Commencement No. 1) Order (Northern Ireland) 2024",
+        "url": "http://www.legislation.gov.uk/nisr/2024/82/2024-03-26",
+        "reason": "This Northern Ireland order starts the ECCTA rules on cryptoassets in confiscation orders made by courts in criminal cases, and it puts no new duties on law firms.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Terrorism Act 2000 (Code of Practice for Authorised Officers) Order 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/550/made",
+        "reason": "The Order brings into force a revised code of practice for police and other authorised officers using their powers over terrorist property; it does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Somalia (Sanctions) (EU Exit) (Amendment) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/609/made",
+        "reason": "The 2024 Somalia amendment only updates the regime's purposes and the grounds for designating people, adds no new prohibition or duty for law firms, and its explanatory note expects no significant private-sector impact.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Sanctions (EU Exit) (Miscellaneous Amendments and Revocations) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/643/made",
+        "reason": "This is a technical 2024 instrument that has been in force since May 2024, the page text is cut off partway through, and the parts shown (director disqualification sanctions, Belarus aluminium bans, self-reporting by designated persons) do not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Syria (Sanctions) (EU Exit) (Amendment) Regulations 2024 (revoked)",
+        "url": "http://www.legislation.gov.uk/uksi/2024/677/2024-07-31",
+        "reason": "This 2024 Syria sanctions amendment was revoked on 31 July 2024, so it has no current effect and the page shows nothing about what it required.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Russia (Sanctions) (EU Exit) (Amendment) (No. 2) Regulations 2024 (revoked)",
+        "url": "http://www.legislation.gov.uk/uksi/2024/695/2024-07-31",
+        "reason": "This 2024 amendment to the Russia sanctions was revoked on 31 July 2024, so it no longer applies. The page also gives no substantive content about what it required.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Syria (Sanctions) (EU Exit) (Amendment) (No. 2) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/833/made",
+        "reason": "This 2024 amendment widens a narrow Syria sanctions exception for petroleum products used in humanitarian work and changes the notification duty for those relying on it, so it does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Russia (Sanctions) (EU Exit) (Amendment) (No. 3) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/834/made",
+        "reason": "The Regulations only widen the grounds for designating people and specifying ships under the Russia sanctions; they add no new duty, offence or requirement for law firms.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Civil Legal Aid (Standard Civil Contract - Miscellaneous Amendments) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/889/made",
+        "reason": "These are technical amendments that only add references to the 2024 Standard Civil Contract and update one fee category name, so they add no new requirement for law firms.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Iran (Sanctions) (Amendment) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/944/made",
+        "reason": "This 2024 amendment widens Iran trade bans on drone goods to cover other goods and technology of strategic concern, which matters mainly to exporters and traders and does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Mali (Sanctions) (EU Exit) (Amendment) and Sanctions (Miscellaneous Amendments) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/946/made",
+        "reason": "These 2024 regulations remove expired UN Mali provisions, add designation grounds and make technical licensing amendments; no new duty for law firms and no significant impact foreseen.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Sanctions (Isle of Man) (Revocations) Order 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/985/made",
+        "reason": "The Order covers only the Isle of Man. It revokes Orders that are no longer needed because Isle of Man law now gives effect to UK sanctions, so it does not change how UK law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Syria (Sanctions) (Overseas Territories) (Amendment) Order 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/986/made",
+        "reason": "This Order applies only in British overseas territories, and its own note says it has no significant impact in the UK, so it does not change how UK law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Russia (Sanctions) (Overseas Territories) (Amendment) (No. 2) Order 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/987/made",
+        "reason": "The Order only applies Russia sanctions amendments in British overseas territories, and its explanatory note expects no significant UK impact, so it does not change how UK law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Civil and Criminal Legal Aid (Financial Resources and Contribution Orders) (Amendment) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/1074/made",
+        "reason": "These 2024 Regulations change how the Legal Aid Agency's Director assesses a client's means for legal aid, mainly through new payment disregards. They add no duty on how law firms operate, and no tracker applies_to key fits.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Economic Crime and Corporate Transparency Act 2023 (Commencement No. 3) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/1108/2025-03-13",
+        "reason": "This commencement order only brings Scottish cryptoasset civil recovery powers into force, and its failure-to-prevent-fraud provision was revoked by S.I. 2025/349, so it gives no reliable fact on a change affecting law firms.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Crown Court (Amendment No. 2) Rules 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/1131/made",
+        "reason": "These are court procedure rules for one narrow type of Crown Court appeal (cash and cryptoasset forfeiture under POCA and ATCSA); they do not change how a law firm must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Proceeds of Crime Act 2002 (Investigations in different parts of the United Kingdom) (Amendment) Order 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/1123/made",
+        "reason": "This order makes technical follow-on changes to cross-UK investigation powers for law enforcement, such as cryptoasset investigations and renaming information orders, and does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Criminal Finances Act 2017 and Economic Crime and Corporate Transparency Act 2023 (Consequential Amendments) Regulations 2024",
+        "url": "http://www.legislation.gov.uk/uksi/2024/1240/made",
+        "reason": "Technical consequential amendments to POCA search warrant powers for law enforcement cryptoasset investigations; they impose no new obligations on how law firms operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "The Environmental Protection (Single-use Vapes) (Wales) Regulations 2024 / Rheoliadau Diogelu’r Amgylchedd (Fêps Untro) (Cymru) 2024",
+        "url": "http://www.legislation.gov.uk/wsi/2024/1324/2025-06-19",
+        "reason": "Wales's ban on supplying single-use vapes is an environmental rule for retailers and suppliers, and it does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 589,
+    "cost_usd": 12.63,
+    "stopped_early": null,
+    "finished_at": "2026-12-02T11:39:08.897Z"
   }
 ]
