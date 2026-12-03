@@ -1,0 +1,36 @@
+{
+  "id": "uk-homeoffice-failure-to-prevent-fraud",
+  "country": "uk",
+  "status": "live",
+  "regulator": "Home Office",
+  "title": "Guidance on the corporate offence of failure to prevent fraud",
+  "summary": "Since 1 September 2025, large organisations can be criminally liable if someone associated with them commits fraud for their benefit and they lacked reasonable fraud prevention procedures.",
+  "what_changes": [
+    "An organisation is liable if an employee, agent or other associated person commits a specified fraud offence for its benefit.",
+    "The organisation has a defence only if it had reasonable fraud prevention procedures in place.",
+    "It does not need to be shown that managers ordered or knew about the fraud.",
+    "Home Office guidance advises large organisations on the procedures they can put in place to prevent fraud."
+  ],
+  "applies_to": [
+    "large"
+  ],
+  "who_it_applies_to": "Large incorporated bodies, subsidiary undertakings and partnerships, including law firms that meet the Act's large organisation thresholds.",
+  "topic": "Fraud and economic crime",
+  "stage": "guidance",
+  "dates": {
+    "published": "2024-11-06"
+  },
+  "source": {
+    "name": "GOV.UK",
+    "url": "https://www.gov.uk/government/publications/offence-of-failure-to-prevent-fraud-introduced-by-eccta"
+  },
+  "last_checked": "2026-12-03",
+  "history": [
+    {
+      "date": "2025-10-10",
+      "event": "Home Office guidance on the failure to prevent fraud offence added; the offence has applied since 1 September 2025.",
+      "url": "https://www.gov.uk/government/publications/offence-of-failure-to-prevent-fraud-introduced-by-eccta"
+    }
+  ],
+  "admin_notes": []
+}
