@@ -13,7 +13,7 @@ on:
         description: "Only check this source id. Leave empty for all sources."
         required: false
       include:
-        description: "Add this one page that the assistant ignored. The admin page fills this in."
+        description: "Add this one page: one the assistant ignored, or any official page it has never read."
         required: false
       retry_held:
         description: "Give every held item one more go. What passes is published; what fails again stays held."

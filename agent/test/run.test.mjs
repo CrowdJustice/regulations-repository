@@ -98,7 +98,16 @@ test('a run publishes, ignores, holds and sets aside, and a second run reads not
   const asked = t.run('--include', `${SITE}/news/award`);
   assert.equal(asked.code, 0, asked.out);
   assert.ok(t.has('data/uk/uk-reg-award.json'), 'the page the admin asked for is published');
-  assert.match(t.run('--include', `${SITE}/news/never-read`).log.stopped_early, /never read/);
+  // A page no source lists can be added too; one that cannot be read says so and is not remembered.
+  const missing = t.run('--include', `${SITE}/guidance/missing`);
+  assert.match(missing.log.stopped_early, /could not be read/);
+  assert.ok(!missing.seen[`${SITE}/guidance/missing`]);
+  t.setPages({ [`${SITE}/guidance/offence`]: body('Guidance on a new offence') });
+  t.setAnswers({ [`${SITE}/guidance/offence`]: fresh('offence', '2026-11-01', { stage: 'guidance', dates: { published: '2026-11-01' } }) });
+  const added = t.run('--include', `${SITE}/guidance/offence`);
+  assert.equal(added.code, 0, added.out);
+  assert.ok(t.has('data/uk/uk-reg-offence.json'), 'a page the assistant had never read is published');
+  assert.equal(added.seen[`${SITE}/guidance/offence`].source, 'admin-request');
 });
 
 test('an outage of the AI is not counted against the pages', () => {

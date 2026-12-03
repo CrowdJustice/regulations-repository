@@ -9,7 +9,7 @@
 //   --pages        also read this many older listing pages per source, for a look further back
 //   --max-items    how many pages to read per source in one run (default: max_items_per_source in config.json)
 //   --max-minutes  stop taking new pages after this long; the next run carries on where this one stopped
-//   --include      an admin asked for this one page, which the assistant had ignored, to be added
+//   --include      an admin asked for this one page to be added: one the assistant ignored, or one it has never read
 //   --retry-held   give every held item one more go, telling the writer why it was held
 
 import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
@@ -289,7 +289,7 @@ async function retryHeld() {
 async function includePage(address) {
   const url = normaliseUrl(address);
   const before = seen[url];
-  if (!before) throw new Error(`The assistant has never read ${url}, so it cannot be added this way.`);
+  if (!before) return includeNewPage(url);
   if (before.decision !== 'ignored') throw new Error(`${url} was not ignored: its last decision was "${before.decision}".`);
   for (const country of countries) {
     const source = (await store.loadSources(country)).find((s) => s.id === before.source);
@@ -303,6 +303,22 @@ async function includePage(address) {
     return;
   }
   throw new Error(`The source this page came from ("${before.source}") no longer exists.`);
+}
+
+// A page no source lists, which an admin wants on the tracker. The country comes from --country, or from the address.
+// Every check still applies; the page itself is the only evidence.
+async function includeNewPage(url) {
+  const country = args.country ?? (/\.au$/.test(new URL(url).hostname) && cfg.applies_to.au ? 'au' : countries[0]);
+  const source = { id: 'admin-request', regulator: 'the publisher of this page', covers: 'a page an admin asked to add' };
+  run.countries.push(country);
+  const records = await store.loadRecords(country);
+  const problemsBefore = run.source_problems.length;
+  await handle({ url, title: '', date: null }, source, country, records, { requested: true });
+  if (!seen[url] || seen[url].decision === 'failed') {
+    delete seen[url];
+    const problem = run.source_problems.slice(problemsBefore).map((p) => p.problem).join('; ');
+    throw new Error(`${url} could not be read${problem ? `: ${problem}` : ''}.`);
+  }
 }
 
 // A page that cannot be read or processed is tried again on the next two runs, then set aside so it stops coming back.
