@@ -119,6 +119,7 @@ button { cursor: pointer; }
 /* Nav */
 .nav .wrap { max-width: 1120px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 500; min-width: 0; }
+.brand .home { display: flex; flex: none; border-radius: 4px; }
 .brand svg { width: 44px; height: auto; color: var(--logo); flex: none; }
 .brand .sep { width: 1px; height: 18px; background: var(--line-strong); flex: none; }
 .brand span:last-child { white-space: nowrap; }
@@ -353,12 +354,14 @@ footer p + p { margin-top: 6px; }
 <header class="nav">
   <div class="wrap">
     <div class="brand">
-      <svg viewBox="0 0 268 151" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Legl">
+      <a class="home" href="https://www.legl.com" aria-label="Legl home">
+      <svg viewBox="0 0 268 151" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M137.239 97.061C138.113 94.4298 134.62 90.483 132.291 91.7986C128.653 93.8451 116.719 100.131 106.968 100.131C97.0716 100.131 92.1234 96.9148 89.6493 94.2836C88.7761 93.2604 88.0485 92.091 87.3208 90.6292C86.7387 89.0213 86.302 87.2672 86.011 85.2207L140.15 85.2207C140.15 85.2207 140.441 80.6892 140.441 77.0348C140.441 54.6699 124.869 39.6137 102.311 39.6137C79.753 39.6137 61.27 54.0852 61.27 79.3736C61.27 83.1742 61.7066 86.8286 62.4343 90.0445C67.6736 106.562 83.1003 118.549 101.292 118.549C116.864 118.549 130.254 109.778 137.239 97.061ZM101.874 55.8393C112.207 55.8393 117.301 64.1713 117.447 71.1878L86.011 71.1878C86.4476 63.879 91.6868 55.8393 101.874 55.8393Z" fill="currentColor"/>
         <path d="M231.837 39.9061C231.837 39.029 231.109 38.2982 230.236 38.2982C221.795 38.2982 213.936 40.9293 207.533 45.607C207.096 45.8993 206.805 46.3378 206.805 46.9225L206.805 54.3775C202.73 49.2614 195.599 43.5605 183.083 43.5605C164.454 43.5605 147.136 56.5702 147.136 81.274C147.136 105.978 164.454 118.987 183.083 118.987C195.017 118.987 202.439 114.164 206.951 108.17L207.242 108.17L207.242 110.655C207.242 117.526 205.204 122.934 202.585 125.858C199.965 128.635 194.871 131.851 184.684 131.851C174.496 131.851 162.271 125.273 158.487 123.227C154.995 121.326 152.229 129.512 153.394 131.412C160.962 143.545 174.351 151 189.341 151C189.632 151 189.923 151 190.214 151C194.144 150.708 197.782 150.123 200.984 149.392C214.518 145.591 225.288 135.359 229.945 122.057C231.109 117.526 231.692 112.263 231.692 105.978L231.692 48.969L231.837 39.9061ZM190.214 99.9845C179.299 99.9845 172.313 91.9448 172.313 81.4201C172.313 71.0416 179.299 63.0019 190.214 63.0019C201.129 63.0019 207.969 71.0416 207.969 81.4201C207.969 91.9448 201.129 99.9845 190.214 99.9845Z" fill="currentColor"/>
         <path d="M265.747 6.4364e-08C256.724 4.1163e-08 248.428 2.77735 241.588 7.60116C241.151 7.89351 240.715 8.47822 240.715 8.91675L240.715 117.672C240.715 118.549 241.443 119.28 242.461 119.28C251.484 119.28 259.925 116.502 266.766 111.679C267.202 111.386 267.493 110.802 267.493 110.363L267.493 1.60794C267.493 0.730881 266.766 6.69834e-08 265.747 6.4364e-08Z" fill="currentColor"/>
         <path d="M55.7399 96.4763C55.5944 96.184 55.1578 96.0378 54.8667 96.0378L25.032 96.0378L25.032 95.8916L25.032 10.9632C25.032 10.2324 24.4499 9.50148 23.5767 9.64766C3.92945 9.79384 0 19.5876 0 19.5876L0.145535 19.5876L0 19.5876L0 110.363C0 113.871 2.9107 116.795 6.40354 116.795L60.397 116.649C61.1247 116.649 61.7068 116.064 61.7068 115.333C61.7068 108.317 59.5238 101.739 55.7399 96.4763Z" fill="currentColor"/>
       </svg>
+      </a>
       <span class="sep" aria-hidden="true"></span>
       <span>Regulation tracker</span>
     </div>
@@ -978,15 +981,49 @@ footer p + p { margin-top: 6px; }
     if (e.key === 'Escape') { toggleMenu(false); if (!$('drawer').hidden) closeDrawer(); }
   });
 
+  /* The change a link points at (…/regulation-tracker#its-id), if this page has it. */
+  function hashText() { try { return decodeURIComponent((location.hash || '').replace('#', '')); } catch (e) { return ''; } }
+  function linkedChange() {
+    var r = byId(hashText());
+    return r && r.status === 'live' && DATA.countries[r.country] ? r : null;
+  }
+
   var start = Object.keys(DATA.countries)[0];
-  var h = decodeURIComponent((location.hash || '').replace('#', ''));
-  var linked = byId(h);
-  if (linked && (linked.status !== 'live' || !DATA.countries[linked.country])) linked = null;
+  var h = hashText();
+  var linked = linkedChange();
   if (linked) start = linked.country;
   else if (DATA.countries[h]) start = h;
   else { try { var saved = localStorage.getItem('legl-tracker-country'); if (DATA.countries[saved]) start = saved; } catch (e) {} }
   state.c = start;
   renderAll();
   if (linked) openDrawer(linked.id);
+
+  /* A copy of this page on another website keeps itself up to date. It shows the changes it was built with straight away,
+     then asks for the latest. If the answer is late, missing or looks wrong, the page keeps what it has. */
+  function usable(d) {
+    return Boolean(d && typeof d.built_at === 'string' && d.countries && Array.isArray(d.records) && d.records.length) &&
+      d.records.every(function (r) {
+        return r && typeof r.id === 'string' && typeof r.title === 'string' && d.countries[r.country] && STAGE[r.stage] &&
+          r.dates && Array.isArray(r.applies_to) && r.source && /^https?:\/\//.test(r.source.url);
+      });
+  }
+  function useLatest(fresh) {
+    if (!usable(fresh) || !(fresh.built_at > DATA.built_at)) return;
+    DATA = fresh;
+    if (!DATA.countries[state.c]) state.c = Object.keys(DATA.countries)[0];
+    if (!mine().some(function (r) { return r.topic === state.topic; })) state.topic = 'all';
+    var wanted = $('drawer').hidden && linkedChange();
+    if (wanted) state.c = wanted.country;
+    renderAll();
+    if (wanted) openDrawer(wanted.id);
+  }
+  if (DATA.latest_url && DATA.built_at && window.fetch && window.AbortController) {
+    var giveUp = new AbortController();
+    var late = setTimeout(function () { giveUp.abort(); }, 5000);
+    fetch(DATA.latest_url, { cache: 'no-cache', signal: giveUp.signal })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (fresh) { clearTimeout(late); useLatest(fresh); })
+      .catch(function () { clearTimeout(late); });
+  }
 })();
 </script>

@@ -32,7 +32,7 @@ function fill(text, name, content) {
 // ---- The public page ----
 
 const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0] ?? '');
-const data = { countries: {}, records: [] };
+const data = { built_at: new Date().toISOString(), countries: {}, records: [] };
 
 // The date of the last run, so the page can say when it was last checked even on a day with nothing new.
 const logDir = path.join(root, 'data', 'log');
@@ -44,6 +44,9 @@ const digest = cfg.digest ?? {};
 const forms = Object.fromEntries(Object.entries(digest.forms ?? {}).filter(([, id]) => id));
 if (args['demo-signup']) data.digest = { demo: true, privacy_url: digest.privacy_url };
 else if (digest.portal_id && Object.keys(forms).length) data.digest = { portal_id: digest.portal_id, forms, subscription_id: digest.subscription_id || undefined, privacy_url: digest.privacy_url };
+// Where the newest data lives. A copy of the page on another website (legl.com) reads it, so it never goes stale.
+// On GitHub the repository names itself. A demo preview stays as built.
+if (!args['demo-signup']) data.latest_url = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY ?? cfg.repo}/published/tracker.json`;
 
 for (const [code, country] of Object.entries(cfg.countries)) {
   // A country marked "public": false in config.json is still checked every day, but is not shown yet.
@@ -72,9 +75,17 @@ const fragment = fill(await readFile(path.join(root, 'web', 'index.html'), 'utf8
 
 // The design is written as a fragment (title, styles, then the page). A website needs the full document around it.
 const stylesEnd = fragment.indexOf('</style>') + '</style>'.length;
+const about = 'Changes to legal regulation that affect law firms: what changed, who it applies to and when. Checked against official sources.';
 const publicPage = [
   '<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-  '<meta name="description" content="Changes to legal regulation that affect law firms: what changed, who it applies to and when. Checked against official sources.">',
+  `<meta name="description" content="${about}">`,
+  // Once the tracker has an address: tell search engines which copy is the real one, and give shared links a title and summary.
+  ...(digest.site_url ? [
+    `<link rel="canonical" href="${digest.site_url}">`,
+    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Legl">',
+    '<meta property="og:title" content="Legl regulation tracker">', `<meta property="og:description" content="${about}">`,
+    `<meta property="og:url" content="${digest.site_url}">`, '<meta name="twitter:card" content="summary">',
+  ] : []),
   fragment.slice(0, stylesEnd), '</head>', '<body>', fragment.slice(stylesEnd).trim(), '</body>', '</html>', '',
 ].join('\n');
 
@@ -117,6 +128,6 @@ for (const [code, country] of Object.entries(cfg.countries)) {
   await writeFile(path.join(outDir, `feed-${code}.xml`), buildFeed({ items, country: code, name: country.name, adjective: country.adjective, labels: cfg.applies_to[code], siteUrl: digest.site_url, today }));
 }
 
-await writeFile(path.join(outDir, 'tracker.json'), `${JSON.stringify({ built_at: new Date().toISOString(), ...data }, null, 1)}\n`);
+await writeFile(path.join(outDir, 'tracker.json'), `${JSON.stringify(data, null, 1)}\n`);
 if (args.fragment) await writeFile(path.resolve(args.fragment), fragment);
 console.log(`Built ${path.relative(root, outDir) || '.'}: ${data.records.length} changes across ${Object.keys(data.countries).length} ${Object.keys(data.countries).length === 1 ? 'country' : 'countries'}, plus the data, the email feeds (${Object.entries(feeds).map(([c, n]) => `${c}: ${n}`).join(', ')}) and the admin page.`);
