@@ -713,7 +713,7 @@ footer p + p { margin-top: 6px; }
       if (s.today) return '<div class="stop now"><span class="now-tag">Today<span>' + (+t[2]) + ' ' + MONTHS[+t[1] - 1] + '</span></span></div>';
       var r = s.r;
       return '<div class="stop' + (s.future ? ' future' : '') + (s.latest ? ' latest' : '') + '"><span class="dot"></span>' +
-        '<button type="button" class="kd" data-open="' + r.id + '">' +
+        '<button type="button" class="kd" data-open="' + esc(r.id) + '">' +
         '<span class="kd-when">' + esc(s.future ? startText(r) : fmt(r.dates.in_force)) + '</span>' +
         '<span class="kd-title">' + esc(r.title) + '</span>' +
         '<span class="kd-foot">' + pill(r) + '<span class="reg">' + esc(r.regulator) + '</span>' + GO + '</span></button></div>';
@@ -819,7 +819,7 @@ footer p + p { margin-top: 6px; }
       var y = stageDate(r).slice(0, 4);
       var band = y !== year ? '<div class="yr">' + esc(y) + '</div>' : '';
       year = y;
-      return band + '<button type="button" class="row" data-open="' + r.id + '">' +
+      return band + '<button type="button" class="row" data-open="' + esc(r.id) + '">' +
         '<span class="when">' + dateCol(r) + '</span>' +
         '<span class="what"><span class="meta">' + pill(r) + '<span>' + esc(r.regulator) + (start ? ' · ' + esc(start) : '') + '</span></span>' +
         '<h3>' + esc(r.title) + '</h3><p>' + esc(r.summary) + '</p>' +
@@ -910,7 +910,7 @@ footer p + p { margin-top: 6px; }
           '<div class="tags">' + r.applies_to.map(function (k) { return '<span class="tag' + (k === 'all' ? ' all' : '') + '">' + esc(C.applies_to[k].label) + '</span>'; }).join('') + '</div></div>' +
         timeline +
         '<div class="d-sec"><h4>What changes</h4><ul>' + r.what_changes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-        '<div class="src-row"><span>Takes effect: ' + esc(takesEffect) + ' · Checked ' + fmt(r.last_checked) + '</span>' +
+        '<div class="src-row"><span>Takes effect: ' + esc(takesEffect) + ' · Checked ' + esc(fmt(r.last_checked)) + '</span>' +
           '<a class="btn" href="' + esc(r.source.url) + '" target="_blank" rel="noopener">Read on ' + esc(r.source.name) + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>' +
         '<div class="hook"><p>Getting your firm ready for changes like this? Legl helps law firms onboard clients, run AML checks and take payments in one place.</p><div class="row-end"><a class="btn btn-dark" href="https://www.legl.com" target="_blank" rel="noopener">See how Legl helps</a></div></div>' +
       '</div>';
@@ -1000,16 +1000,33 @@ footer p + p { margin-top: 6px; }
 
   /* A copy of this page on another website keeps itself up to date. It shows the changes it was built with straight away,
      then asks for the latest. If the answer is late, missing or looks wrong, the page keeps what it has. */
+  /* TRACKER-USABLE:START. The test suite runs this against the real data, so the page never refuses its own feed. */
   function usable(d) {
-    return Boolean(d && typeof d.built_at === 'string' && d.countries && Array.isArray(d.records) && d.records.length) &&
-      d.records.every(function (r) {
-        return r && typeof r.id === 'string' && typeof r.title === 'string' && d.countries[r.country] && STAGE[r.stage] &&
-          r.dates && Array.isArray(r.applies_to) && r.source && /^https?:\/\//.test(r.source.url);
-      });
+    var text = function (v) { return typeof v === 'string' && v.length > 0; };
+    var texts = function (v) { return Array.isArray(v) && v.length > 0 && v.every(text); };
+    var day = function (v) { return v == null || /^\d{4}(-\d{2}){0,2}$/.test(v); };
+    if (!d || !text(d.built_at) || !d.countries || typeof d.countries !== 'object' || !texts(Object.keys(d.countries))) return false;
+    if (!Array.isArray(d.records) || !d.records.length) return false;
+    var countries = Object.keys(d.countries).every(function (c) {
+      var C = d.countries[c];
+      return C && text(C.name) && text(C.adj) && typeof C.sources === 'string' && C.applies_to &&
+        Object.keys(C.applies_to).every(function (k) { return C.applies_to[k] && text(C.applies_to[k].label); });
+    });
+    return countries && d.records.every(function (r) {
+      var C = r && d.countries[r.country];
+      return Boolean(C) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.id) && r.status === 'live' && Boolean(STAGE[r.stage]) &&
+        text(r.title) && text(r.summary) && text(r.regulator) && text(r.topic) && text(r.who_it_applies_to) &&
+        texts(r.what_changes) && texts(r.applies_to) && r.applies_to.every(function (k) { return Object.prototype.hasOwnProperty.call(C.applies_to, k); }) &&
+        r.dates && typeof r.dates === 'object' && ['proposed', 'decided', 'in_force', 'published'].every(function (k) { return day(r.dates[k]); }) &&
+        (r.dates.in_force_text == null || typeof r.dates.in_force_text === 'string') && /^\d{4}-\d{2}-\d{2}$/.test(r.last_checked) &&
+        r.source && text(r.source.name) && /^https?:\/\/[^\s"'<>]+$/.test(r.source.url);
+    });
   }
+  /* TRACKER-USABLE:END */
   function useLatest(fresh) {
     if (!usable(fresh) || !(fresh.built_at > DATA.built_at)) return;
-    DATA = fresh;
+    // Only the changes are taken. Where sign-ups go stays as this page was built.
+    DATA = { built_at: fresh.built_at, checked: /^\d{4}-\d{2}-\d{2}$/.test(fresh.checked) ? fresh.checked : DATA.checked, digest: DATA.digest, countries: fresh.countries, records: fresh.records };
     if (!DATA.countries[state.c]) state.c = Object.keys(DATA.countries)[0];
     if (!mine().some(function (r) { return r.topic === state.topic; })) state.topic = 'all';
     var wanted = $('drawer').hidden && linkedChange();
