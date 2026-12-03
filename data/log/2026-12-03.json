@@ -215,5 +215,34 @@
     "cost_usd": 0,
     "stopped_early": null,
     "finished_at": "2026-12-03T11:27:15.774Z"
+  },
+  {
+    "date": "2026-12-03",
+    "since": "2026-10-04",
+    "countries": [
+      "uk"
+    ],
+    "sources": [],
+    "published": [
+      {
+        "id": "uk-homeoffice-failure-to-prevent-fraud",
+        "country": "uk",
+        "title": "Guidance on the corporate offence of failure to prevent fraud",
+        "regulator": "Home Office",
+        "stage": "guidance",
+        "source": "https://www.gov.uk/government/publications/offence-of-failure-to-prevent-fraud-introduced-by-eccta",
+        "summary": "Since 1 September 2025, large organisations can be criminally liable if someone associated with them commits fraud for their benefit and they lacked reasonable fraud prevention procedures."
+      }
+    ],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 0,
+    "cost_usd": 0.21,
+    "stopped_early": null,
+    "finished_at": "2026-12-03T12:06:28.686Z"
   }
 ]

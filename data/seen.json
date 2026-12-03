@@ -3777,6 +3777,13 @@
     "hash": "e25d56fba6ac100f",
     "listed": "2026-03-25"
   },
+  "https://www.gov.uk/government/publications/offence-of-failure-to-prevent-fraud-introduced-by-eccta": {
+    "decision": "new",
+    "record_id": "uk-homeoffice-failure-to-prevent-fraud",
+    "date": "2026-12-03",
+    "source": "admin-request",
+    "hash": "767eafad87f2bc87"
+  },
   "https://www.gov.uk/government/publications/ofsi-general-licence-int20257323088": {
     "decision": "ignored",
     "reason": "This is an older, superseded Legal Services General Licence (INT/2025/7323088); the tracker already covers the current one (INT/2026/11112108), and this page adds nothing new.",
