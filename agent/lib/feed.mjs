@@ -7,7 +7,9 @@ const STAGE = { proposed: 'Proposed', decided: 'Decided', in_force: 'In force', 
 const DAY = 864e5;
 // The stage label's colours in the email: [background, text]. They match the public page.
 const PILL = { proposed: ['#FFF3D6', '#8A5C00'], decided: ['#EFEEFF', '#4F46E5'], in_force: ['#E6F8F4', '#018568'], guidance: ['#EBF9FF', '#00739F'] };
-const FONT = 'font-family:Lato,Tahoma,Arial,sans-serif;';
+// Legl's brand font, then each system's own clean font: most inboxes (Gmail, Outlook) never load a web font.
+const FONT = "font-family:Lato,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;";
+const NAVY = '#091C42', BODY = '#253658', MUTED = '#5E6B85', LINK = '#018568', RULE = '#E3E7EE';
 
 const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -45,11 +47,11 @@ export function buildFeed({ items, country, name, adjective, labels, siteUrl, to
     const [pillBg, pillInk] = PILL[r.stage] ?? PILL.guidance;
     // The whole item as the email shows it. Styles are written on each tag because email programs ignore style sheets.
     const body = [
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:20px 0;border-top:1px solid #E5E7EB;">',
-      `<p style="margin:0 0 10px;${FONT}font-size:13px;line-height:20px;color:#6B7280;"><span style="background-color:${pillBg};color:${pillInk};font-weight:bold;padding:3px 9px;border-radius:10px;">${esc(STAGE[r.stage] ?? r.stage)}</span>&nbsp;&nbsp;${esc(r.regulator)}</p>`,
-      `<p style="margin:0 0 6px;${FONT}font-size:18px;line-height:25px;font-weight:bold;"><a href="${link}" style="color:#1B1B1B;text-decoration:none;">${esc(r.title)}</a></p>`,
-      `<p style="margin:0 0 10px;${FONT}font-size:15px;line-height:23px;color:#3F444B;">${esc(r.summary)}</p>`,
-      `<p style="margin:0;${FONT}font-size:13px;line-height:20px;color:#6B7280;">Applies to <span style="color:#3F444B;">${esc(applies)}</span> &nbsp;&middot;&nbsp; <a href="${link}" style="color:#018568;font-weight:bold;text-decoration:none;">Read more &rarr;</a></p>`,
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:22px 0;border-top:1px solid ${RULE};">`,
+      `<p style="margin:0 0 10px;${FONT}font-size:13px;line-height:20px;color:${MUTED};"><span style="background-color:${pillBg};color:${pillInk};font-weight:bold;padding:3px 10px;border-radius:10px;">${esc(STAGE[r.stage] ?? r.stage)}</span>&nbsp;&nbsp;${esc(r.regulator)}</p>`,
+      `<p style="margin:0 0 6px;${FONT}font-size:18px;line-height:25px;font-weight:bold;"><a href="${link}" style="color:${NAVY};text-decoration:none;">${esc(r.title)}</a></p>`,
+      `<p style="margin:0 0 10px;${FONT}font-size:15px;line-height:23px;color:${BODY};">${esc(r.summary)}</p>`,
+      `<p style="margin:0;${FONT}font-size:13px;line-height:20px;color:${MUTED};">Applies to <span style="color:${BODY};">${esc(applies)}</span> &nbsp;&middot;&nbsp; <a href="${link}" style="color:${LINK};font-weight:bold;text-decoration:none;">Read more &rarr;</a></p>`,
       '</td></tr></table>',
     ].join('');
     return [
