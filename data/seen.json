@@ -55,6 +55,13 @@
     "hash": "b8a26ef7e7675386",
     "listed": "2025-10-31"
   },
+  "http://www.legislation.gov.uk/ssi/2026/357/made": {
+    "decision": "failed",
+    "attempts": 1,
+    "problem": "HTTP 500",
+    "date": "2026-12-03",
+    "source": "legislation-new"
+  },
   "http://www.legislation.gov.uk/ssi/2026/96/made": {
     "decision": "ignored",
     "reason": "This order only starts provisions so that rules can be prepared, plus some changes to oversight bodies and third-sector employment, so it puts no new duty on law firms yet.",
