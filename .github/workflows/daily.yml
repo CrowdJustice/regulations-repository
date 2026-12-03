@@ -115,3 +115,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f since="$SINCE" -f source="$SOURCE"
+
+      # A run that broke before it could report (GitHub down, a failed save) would otherwise go unnoticed.
+      - name: Say so if the check itself failed
+        if: failure() && env.HAS_AI == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "The daily check failed, $(date -u +'%-d %b %Y')" --body "The check did not finish, so the tracker may not be up to date. It will run again tomorrow morning. Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
