@@ -56,11 +56,12 @@
     "listed": "2025-10-31"
   },
   "http://www.legislation.gov.uk/ssi/2026/357/made": {
-    "decision": "failed",
-    "attempts": 1,
-    "problem": "HTTP 500",
-    "date": "2026-12-03",
-    "source": "legislation-new"
+    "decision": "new",
+    "record_id": "uk-scotgov-legal-services-act-commencement",
+    "date": "2026-12-04",
+    "source": "legislation-new",
+    "hash": "de8ca40faa847aae",
+    "listed": "2026-12-03"
   },
   "http://www.legislation.gov.uk/ssi/2026/96/made": {
     "decision": "ignored",
@@ -3724,11 +3725,11 @@
   },
   "https://www.gov.uk/government/publications/list-of-authorised-corporate-service-providers-acsps": {
     "decision": "ignored",
-    "reason": "This is a routine update to Companies House's published list of ACSPs. It adds no new rule, guidance, date or requirement, and the ACSP regime is already covered by uk-ch-identity-verification.",
-    "date": "2026-11-27",
+    "reason": "This is a routine update to Companies House's published list of ACSPs. It adds no new rule, guidance or obligation for law firms.",
+    "date": "2026-12-04",
     "source": "companies-house",
-    "hash": "9a7c3a1fdbccbc37",
-    "listed": "2026-11-26"
+    "hash": "5f328ad250f21c60",
+    "listed": "2026-12-03"
   },
   "https://www.gov.uk/government/publications/make-a-representation-for-not-filing-an-identity-verification-statement": {
     "decision": "ignored",
@@ -4516,6 +4517,14 @@
     "hash": "6f8a44e61acb1fc4",
     "listed": "2026-06-19"
   },
+  "https://www.gov.uk/guidance/companies-house-data-products": {
+    "decision": "ignored",
+    "reason": "The page explains how to get Companies House data products, so it does not change how a law firm must operate.",
+    "date": "2026-12-04",
+    "source": "companies-house",
+    "hash": "839f4ef643683719",
+    "listed": "2026-12-03"
+  },
   "https://www.gov.uk/guidance/companies-house-personal-codes-for-identity-verification": {
     "decision": "ignored",
     "reason": "This page is part of the Companies House identity verification change already tracked as uk-ch-identity-verification, and it adds no new stage, date, scope or requirement.",
@@ -4618,6 +4627,14 @@
     "source": "companies-house",
     "hash": "380515f45f1d1996",
     "listed": "2026-02-01"
+  },
+  "https://www.gov.uk/guidance/register-for-email-reminders-from-companies-house": {
+    "decision": "ignored",
+    "reason": "This is a Companies House page explaining how to sign up for its email reminder service. The 3 December 2026 update was a page review with no changes, so it adds no new rule or requirement for law firms.",
+    "date": "2026-12-04",
+    "source": "companies-house",
+    "hash": "8029ec0417dc1123",
+    "listed": "2026-12-03"
   },
   "https://www.gov.uk/guidance/remove-an-overseas-entity": {
     "decision": "ignored",
