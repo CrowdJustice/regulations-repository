@@ -1,0 +1,37 @@
+{
+  "id": "uk-scotgov-legal-services-act-commencement",
+  "country": "uk",
+  "status": "live",
+  "regulator": "Scottish Government",
+  "title": "Scottish legal services regulation reforms brought into force in stages",
+  "summary": "Parts of the Regulation of Legal Services (Scotland) Act 2025 come into force on 1 January 2027 and 1 July 2027. They cover indemnity insurance, client protection, licensed providers and a new public register.",
+  "what_changes": [
+    "From 1 January 2027, provisions on professional indemnity insurance, the Client Protection Fund and Law Society of Scotland regulation apply.",
+    "From 1 January 2027, new rules apply to distributing client account money after sequestration, a trust deed or a debt arrangement scheme.",
+    "From 1 July 2027, provisions on licensed legal services providers, financial sanctions and offences of pretending to be regulated apply.",
+    "From 1 July 2027, a new register of providers must show disciplinary sanctions for complaints received on or after that date."
+  ],
+  "applies_to": [
+    "all"
+  ],
+  "who_it_applies_to": "Solicitors, incorporated practices and other regulated legal services providers in Scotland. Firms regulated only in England and Wales are not affected.",
+  "topic": "Firm management",
+  "stage": "decided",
+  "dates": {
+    "decided": "2026-12-01",
+    "in_force": "2027-01-01"
+  },
+  "source": {
+    "name": "legislation.gov.uk",
+    "url": "http://www.legislation.gov.uk/ssi/2026/357/made"
+  },
+  "last_checked": "2026-12-04",
+  "history": [
+    {
+      "date": "2026-12-03",
+      "event": "Commencement regulations made on 1 December 2026, starting provisions on 1 January and 1 July 2027.",
+      "url": "http://www.legislation.gov.uk/ssi/2026/357/made"
+    }
+  ],
+  "admin_notes": []
+}
