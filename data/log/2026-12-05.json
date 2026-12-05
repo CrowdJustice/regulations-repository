@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-12-05",
+    "since": "2026-10-06",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 2
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 15,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 7,
+        "relevant": 7,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 5,
+        "relevant": 5,
+        "read": 0
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Information for clients of Courmacs Legal Ltd 04 December 2026 The SRA has imposed interim conditions on the practice of Courmacs Legal Ltd. Money held on behalf of the firm is also subject to undertakings given to the Court.",
+        "url": "https://www.sra.org.uk/news/news/courmacs",
+        "reason": "This is SRA enforcement action against one named firm (interim conditions on Courmacs Legal Ltd), not a rule, proposal or guidance for law firms generally.",
+        "country": "uk",
+        "source": "sra-news"
+      },
+      {
+        "title": "Statement regarding regulatory action involving Courmacs Legal Ltd 04 December 2026 The SRA has taken regulatory action against Courmacs Legal Ltd to safeguard and protect the interests of clients.",
+        "url": "https://www.sra.org.uk/news/news/releases/courmacs-legal",
+        "reason": "This is enforcement action against a named firm (interim conditions on Courmacs Legal Ltd), not a change to rules or guidance for law firms.",
+        "country": "uk",
+        "source": "sra-news"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 80,
+    "cost_usd": 0.24,
+    "stopped_early": null,
+    "finished_at": "2026-12-05T06:28:48.956Z"
+  }
+]

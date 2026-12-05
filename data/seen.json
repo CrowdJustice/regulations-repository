@@ -4924,6 +4924,13 @@
     "source": "sra-news",
     "hash": "3aeeecc70dfe0170"
   },
+  "https://www.sra.org.uk/news/news/courmacs": {
+    "decision": "ignored",
+    "reason": "This is SRA enforcement action against one named firm (interim conditions on Courmacs Legal Ltd), not a rule, proposal or guidance for law firms generally.",
+    "date": "2026-12-05",
+    "source": "sra-news",
+    "hash": "5c992da8c59e6767"
+  },
   "https://www.sra.org.uk/news/news/firm-governance": {
     "decision": "new",
     "record_id": "uk-sra-compliance-role-separation",
@@ -5049,6 +5056,13 @@
     "date": "2026-12-01",
     "source": "sra-news",
     "hash": "f3c920fe1d4605c7"
+  },
+  "https://www.sra.org.uk/news/news/releases/courmacs-legal": {
+    "decision": "ignored",
+    "reason": "This is enforcement action against a named firm (interim conditions on Courmacs Legal Ltd), not a change to rules or guidance for law firms.",
+    "date": "2026-12-05",
+    "source": "sra-news",
+    "hash": "0bba30c21f370033"
   },
   "https://www.sra.org.uk/news/news/releases/data-2026": {
     "decision": "ignored",
