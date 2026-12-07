@@ -1,0 +1,143 @@
+[
+  {
+    "date": "2026-12-07",
+    "since": "2026-10-08",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 15,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 1
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 4
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Exposure draft: Family Law (Child Abduction Convention) Amendment (Grave Risk) Regulations 2027",
+        "url": "https://consultations.ag.gov.au/international-relations/family-law-child-abduction-convention",
+        "reason": "This consultation would change what courts must consider in Hague Convention child abduction cases, which is substantive family law, and it does not change how law firms must operate or comply.",
+        "country": "au",
+        "source": "agd-consultations"
+      },
+      {
+        "title": "Submissions | 11 Nov 2026 Proposed amendments to section 69B of the Banking Act and ministerial rules under the Financial Accountability Regime",
+        "url": "https://www.qls.com.au/news-media-advocacy/proposed-amendments-to-section-69b-of-the-banking-act-and-ministerial-rules-under-the-financial-acco",
+        "reason": "This is a QLS advocacy submission on banking and Financial Accountability Regime proposals, not a regulatory change; it does not affect how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      },
+      {
+        "title": "Submissions | 01 Dec 2026 OAIC Consultation on remaking the Privacy (Tax File Number) Rule 2015",
+        "url": "https://www.qls.com.au/news-media-advocacy/oaic-consultation-on-remaking-the-privacy-(tax-file-number)-rule-2015",
+        "reason": "This is a QLS advocacy submission to the Law Council. It is not a rule, consultation or guidance from a regulator, and the page gives no detail about what the OAIC proposes.",
+        "country": "au",
+        "source": "qls-news"
+      },
+      {
+        "title": "News | 7 Dec 2026 Nominate an outstanding colleague for the 2027 President's Medal",
+        "url": "https://www.qls.com.au/news-media-advocacy/nominate-an-outstanding-colleague-for-the-2027-president-s-medal",
+        "reason": "This is a call for nominations for a professional award, not a change to regulation, guidance or how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      },
+      {
+        "title": "News | 7 Dec 2026 Explore the Symposium 2027 program",
+        "url": "https://www.qls.com.au/news-media-advocacy/explore-the-symposium-2027-program",
+        "reason": "This is an event announcement for a CPD conference, not a change to regulation, rules or guidance affecting law firms.",
+        "country": "au",
+        "source": "qls-news"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 79,
+    "cost_usd": 0.27,
+    "stopped_early": null,
+    "finished_at": "2026-12-07T06:41:14.130Z"
+  }
+]

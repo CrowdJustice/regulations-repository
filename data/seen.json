@@ -663,6 +663,13 @@
     "source": "agd-consultations",
     "hash": "74a167fd5aba3e09"
   },
+  "https://consultations.ag.gov.au/international-relations/family-law-child-abduction-convention": {
+    "decision": "ignored",
+    "reason": "This consultation would change what courts must consider in Hague Convention child abduction cases, which is substantive family law, and it does not change how law firms must operate or comply.",
+    "date": "2026-12-07",
+    "source": "agd-consultations",
+    "hash": "aa9858b67e966886"
+  },
   "https://consultations.ag.gov.au/international-relations/mletr": {
     "decision": "ignored",
     "reason": "This is a closed 2024 consultation on recognising electronic trade documents, with no decision yet; it is trade law reform and does not affect how law firms must operate.",
@@ -4855,6 +4862,13 @@
     "source": "qls-news",
     "hash": "adef125ab107f48c"
   },
+  "https://www.qls.com.au/news-media-advocacy/explore-the-symposium-2027-program": {
+    "decision": "ignored",
+    "reason": "This is an event announcement for a CPD conference, not a change to regulation, rules or guidance affecting law firms.",
+    "date": "2026-12-07",
+    "source": "qls-news",
+    "hash": "e98c0d6ea98817fc"
+  },
   "https://www.qls.com.au/news-media-advocacy/justice-legislation-(strengthening-victim-s-rights)-amendment-bill-2026": {
     "decision": "ignored",
     "reason": "This is a QLS submission to a parliamentary committee on a victims' rights bill. It is advocacy, not a rule change or guidance on how law firms must operate, and the page has no substantive content.",
@@ -4869,12 +4883,33 @@
     "source": "qls-news",
     "hash": "3ba04356a1445254"
   },
+  "https://www.qls.com.au/news-media-advocacy/nominate-an-outstanding-colleague-for-the-2027-president-s-medal": {
+    "decision": "ignored",
+    "reason": "This is a call for nominations for a professional award, not a change to regulation, guidance or how law firms must operate.",
+    "date": "2026-12-07",
+    "source": "qls-news",
+    "hash": "d7eb543f518617f1"
+  },
+  "https://www.qls.com.au/news-media-advocacy/oaic-consultation-on-remaking-the-privacy-(tax-file-number)-rule-2015": {
+    "decision": "ignored",
+    "reason": "This is a QLS advocacy submission to the Law Council. It is not a rule, consultation or guidance from a regulator, and the page gives no detail about what the OAIC proposes.",
+    "date": "2026-12-07",
+    "source": "qls-news",
+    "hash": "9c0e0c72d17003cf"
+  },
   "https://www.qls.com.au/news-media-advocacy/planning-a-practice-change-in-2027-act-now-for-year-end-processing": {
     "decision": "ignored",
     "reason": "This is an administrative processing deadline for QLS membership and practising certificate applications, not a change to rules or guidance on how firms must operate.",
     "date": "2026-11-16",
     "source": "qls-news",
     "hash": "d9e3fa9e63a76f10"
+  },
+  "https://www.qls.com.au/news-media-advocacy/proposed-amendments-to-section-69b-of-the-banking-act-and-ministerial-rules-under-the-financial-acco": {
+    "decision": "ignored",
+    "reason": "This is a QLS advocacy submission on banking and Financial Accountability Regime proposals, not a regulatory change; it does not affect how law firms must operate.",
+    "date": "2026-12-07",
+    "source": "qls-news",
+    "hash": "fdb22662003a42d4"
   },
   "https://www.qls.com.au/news-media-advocacy/qls-welcomes-youth-bail-support-program": {
     "decision": "ignored",
