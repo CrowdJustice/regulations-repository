@@ -1,0 +1,136 @@
+[
+  {
+    "date": "2026-12-08",
+    "since": "2026-10-09",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 1
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 15,
+        "read": 2
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 1
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 0
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "LSB statement on SRA action in relation to Courmacs Legal Ltd",
+        "url": "https://legalservicesboard.org.uk/news/lsb-statement-on-sra-action-in-relation-to-courmacs-legal-ltd",
+        "reason": "This is an LSB statement about SRA enforcement action against one named firm, Courmacs Legal Ltd, and it does not change any rule or guidance for law firms.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Verify your identity for Companies House",
+        "url": "https://www.gov.uk/guidance/verify-your-identity-for-companies-house",
+        "reason": "The tracker already covers identity verification (uk-ch-identity-verification), and this update only changes which ID documents GOV.UK One Login accepts, with no change to stage, dates, scope or requirements.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "How to meet Companies House identity verification standard",
+        "url": "https://www.gov.uk/guidance/how-to-meet-companies-house-identity-verification-standard",
+        "reason": "The identity verification change is already tracked, and this update only notes that GOV.UK One Login no longer supports BRPs, BRCs or Frontier Worker permits, which changes no fact in the record or the ACSP checks.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "The Civil Legal Aid (Remuneration) (Amendment) Regulations 2026",
+        "url": "http://www.legislation.gov.uk/uksi/2026/1280/made",
+        "reason": "These Regulations only raise civil legal aid pay rates for immigration and asylum, housing and debt work, so they work like a fee change and add no new duty on how firms operate, and no tracker category fits legal aid providers.",
+        "country": "uk",
+        "source": "legislation-new"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 81,
+    "cost_usd": 0.53,
+    "stopped_early": null,
+    "finished_at": "2026-12-08T06:31:32.072Z"
+  }
+]

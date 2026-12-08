@@ -510,6 +510,14 @@
     "hash": "c0212259a7c64ea7",
     "listed": "2026-11-26"
   },
+  "http://www.legislation.gov.uk/uksi/2026/1280/made": {
+    "decision": "ignored",
+    "reason": "These Regulations only raise civil legal aid pay rates for immigration and asylum, housing and debt work, so they work like a fee change and add no new duty on how firms operate, and no tracker category fits legal aid providers.",
+    "date": "2026-12-08",
+    "source": "legislation-new",
+    "hash": "56284db538f7031b",
+    "listed": "2026-12-07"
+  },
   "http://www.legislation.gov.uk/uksi/2026/425/made": {
     "decision": "ignored",
     "reason": "The Regulations only require the Information Commissioner to prepare a code of practice on AI and automated decision-making, so they do not change how law firms must operate.",
@@ -1385,6 +1393,14 @@
     "source": "lsb-news",
     "hash": "f27fc1315b198334",
     "listed": "2025-10-13"
+  },
+  "https://legalservicesboard.org.uk/news/lsb-statement-on-sra-action-in-relation-to-courmacs-legal-ltd": {
+    "decision": "ignored",
+    "reason": "This is an LSB statement about SRA enforcement action against one named firm, Courmacs Legal Ltd, and it does not change any rule or guidance for law firms.",
+    "date": "2026-12-08",
+    "source": "lsb-news",
+    "hash": "67da80644ee90af5",
+    "listed": "2026-12-07"
   },
   "https://legalservicesboard.org.uk/news/lsb-statement-on-the-house-of-lords-constitution-committees-report-on-the-rule-of-law": {
     "decision": "ignored",
@@ -4566,11 +4582,11 @@
   },
   "https://www.gov.uk/guidance/how-to-meet-companies-house-identity-verification-standard": {
     "decision": "ignored",
-    "reason": "This guidance is part of the Companies House identity verification change the tracker already holds, and its June 2026 edits only adjust the lists of accepted documents, which changes no stage, date, scope or core requirement in that record.",
-    "date": "2026-11-20",
+    "reason": "The identity verification change is already tracked, and this update only notes that GOV.UK One Login no longer supports BRPs, BRCs or Frontier Worker permits, which changes no fact in the record or the ACSP checks.",
+    "date": "2026-12-08",
     "source": "companies-house",
-    "hash": "f51702e743e0ccd4",
-    "listed": "2026-06-19"
+    "hash": "77a7b1e25413028a",
+    "listed": "2026-12-07"
   },
   "https://www.gov.uk/guidance/how-to-prove-your-identity-for-companies-house-at-the-post-office": {
     "decision": "ignored",
@@ -4724,11 +4740,11 @@
   },
   "https://www.gov.uk/guidance/verify-your-identity-for-companies-house": {
     "decision": "ignored",
-    "reason": "This page is about identity verification, which the tracker already covers, and its 23 November 2026 update only adds details on getting help through webchat, so no stage, date, scope or requirement has changed.",
-    "date": "2026-11-24",
+    "reason": "The tracker already covers identity verification (uk-ch-identity-verification), and this update only changes which ID documents GOV.UK One Login accepts, with no change to stage, dates, scope or requirements.",
+    "date": "2026-12-08",
     "source": "companies-house",
-    "hash": "1992952fb1050c69",
-    "listed": "2026-11-23"
+    "hash": "339e4868749e2f71",
+    "listed": "2026-12-07"
   },
   "https://www.gov.uk/guidance/verifying-your-identity-for-companies-house": {
     "decision": "new",
