@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-12-09",
+    "since": "2026-10-10",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 14,
+        "read": 1
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 18,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 1
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 0
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "How to meet Companies House identity verification standard",
+        "url": "https://www.gov.uk/guidance/how-to-meet-companies-house-identity-verification-standard",
+        "reason": "The item corrects which documents authorised agents can accept under the Companies House identity verification system, already tracked as uk-ch-identity-verification, and changes no stage, date, scope or core requirement.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "The Data Protection Act 2018 (Competent Authorities) Regulations 2026",
+        "url": "http://www.legislation.gov.uk/uksi/2026/1291/made",
+        "reason": "The regulations only add the College of Policing to the list of competent authorities for law enforcement processing under the Data Protection Act 2018, which does not change how law firms must operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 82,
+    "cost_usd": 0.27,
+    "stopped_early": null,
+    "finished_at": "2026-12-09T06:37:21.303Z"
+  }
+]
