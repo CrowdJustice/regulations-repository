@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-12-10",
+    "since": "2026-10-11",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 14,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 18,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 2
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Submissions | 9 Dec 2026 Queensland Law Society proposed model for a Queensland Judicial Commission",
+        "url": "https://www.qls.com.au/news-media-advocacy/queensland-law-society-proposed-model-for-a-queensland-judicial-commission",
+        "reason": "This is a law society advocacy submission proposing a Queensland Judicial Commission, not a regulatory change affecting how law firms must operate, and the page contains no substantive content.",
+        "country": "au",
+        "source": "qls-news"
+      },
+      {
+        "title": "Find out more",
+        "url": "https://www.qls.com.au/news-media-advocacy/service-notice-lexon-and-qls-shop-websites-currently-down",
+        "reason": "This is a service notice about the Lexon and QLS Shop websites being down, not a change to rules, guidance or how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 82,
+    "cost_usd": 0.11,
+    "stopped_early": null,
+    "finished_at": "2026-12-10T06:37:50.433Z"
+  }
+]

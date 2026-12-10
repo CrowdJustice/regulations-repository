@@ -4942,6 +4942,20 @@
     "source": "qls-news",
     "hash": "3c05f3a224083d17"
   },
+  "https://www.qls.com.au/news-media-advocacy/queensland-law-society-proposed-model-for-a-queensland-judicial-commission": {
+    "decision": "ignored",
+    "reason": "This is a law society advocacy submission proposing a Queensland Judicial Commission, not a regulatory change affecting how law firms must operate, and the page contains no substantive content.",
+    "date": "2026-12-10",
+    "source": "qls-news",
+    "hash": "8fdc341480743b7c"
+  },
+  "https://www.qls.com.au/news-media-advocacy/service-notice-lexon-and-qls-shop-websites-currently-down": {
+    "decision": "ignored",
+    "reason": "This is a service notice about the Lexon and QLS Shop websites being down, not a change to rules, guidance or how law firms must operate.",
+    "date": "2026-12-10",
+    "source": "qls-news",
+    "hash": "6b01efca24ef2d86"
+  },
   "https://www.qls.com.au/news-media-advocacy/service-notice-microsoft-365-outage": {
     "decision": "ignored",
     "reason": "This is a QLS notice about a Microsoft 365 outage slowing its own replies, not a change to rules or guidance for law firms.",
