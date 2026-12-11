@@ -1,0 +1,153 @@
+[
+  {
+    "date": "2026-12-11",
+    "since": "2026-10-12",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 3
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 14,
+        "read": 2
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 18,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 0,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 7,
+        "relevant": 7,
+        "read": 1
+      }
+    ],
+    "published": [
+      {
+        "id": "au-qls-microsoft-vulnerability-alert",
+        "country": "au",
+        "title": "Warning on exploited Microsoft server vulnerability affecting law firms",
+        "regulator": "QLS",
+        "stage": "guidance",
+        "source": "https://www.qls.com.au/news-media-advocacy/important-cybersecurity-alert-action-recommended-for-queensland-law-firms",
+        "summary": "QLS warns Queensland firms about a critical, actively exploited vulnerability (CVE-2026-142748) in some Microsoft server systems and web-based applications. It recommends that firms check their systems with their IT providers."
+      }
+    ],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "LSB in talks with Government on regulators’ access to evidence after Carter-Ruck ruling",
+        "url": "https://legalservicesboard.org.uk/news/lsb-in-talks-with-government-on-regulators-access-to-evidence-after-carter-ruck-ruling",
+        "reason": "This is an LSB statement on a court ruling and on the government backing the SLAPPs Bill, and it sets out no new or amended rule, proposal, decision or guidance that firms can act on.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Legal Services Board appoints new OLC Board member",
+        "url": "https://legalservicesboard.org.uk/news/lsb-appoints-new-olc-board-member",
+        "reason": "This item announces an appointment to the Office for Legal Complaints Board, and appointments are not regulatory changes affecting how law firms operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Consumer protection at heart of new legal regulation strategy",
+        "url": "https://legalservicesboard.org.uk/news/consumer-protection-at-heart-of-new-legal-regulation-strategy",
+        "reason": "This is a consultation on the LSB's draft strategy, business plan and budget for 2027 to 2030. It sets the oversight regulator's priorities and does not propose any new or amended rule on how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "List of Authorised Corporate Service Providers (ACSPs)",
+        "url": "https://www.gov.uk/government/publications/list-of-authorised-corporate-service-providers-acsps",
+        "reason": "This is a routine refresh of Companies House's published list of authorised agents (ACSPs). It adds no new rule, guidance, date or requirement for law firms.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Filing your Companies House accounts",
+        "url": "https://www.gov.uk/government/publications/filing-your-companies-house-accounts",
+        "reason": "The latest update only adds an online option for filing revised CIC accounts, a service change that does not alter how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 81,
+    "cost_usd": 0.71,
+    "stopped_early": null,
+    "finished_at": "2026-12-11T06:37:23.205Z"
+  }
+]

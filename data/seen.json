@@ -1060,6 +1060,14 @@
     "hash": "9561d1985b5914e8",
     "listed": "2024-11-15"
   },
+  "https://legalservicesboard.org.uk/news/consumer-protection-at-heart-of-new-legal-regulation-strategy": {
+    "decision": "ignored",
+    "reason": "This is a consultation on the LSB's draft strategy, business plan and budget for 2027 to 2030. It sets the oversight regulator's priorities and does not propose any new or amended rule on how law firms must operate.",
+    "date": "2026-12-11",
+    "source": "lsb-news",
+    "hash": "b7fb78a95c25d6f6",
+    "listed": "2026-12-10"
+  },
   "https://legalservicesboard.org.uk/news/craig-westwood-steps-down-as-lsb-chief-executive": {
     "decision": "ignored",
     "reason": "This is an appointment and resignation announcement about LSB staff, not a regulatory change that affects how law firms must operate.",
@@ -1267,6 +1275,14 @@
     "hash": "613b0d6e337f2887",
     "listed": "2026-06-04"
   },
+  "https://legalservicesboard.org.uk/news/lsb-appoints-new-olc-board-member": {
+    "decision": "ignored",
+    "reason": "This item announces an appointment to the Office for Legal Complaints Board, and appointments are not regulatory changes affecting how law firms operate.",
+    "date": "2026-12-11",
+    "source": "lsb-news",
+    "hash": "51eb4c12aacc7b54",
+    "listed": "2026-12-09"
+  },
   "https://legalservicesboard.org.uk/news/lsb-bolsters-requirements-on-how-lawyers-handle-consumer-complaints": {
     "decision": "ignored",
     "reason": "This 2024 LSB policy tells regulators how to improve first-tier complaints handling; the firm-facing change is already tracked as the SRA's complaints proposals, and this item adds no new fact.",
@@ -1274,6 +1290,14 @@
     "source": "lsb-news",
     "hash": "20242aceb5f6c175",
     "listed": "2024-05-16"
+  },
+  "https://legalservicesboard.org.uk/news/lsb-in-talks-with-government-on-regulators-access-to-evidence-after-carter-ruck-ruling": {
+    "decision": "ignored",
+    "reason": "This is an LSB statement on a court ruling and on the government backing the SLAPPs Bill, and it sets out no new or amended rule, proposal, decision or guidance that firms can act on.",
+    "date": "2026-12-11",
+    "source": "lsb-news",
+    "hash": "b20a3f1508f0792f",
+    "listed": "2026-12-08"
   },
   "https://legalservicesboard.org.uk/news/lsb-intensifies-action-to-improve-sra-performance-and-protect-consumers": {
     "decision": "ignored",
@@ -3479,10 +3503,11 @@
   },
   "https://www.gov.uk/government/publications/filing-your-companies-house-accounts": {
     "decision": "ignored",
-    "reason": "This general Companies House guidance on filing company accounts was updated to drop a paused plan for small companies to file profit and loss accounts; it adds no new obligation and does not change how law firms must operate.",
-    "date": "2026-11-16",
+    "reason": "The latest update only adds an online option for filing revised CIC accounts, a service change that does not alter how law firms must operate.",
+    "date": "2026-12-11",
     "source": "companies-house",
-    "hash": "27d8f1b6ae255e71"
+    "hash": "8daf2e39f8546775",
+    "listed": "2026-12-10"
   },
   "https://www.gov.uk/government/publications/financial-sanctions-enforcement-and-monetary-penalties-guidance": {
     "decision": "ignored",
@@ -3756,11 +3781,11 @@
   },
   "https://www.gov.uk/government/publications/list-of-authorised-corporate-service-providers-acsps": {
     "decision": "ignored",
-    "reason": "This is a routine update to Companies House's published list of ACSPs. It adds no new rule, guidance or obligation for law firms.",
-    "date": "2026-12-04",
+    "reason": "This is a routine refresh of Companies House's published list of authorised agents (ACSPs). It adds no new rule, guidance, date or requirement for law firms.",
+    "date": "2026-12-11",
     "source": "companies-house",
-    "hash": "5f328ad250f21c60",
-    "listed": "2026-12-03"
+    "hash": "4c93a9bd87e82d96",
+    "listed": "2026-12-10"
   },
   "https://www.gov.uk/government/publications/make-a-representation-for-not-filing-an-identity-verification-statement": {
     "decision": "ignored",
@@ -4892,6 +4917,13 @@
     "date": "2026-12-07",
     "source": "qls-news",
     "hash": "e98c0d6ea98817fc"
+  },
+  "https://www.qls.com.au/news-media-advocacy/important-cybersecurity-alert-action-recommended-for-queensland-law-firms": {
+    "decision": "new",
+    "record_id": "au-qls-microsoft-vulnerability-alert",
+    "date": "2026-12-11",
+    "source": "qls-news",
+    "hash": "8068d19528d9f00d"
   },
   "https://www.qls.com.au/news-media-advocacy/justice-legislation-(strengthening-victim-s-rights)-amendment-bill-2026": {
     "decision": "ignored",
