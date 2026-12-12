@@ -526,6 +526,22 @@
     "hash": "385fa2d0dbb19cf1",
     "listed": "2026-12-09"
   },
+  "http://www.legislation.gov.uk/uksi/2026/1318/made": {
+    "decision": "ignored",
+    "reason": "The Order only changes how the Russia sanctions apply in certain British overseas territories and corrects earlier errors, so it does not change how UK law firms must operate.",
+    "date": "2026-12-12",
+    "source": "legislation-new",
+    "hash": "b72c96edcf651b31",
+    "listed": "2026-12-11"
+  },
+  "http://www.legislation.gov.uk/uksi/2026/1321/made": {
+    "decision": "ignored",
+    "reason": "This Order applies UK sanctions changes in British overseas territories only, and its explanatory note says it has no significant impact in the UK, so it does not change how UK law firms must operate.",
+    "date": "2026-12-12",
+    "source": "legislation-new",
+    "hash": "6a80881564a10a7d",
+    "listed": "2026-12-11"
+  },
   "http://www.legislation.gov.uk/uksi/2026/425/made": {
     "decision": "ignored",
     "reason": "The Regulations only require the Information Commissioner to prepare a code of practice on AI and automated decision-making, so they do not change how law firms must operate.",
