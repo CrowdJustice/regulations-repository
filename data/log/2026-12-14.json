@@ -1,0 +1,129 @@
+[
+  {
+    "date": "2026-12-14",
+    "since": "2026-10-15",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 13,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 18,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 2,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 7,
+        "relevant": 7,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 3
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Submissions | 09 Dec 2026 Sunset review of the National Injury Insurance Scheme (Queensland) Regulation 2016",
+        "url": "https://www.qls.com.au/news-media-advocacy/sunset-review-of-the-national-injury-insurance-scheme-(queensland)-regulation-2016",
+        "reason": "This is a QLS advocacy submission to a sunset review of an injury insurance regulation, not a rule change, proposal or guidance on how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      },
+      {
+        "title": "Submissions | 11 Dec 2026 2027-28 Queensland Pre-Budget Submission",
+        "url": "https://www.qls.com.au/news-media-advocacy/2027-28-queensland-pre-budget-submission",
+        "reason": "This is a QLS advocacy submission to the Queensland Treasurer about the state budget. It is not a new rule, a proposal, a decision or guidance that changes how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      },
+      {
+        "title": "Submissions | 14 Dec 2026 Industry Consultation Paper: November 2026 - Revised industry contribution levy model",
+        "url": "https://www.qls.com.au/news-media-advocacy/industry-consultation-paper-november-2026-revised-industry-contribution-levy-model",
+        "reason": "This is a QLS submission to AUSTRAC on a levy model consultation. It is advocacy about a fee or levy and has no content on how firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 83,
+    "cost_usd": 0.17,
+    "stopped_early": null,
+    "finished_at": "2026-12-14T06:47:46.021Z"
+  }
+]

@@ -4920,6 +4920,13 @@
     "source": "lpbwa-news",
     "hash": "8f0669036ea7c32d"
   },
+  "https://www.qls.com.au/news-media-advocacy/2027-28-queensland-pre-budget-submission": {
+    "decision": "ignored",
+    "reason": "This is a QLS advocacy submission to the Queensland Treasurer about the state budget. It is not a new rule, a proposal, a decision or guidance that changes how law firms must operate.",
+    "date": "2026-12-14",
+    "source": "qls-news",
+    "hash": "c7451be93552a1b5"
+  },
   "https://www.qls.com.au/news-media-advocacy/assess-your-aml-ctf-compliance-at-the-aml-health-check-online-workshop": {
     "decision": "ignored",
     "reason": "This is a QLS notice promoting a paid AML/CTF training workshop, an event announcement that adds no new rule, guidance or date affecting how firms must operate.",
@@ -4940,6 +4947,13 @@
     "date": "2026-12-11",
     "source": "qls-news",
     "hash": "8068d19528d9f00d"
+  },
+  "https://www.qls.com.au/news-media-advocacy/industry-consultation-paper-november-2026-revised-industry-contribution-levy-model": {
+    "decision": "ignored",
+    "reason": "This is a QLS submission to AUSTRAC on a levy model consultation. It is advocacy about a fee or levy and has no content on how firms must operate.",
+    "date": "2026-12-14",
+    "source": "qls-news",
+    "hash": "b9d6e3e70a9cdf20"
   },
   "https://www.qls.com.au/news-media-advocacy/justice-legislation-(strengthening-victim-s-rights)-amendment-bill-2026": {
     "decision": "ignored",
@@ -5017,6 +5031,13 @@
     "date": "2026-11-16",
     "source": "qls-news",
     "hash": "45149b7cac681bfb"
+  },
+  "https://www.qls.com.au/news-media-advocacy/sunset-review-of-the-national-injury-insurance-scheme-(queensland)-regulation-2016": {
+    "decision": "ignored",
+    "reason": "This is a QLS advocacy submission to a sunset review of an injury insurance regulation, not a rule change, proposal or guidance on how law firms must operate.",
+    "date": "2026-12-14",
+    "source": "qls-news",
+    "hash": "28dee690aa28b46c"
   },
   "https://www.qls.com.au/news-media-advocacy/symposium-2027-early-bird-dates-updated": {
     "decision": "ignored",
