@@ -63,6 +63,14 @@
     "hash": "de8ca40faa847aae",
     "listed": "2026-12-03"
   },
+  "http://www.legislation.gov.uk/ssi/2026/372/made": {
+    "decision": "updated",
+    "record_id": "uk-scotgov-legal-services-act-commencement",
+    "date": "2026-12-15",
+    "source": "legislation-new",
+    "hash": "7a9451efc02d1608",
+    "listed": "2026-12-14"
+  },
   "http://www.legislation.gov.uk/ssi/2026/96/made": {
     "decision": "ignored",
     "reason": "This order only starts provisions so that rules can be prepared, plus some changes to oversight bodies and third-sector employment, so it puts no new duty on law firms yet.",
