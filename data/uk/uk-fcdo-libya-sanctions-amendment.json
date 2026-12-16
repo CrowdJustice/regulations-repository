@@ -16,7 +16,7 @@
   ],
   "who_it_applies_to": "All UK law firms, as UK persons bound by the Libya sanctions, especially firms that may receive payments linked to Libyan state investment bodies.",
   "topic": "Sanctions",
-  "stage": "decided",
+  "stage": "in_force",
   "dates": {
     "decided": "2026-11-24",
     "in_force": "2026-12-16"
@@ -25,11 +25,16 @@
     "name": "legislation.gov.uk",
     "url": "http://www.legislation.gov.uk/uksi/2026/1236/made"
   },
-  "last_checked": "2026-11-27",
+  "last_checked": "2026-12-16",
   "history": [
     {
       "date": "2026-11-26",
       "event": "Regulations made on 24 November 2026 and in force from 16 December 2026.",
+      "url": "http://www.legislation.gov.uk/uksi/2026/1236/made"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "Came into force.",
       "url": "http://www.legislation.gov.uk/uksi/2026/1236/made"
     }
   ],
