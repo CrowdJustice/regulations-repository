@@ -1,0 +1,35 @@
+{
+  "id": "au-psc-qls-professional-standards-scheme",
+  "country": "au",
+  "status": "live",
+  "regulator": "PSC",
+  "title": "Proposed new QLS professional standards scheme limiting liability",
+  "summary": "The Professional Standards Councils are consulting on a proposed Queensland Law Society Professional Standards Scheme for 2027 to 2032, proposed to start on 1 July 2027. They also ask whether the Class 1 liability limit should rise.",
+  "what_changes": [
+    "The proposed scheme would run from 2027 to 2032 under the Professional Standards Act 2004 (Qld), with a proposed start date of 1 July 2027.",
+    "The Councils ask whether the limit of liability for Class 1 law practices should rise from $1.5 million to $2 million.",
+    "Comments and submissions are due to the Councils by 20 January 2027, by email to pscinfo@psc.gov.au."
+  ],
+  "applies_to": [
+    "qld"
+  ],
+  "who_it_applies_to": "Queensland law practices covered by the Queensland Law Society Professional Standards Scheme, in particular Class 1 practices.",
+  "topic": "Firm management",
+  "stage": "proposed",
+  "dates": {
+    "proposed": "2026-12-16"
+  },
+  "source": {
+    "name": "QLS",
+    "url": "https://www.qls.com.au/news-media-advocacy/public-notification-of-the-proposed-queensland-law-society-professional-standards-scheme-and-an-inv"
+  },
+  "last_checked": "2026-12-16",
+  "history": [
+    {
+      "date": "2026-12-16",
+      "event": "The proposed scheme was publicly notified, with submissions open until 20 January 2027.",
+      "url": "https://www.qls.com.au/news-media-advocacy/public-notification-of-the-proposed-queensland-law-society-professional-standards-scheme-and-an-inv"
+    }
+  ],
+  "admin_notes": []
+}
