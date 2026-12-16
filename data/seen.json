@@ -1787,6 +1787,13 @@
     "source": "vlsbc-news",
     "hash": "65cfb554516d2e47"
   },
+  "https://lsbc.vic.gov.au/news-updates/news/ai-resources-cpd-webinar-recording-now-available": {
+    "decision": "ignored",
+    "reason": "The item announces that a webinar recording is available and adds no new fact to the AI guidance already tracked in au-vlsbc-ai-use-guidance.",
+    "date": "2026-12-16",
+    "source": "vlsbc-news",
+    "hash": "4d4646aeb52bf01d"
+  },
   "https://lsbc.vic.gov.au/news-updates/news/ai-use-victorian-lawyers-surges-benefits-clients-remain-uneven": {
     "decision": "ignored",
     "reason": "This is a research report on how lawyers use AI, with survey statistics; it brings in no new rule, proposal or guidance, and only mentions that further resources are coming at an unstated date.",
@@ -1905,6 +1912,13 @@
     "date": "2026-11-20",
     "source": "vlsbc-news",
     "hash": "2ebbd00ab70abafa"
+  },
+  "https://lsbc.vic.gov.au/news-updates/news/commissioner-update-december-2026": {
+    "decision": "ignored",
+    "reason": "This newsletter only repeats guidance the tracker already holds (claim farming, AI resources) or contains material out of scope (appointments, annual report, office closures, enforcement against a named lawyer, research and webinars).",
+    "date": "2026-12-16",
+    "source": "vlsbc-news",
+    "hash": "125ba56122c0230d"
   },
   "https://lsbc.vic.gov.au/news-updates/news/commissioner-update-july-2022": {
     "decision": "ignored",
@@ -2812,11 +2826,11 @@
   },
   "https://www.gov.uk/government/collections/anti-money-laundering-and-countering-the-financing-of-terrorism-reports": {
     "decision": "ignored",
-    "reason": "This is a collection page of HM Treasury's annual reports on how AML supervisors performed, which is reporting rather than a change to rules or guidance.",
-    "date": "2026-11-20",
+    "reason": "The item adds HM Treasury's annual AML/CTF supervision report for 2025-26 to a collection page; annual reports are not regulatory changes for law firms.",
+    "date": "2026-12-16",
     "source": "hmt-aml",
-    "hash": "19fcb33da0631026",
-    "listed": "2025-12-08"
+    "hash": "250f86edc98a1bc8",
+    "listed": "2026-12-15"
   },
   "https://www.gov.uk/government/collections/anti-money-laundering-supervision-detailed-information": {
     "decision": "ignored",
@@ -3182,6 +3196,14 @@
     "hash": "ea527ab4e0ac138d",
     "listed": "2025-12-08"
   },
+  "https://www.gov.uk/government/publications/anti-money-laundering-and-countering-the-financing-of-terrorism-supervision-report-2025-26": {
+    "decision": "ignored",
+    "reason": "This is HM Treasury's annual report on AML/CTF supervision and enforcement activity, which is statistics and reporting rather than a new rule, proposal or guidance for firms.",
+    "date": "2026-12-16",
+    "source": "hmt-aml",
+    "hash": "59ca1547d05ce4fc",
+    "listed": "2026-12-15"
+  },
   "https://www.gov.uk/government/publications/apply-for-a-registration-of-a-limited-partnership-in-scotland-lp5s--2": {
     "decision": "ignored",
     "reason": "This is a Companies House form page whose only update was a fee change, so it is a fee notice that does not affect how law firms must operate.",
@@ -3543,11 +3565,11 @@
   },
   "https://www.gov.uk/government/publications/financial-sanctions-general-guidance": {
     "decision": "ignored",
-    "reason": "The only new entry is an unexplained amendment to section 6.21, the HM Treasury debt exception, which gives no new fact a law firm needs to act on; the earlier change to the Consolidated List is already tracked.",
-    "date": "2026-11-20",
+    "reason": "The 15 December 2026 update is only a factual drafting edit to paragraph 5.8 of OFSI's general guidance, and the page shows no change to what firms must do.",
+    "date": "2026-12-16",
     "source": "ofsi",
-    "hash": "196f0e470604ba30",
-    "listed": "2026-05-12"
+    "hash": "7cb432b09751e225",
+    "listed": "2026-12-15"
   },
   "https://www.gov.uk/government/publications/financial-sanctions-guidance-for-charities": {
     "decision": "ignored",
@@ -4977,6 +4999,13 @@
     "source": "qls-news",
     "hash": "3ba04356a1445254"
   },
+  "https://www.qls.com.au/news-media-advocacy/new-era-of-choice-for-queensland-property-contracts": {
+    "decision": "ignored",
+    "reason": "This is a news item about more property contract providers entering the Queensland market; it contains no new rule, consultation, decision or guidance that changes how law firms must operate.",
+    "date": "2026-12-16",
+    "source": "qls-news",
+    "hash": "a1491b669723f5db"
+  },
   "https://www.qls.com.au/news-media-advocacy/nominate-an-outstanding-colleague-for-the-2027-president-s-medal": {
     "decision": "ignored",
     "reason": "This is a call for nominations for a professional award, not a change to regulation, guidance or how law firms must operate.",
@@ -5004,6 +5033,20 @@
     "date": "2026-12-07",
     "source": "qls-news",
     "hash": "fdb22662003a42d4"
+  },
+  "https://www.qls.com.au/news-media-advocacy/public-notification-of-the-proposed-queensland-law-society-professional-standards-scheme-and-an-inv": {
+    "decision": "new",
+    "record_id": "au-psc-qls-professional-standards-scheme",
+    "date": "2026-12-16",
+    "source": "qls-news",
+    "hash": "3273811a2a2620e8"
+  },
+  "https://www.qls.com.au/news-media-advocacy/qls-2026-27-holiday-closure": {
+    "decision": "ignored",
+    "reason": "This is an office holiday closure notice, not a regulatory change, and it does not affect how law firms must operate.",
+    "date": "2026-12-16",
+    "source": "qls-news",
+    "hash": "7c671c8d03e90cb3"
   },
   "https://www.qls.com.au/news-media-advocacy/qls-welcomes-youth-bail-support-program": {
     "decision": "ignored",

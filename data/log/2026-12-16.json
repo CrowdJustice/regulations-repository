@@ -1,0 +1,174 @@
+[
+  {
+    "date": "2026-12-16",
+    "since": "2026-10-17",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 3,
+        "read": 2
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 13,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 18,
+        "read": 1
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 0,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 7,
+        "relevant": 7,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 2
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 3
+      }
+    ],
+    "published": [
+      {
+        "id": "au-psc-qls-professional-standards-scheme",
+        "country": "au",
+        "title": "Proposed new QLS professional standards scheme limiting liability",
+        "regulator": "PSC",
+        "stage": "proposed",
+        "source": "https://www.qls.com.au/news-media-advocacy/public-notification-of-the-proposed-queensland-law-society-professional-standards-scheme-and-an-inv",
+        "summary": "The Professional Standards Councils are consulting on a proposed Queensland Law Society Professional Standards Scheme for 2027 to 2032, proposed to start on 1 July 2027. They also ask whether the Class 1 liability limit should rise."
+      }
+    ],
+    "updated": [],
+    "now_in_force": [
+      {
+        "id": "uk-fcdo-libya-sanctions-amendment",
+        "country": "uk",
+        "title": "Libya sanctions amended: new offence of receiving frozen Libyan funds",
+        "date": "2026-12-16"
+      }
+    ],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Anti-money laundering and countering the financing of terrorism reports",
+        "url": "https://www.gov.uk/government/collections/anti-money-laundering-and-countering-the-financing-of-terrorism-reports",
+        "reason": "The item adds HM Treasury's annual AML/CTF supervision report for 2025-26 to a collection page; annual reports are not regulatory changes for law firms.",
+        "country": "uk",
+        "source": "hmt-aml"
+      },
+      {
+        "title": "Anti-money laundering and countering the financing of terrorism: Supervision Report 2025-26",
+        "url": "https://www.gov.uk/government/publications/anti-money-laundering-and-countering-the-financing-of-terrorism-supervision-report-2025-26",
+        "reason": "This is HM Treasury's annual report on AML/CTF supervision and enforcement activity, which is statistics and reporting rather than a new rule, proposal or guidance for firms.",
+        "country": "uk",
+        "source": "hmt-aml"
+      },
+      {
+        "title": "Financial sanctions general guidance",
+        "url": "https://www.gov.uk/government/publications/financial-sanctions-general-guidance",
+        "reason": "The 15 December 2026 update is only a factual drafting edit to paragraph 5.8 of OFSI's general guidance, and the page shows no change to what firms must do.",
+        "country": "uk",
+        "source": "ofsi"
+      },
+      {
+        "title": "Commissioner Update - December 2026",
+        "url": "https://lsbc.vic.gov.au/news-updates/news/commissioner-update-december-2026",
+        "reason": "This newsletter only repeats guidance the tracker already holds (claim farming, AI resources) or contains material out of scope (appointments, annual report, office closures, enforcement against a named lawyer, research and webinars).",
+        "country": "au",
+        "source": "vlsbc-news"
+      },
+      {
+        "title": "AI resources CPD webinar: recording now available",
+        "url": "https://lsbc.vic.gov.au/news-updates/news/ai-resources-cpd-webinar-recording-now-available",
+        "reason": "The item announces that a webinar recording is available and adds no new fact to the AI guidance already tracked in au-vlsbc-ai-use-guidance.",
+        "country": "au",
+        "source": "vlsbc-news"
+      },
+      {
+        "title": "News | 16 Dec 2026 New era of choice for Queensland property contracts",
+        "url": "https://www.qls.com.au/news-media-advocacy/new-era-of-choice-for-queensland-property-contracts",
+        "reason": "This is a news item about more property contract providers entering the Queensland market; it contains no new rule, consultation, decision or guidance that changes how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      },
+      {
+        "title": "News | 16 Dec 2026 QLS 2026-27 Holiday Closure",
+        "url": "https://www.qls.com.au/news-media-advocacy/qls-2026-27-holiday-closure",
+        "reason": "This is an office holiday closure notice, not a regulatory change, and it does not affect how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 79,
+    "cost_usd": 0.71,
+    "stopped_early": null,
+    "finished_at": "2026-12-16T06:28:37.460Z"
+  }
+]
