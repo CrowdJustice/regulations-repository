@@ -1,0 +1,115 @@
+[
+  {
+    "date": "2026-12-17",
+    "since": "2026-10-18",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 13,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 1
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 0,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 7,
+        "relevant": 7,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 0
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Libya sanctions: guidance",
+        "url": "https://www.gov.uk/government/publications/libya-sanctions-guidance",
+        "reason": "The guidance update only reflects SI 2026/1236, which the tracker already holds as in force from 16 December 2026 (uk-fcdo-libya-sanctions-amendment), and adds no new stage, date, scope or requirement.",
+        "country": "uk",
+        "source": "ofsi"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 87,
+    "cost_usd": 0.13,
+    "stopped_early": null,
+    "finished_at": "2026-12-17T06:28:16.248Z"
+  }
+]

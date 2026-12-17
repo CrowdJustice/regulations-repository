@@ -3803,11 +3803,11 @@
   },
   "https://www.gov.uk/government/publications/libya-sanctions-guidance": {
     "decision": "ignored",
-    "reason": "This is an administrative update to existing Libya sanctions guidance: it only clarifies which DBT teams lead on trade sanctions licensing, adds no new requirement and has no specific effect on how law firms operate.",
-    "date": "2026-11-20",
+    "reason": "The guidance update only reflects SI 2026/1236, which the tracker already holds as in force from 16 December 2026 (uk-fcdo-libya-sanctions-amendment), and adds no new stage, date, scope or requirement.",
+    "date": "2026-12-17",
     "source": "ofsi",
-    "hash": "ffd4d92778cbad47",
-    "listed": "2026-05-01"
+    "hash": "34ac75c1253493f8",
+    "listed": "2026-12-16"
   },
   "https://www.gov.uk/government/publications/life-of-a-limited-liability-partnership": {
     "decision": "ignored",
