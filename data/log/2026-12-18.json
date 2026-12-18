@@ -1,0 +1,150 @@
+[
+  {
+    "date": "2026-12-18",
+    "since": "2026-10-19",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 1
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 13,
+        "read": 1
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 1
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 1
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 1
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 1
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "SRA announces further changes to its Board 17 December 2026 The Solicitors Regulation Authority (SRA) has announced further changes to its Board.",
+        "url": "https://www.sra.org.uk/news/news/releases/sra-change-board",
+        "reason": "This is a Board appointments announcement, which does not change how law firms must operate.",
+        "country": "uk",
+        "source": "sra-news"
+      },
+      {
+        "title": "List of Authorised Corporate Service Providers (ACSPs)",
+        "url": "https://www.gov.uk/government/publications/list-of-authorised-corporate-service-providers-acsps",
+        "reason": "This is a routine refresh of Companies House's published list of ACSPs. It is a data update with no new rule, guidance, date or requirement for firms.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "The Sentencing Act 2020 (Prison Sanctions) Regulations 2026",
+        "url": "http://www.legislation.gov.uk/uksi/2026/1364/made",
+        "reason": "These regulations set the prison sanctions that Crown Court judges can impose for contempt when offenders fail to attend sentencing, so they do not affect how law firms operate.",
+        "country": "uk",
+        "source": "legislation-new"
+      },
+      {
+        "title": "Statutory reviews of the Identity Verification Services Act 2023",
+        "url": "https://consultations.ag.gov.au/national-security/statutory-reviews-of-the-ivs-act",
+        "reason": "This statutory review of the IVS Act asks for general feedback and proposes no specific rule change, so it doesn't yet affect how law firms must operate.",
+        "country": "au",
+        "source": "agd-consultations"
+      },
+      {
+        "title": "Applicants for admission as a lawyer February 2027",
+        "url": "https://www.lpbwa.org.au/applicants-for-admission-as-a-lawyer-february-2027",
+        "reason": "This is a notice listing named applicants for admission and inviting objections; it is not a regulatory change affecting how law firms operate.",
+        "country": "au",
+        "source": "lpbwa-news"
+      },
+      {
+        "title": "Submissions | 16 Dec 2026 Criminal Code and Other Legislation Amendment Bill 2026",
+        "url": "https://www.qls.com.au/news-media-advocacy/criminal-code-and-other-legislation-amendment-bill-2026",
+        "reason": "This is a QLS advocacy submission on a criminal law bill, with no content showing a change to how law firms must operate.",
+        "country": "au",
+        "source": "qls-news"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 84,
+    "cost_usd": 0.55,
+    "stopped_early": null,
+    "finished_at": "2026-12-18T06:28:11.104Z"
+  }
+]

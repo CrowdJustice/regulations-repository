@@ -550,6 +550,14 @@
     "hash": "6a80881564a10a7d",
     "listed": "2026-12-11"
   },
+  "http://www.legislation.gov.uk/uksi/2026/1364/made": {
+    "decision": "ignored",
+    "reason": "These regulations set the prison sanctions that Crown Court judges can impose for contempt when offenders fail to attend sentencing, so they do not affect how law firms operate.",
+    "date": "2026-12-18",
+    "source": "legislation-new",
+    "hash": "99c8d22dc2400205",
+    "listed": "2026-12-18"
+  },
   "http://www.legislation.gov.uk/uksi/2026/425/made": {
     "decision": "ignored",
     "reason": "The Regulations only require the Information Commissioner to prepare a code of practice on AI and automated decision-making, so they do not change how law firms must operate.",
@@ -779,6 +787,13 @@
     "date": "2026-11-16",
     "source": "agd-consultations",
     "hash": "2bed982280440764"
+  },
+  "https://consultations.ag.gov.au/national-security/statutory-reviews-of-the-ivs-act": {
+    "decision": "ignored",
+    "reason": "This statutory review of the IVS Act asks for general feedback and proposes no specific rule change, so it doesn't yet affect how law firms must operate.",
+    "date": "2026-12-18",
+    "source": "agd-consultations",
+    "hash": "0869e459a558d678"
   },
   "https://consultations.ag.gov.au/rights-and-protections/cat": {
     "decision": "ignored",
@@ -3827,11 +3842,11 @@
   },
   "https://www.gov.uk/government/publications/list-of-authorised-corporate-service-providers-acsps": {
     "decision": "ignored",
-    "reason": "This is a routine refresh of Companies House's published list of authorised agents (ACSPs). It adds no new rule, guidance, date or requirement for law firms.",
-    "date": "2026-12-11",
+    "reason": "This is a routine refresh of Companies House's published list of ACSPs. It is a data update with no new rule, guidance, date or requirement for firms.",
+    "date": "2026-12-18",
     "source": "companies-house",
-    "hash": "4c93a9bd87e82d96",
-    "listed": "2026-12-10"
+    "hash": "73087e498fec1780",
+    "listed": "2026-12-17"
   },
   "https://www.gov.uk/government/publications/make-a-representation-for-not-filing-an-identity-verification-statement": {
     "decision": "ignored",
@@ -4887,6 +4902,13 @@
     "source": "lpbwa-news",
     "hash": "4cde74f150e31c3f"
   },
+  "https://www.lpbwa.org.au/applicants-for-admission-as-a-lawyer-february-2027": {
+    "decision": "ignored",
+    "reason": "This is a notice listing named applicants for admission and inviting objections; it is not a regulatory change affecting how law firms operate.",
+    "date": "2026-12-18",
+    "source": "lpbwa-news",
+    "hash": "41791c6b07ec9896"
+  },
   "https://www.lpbwa.org.au/board-and-committees-announced-following-inaugural-2026-meeting": {
     "decision": "ignored",
     "reason": "This is an announcement of board appointments and committee membership, which is not a regulatory change affecting how law firms operate.",
@@ -4963,6 +4985,13 @@
     "date": "2026-11-16",
     "source": "qls-news",
     "hash": "adef125ab107f48c"
+  },
+  "https://www.qls.com.au/news-media-advocacy/criminal-code-and-other-legislation-amendment-bill-2026": {
+    "decision": "ignored",
+    "reason": "This is a QLS advocacy submission on a criminal law bill, with no content showing a change to how law firms must operate.",
+    "date": "2026-12-18",
+    "source": "qls-news",
+    "hash": "c02fcbd70bc95e2e"
   },
   "https://www.qls.com.au/news-media-advocacy/explore-the-symposium-2027-program": {
     "decision": "ignored",
@@ -5431,6 +5460,13 @@
     "date": "2026-11-16",
     "source": "sra-news",
     "hash": "f2416c78e29df49d"
+  },
+  "https://www.sra.org.uk/news/news/releases/sra-change-board": {
+    "decision": "ignored",
+    "reason": "This is a Board appointments announcement, which does not change how law firms must operate.",
+    "date": "2026-12-18",
+    "source": "sra-news",
+    "hash": "d18fc3e0de6da84e"
   },
   "https://www.sra.org.uk/news/news/releases/sra-proposes-sqe": {
     "decision": "ignored",
