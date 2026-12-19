@@ -4610,6 +4610,14 @@
     "hash": "a396f093837665b1",
     "listed": "2026-01-29"
   },
+  "https://www.gov.uk/guidance/apply-to-protect-your-details-on-the-companies-house-register": {
+    "decision": "ignored",
+    "reason": "This is a minor update to Companies House guidance on asking for personal details to be protected. It only adds a note that copies other organisations have already made cannot be changed, so it does not change how law firms must operate.",
+    "date": "2026-12-19",
+    "source": "companies-house",
+    "hash": "6b83941bdab0c2c6",
+    "listed": "2026-12-18"
+  },
   "https://www.gov.uk/guidance/apply-to-protect-your-details-on-the-register-of-overseas-entities": {
     "decision": "ignored",
     "reason": "Procedural guidance for individuals seeking protection of their details on the Register of Overseas Entities; it sets no new requirement for law firms and the latest update only added a link.",
@@ -4763,11 +4771,11 @@
   },
   "https://www.gov.uk/guidance/removing-your-home-address-from-the-companies-house-register": {
     "decision": "ignored",
-    "reason": "Companies House how-to guidance on removing personal details from the register, with a small process update; it doesn't change any rule or tell law firms how to operate.",
-    "date": "2026-11-20",
+    "reason": "This is a minor update to process guidance on removing personal details from the Companies House register; it only notes that other organisations may already hold copies, and does not change how law firms must operate.",
+    "date": "2026-12-19",
     "source": "companies-house",
-    "hash": "84fc58ddb22fbb9f",
-    "listed": "2026-02-23"
+    "hash": "5bbd08014f86ce9a",
+    "listed": "2026-12-18"
   },
   "https://www.gov.uk/guidance/searching-the-companies-house-register": {
     "decision": "ignored",

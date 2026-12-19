@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-12-19",
+    "since": "2026-10-20",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 14,
+        "read": 2
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 0
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Removing your personal details from the Companies House register",
+        "url": "https://www.gov.uk/guidance/removing-your-home-address-from-the-companies-house-register",
+        "reason": "This is a minor update to process guidance on removing personal details from the Companies House register; it only notes that other organisations may already hold copies, and does not change how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Apply to protect your details on the Companies House register",
+        "url": "https://www.gov.uk/guidance/apply-to-protect-your-details-on-the-companies-house-register",
+        "reason": "This is a minor update to Companies House guidance on asking for personal details to be protected. It only adds a note that copies other organisations have already made cannot be changed, so it does not change how law firms must operate.",
+        "country": "uk",
+        "source": "companies-house"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 89,
+    "cost_usd": 0.26,
+    "stopped_early": null,
+    "finished_at": "2026-12-19T06:26:21.635Z"
+  }
+]
