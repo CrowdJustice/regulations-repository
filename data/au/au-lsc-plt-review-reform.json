@@ -1,0 +1,37 @@
+{
+  "id": "au-lsc-plt-review-reform",
+  "country": "au",
+  "status": "live",
+  "regulator": "LSC",
+  "title": "Proposed reform of practical legal training and early career supervision",
+  "summary": "The Legal Services Council's Admissions Committee and the Law Admissions Consultative Committee have proposed reforms to practical legal training, including supervision of early career lawyers. The target start is the beginning of 2029.",
+  "what_changes": [
+    "Proposes changes to pre-admission practical legal training (PLT) and to law courses.",
+    "Proposes enhanced education for lawyers after admission.",
+    "Proposes changes to how early career lawyers are supervised.",
+    "Proposes practice area competencies and mapping of practical skills across legal education."
+  ],
+  "applies_to": [
+    "uniform"
+  ],
+  "who_it_applies_to": "Law practices that employ or supervise early career lawyers, and people seeking admission. The review is national.",
+  "topic": "Firm management",
+  "stage": "proposed",
+  "dates": {
+    "proposed": "2026-12-18",
+    "in_force_text": "start of 2029 (target)"
+  },
+  "source": {
+    "name": "Legal Services Council",
+    "url": "https://legalservicescouncil.org.au/highlights/plt-conference-report-and-interim-report.html"
+  },
+  "last_checked": "2026-12-21",
+  "history": [
+    {
+      "date": "2026-12-18",
+      "event": "Interim Report on the National Review of PLT published; feedback open until 19 February 2027.",
+      "url": "https://legalservicescouncil.org.au/highlights/plt-conference-report-and-interim-report.html"
+    }
+  ],
+  "admin_notes": []
+}
