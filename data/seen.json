@@ -1083,6 +1083,14 @@
     "hash": "3ec3662269394eb6",
     "listed": "2026-05-14"
   },
+  "https://legalservicesboard.org.uk/news/chairs-blog-stronger-oversight-in-2026-better-protection-for-consumers-in-2027": {
+    "decision": "ignored",
+    "reason": "This is a chair's blog looking back on the year. It contains no new or amended rule, decision or guidance that changes how law firms must operate.",
+    "date": "2026-12-21",
+    "source": "lsb-news",
+    "hash": "feda3a47db805539",
+    "listed": "2026-12-18"
+  },
   "https://legalservicesboard.org.uk/news/cilex-regulation-limiteds-application-for-stand-alone-litigation-rights": {
     "decision": "ignored",
     "reason": "The LSB approval lets individual legal executives get standalone litigation rights without changing firm obligations, matches no applies_to key and gives no start date, so it is too uncertain to publish.",
@@ -1732,6 +1740,13 @@
     "source": "lsc-news",
     "hash": "334eafe3ce545350"
   },
+  "https://legalservicescouncil.org.au/highlights/consultation-on-the-legal-profession-uniform-general-amendment--.html": {
+    "decision": "ignored",
+    "reason": "The draft rule only concerns which related entities in-house (corporate) legal practitioners at non-company employers may advise, so it does not affect how law firms must operate.",
+    "date": "2026-12-21",
+    "source": "lsc-news",
+    "hash": "bd397204bfe7c192"
+  },
   "https://legalservicescouncil.org.au/highlights/consumer-remedies-under-the-uniform-law.html": {
     "decision": "ignored",
     "reason": "This is a summary of research the Legal Services Council commissioned on consumer remedies under the Uniform Law, and it sets no new rule, proposal, decision or guidance on how firms must operate.",
@@ -1752,6 +1767,13 @@
     "date": "2026-11-16",
     "source": "lsc-news",
     "hash": "bcc3dc47a1f2412e"
+  },
+  "https://legalservicescouncil.org.au/highlights/plt-conference-report-and-interim-report.html": {
+    "decision": "new",
+    "record_id": "au-lsc-plt-review-reform",
+    "date": "2026-12-21",
+    "source": "lsc-news",
+    "hash": "2ca79962d9af9ba6"
   },
   "https://legalservicescouncil.org.au/highlights/uniform-law-conference-2026.html": {
     "decision": "ignored",
@@ -2263,6 +2285,13 @@
     "date": "2026-11-20",
     "source": "vlsbc-news",
     "hash": "e324d7275c25d5c7"
+  },
+  "https://lsbc.vic.gov.au/news-updates/news/lawyer-faces-strike-recommendation": {
+    "decision": "ignored",
+    "reason": "This is enforcement against a named individual lawyer, not a change to rules or guidance for law firms.",
+    "date": "2026-12-21",
+    "source": "vlsbc-news",
+    "hash": "367e95252a11818a"
   },
   "https://lsbc.vic.gov.au/news-updates/news/legal-costs-and-protecting-consumer-rights": {
     "decision": "ignored",
@@ -4979,6 +5008,13 @@
     "date": "2026-11-16",
     "source": "lpbwa-news",
     "hash": "8f0669036ea7c32d"
+  },
+  "https://www.lpbwa.org.au/website-offline-during-office-closure-period": {
+    "decision": "ignored",
+    "reason": "This is an operational notice that the Board's website will be offline over the holiday closure; it does not change how law firms must operate.",
+    "date": "2026-12-21",
+    "source": "lpbwa-news",
+    "hash": "bef746d4e2cebd2e"
   },
   "https://www.qls.com.au/news-media-advocacy/2027-28-queensland-pre-budget-submission": {
     "decision": "ignored",

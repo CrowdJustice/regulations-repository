@@ -1,0 +1,146 @@
+[
+  {
+    "date": "2026-12-21",
+    "since": "2026-10-22",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 1
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 14,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 2
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 1
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 1
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 0
+      }
+    ],
+    "published": [
+      {
+        "id": "au-lsc-plt-review-reform",
+        "country": "au",
+        "title": "Proposed reform of practical legal training and early career supervision",
+        "regulator": "LSC",
+        "stage": "proposed",
+        "source": "https://legalservicescouncil.org.au/highlights/plt-conference-report-and-interim-report.html",
+        "summary": "The Legal Services Council's Admissions Committee and the Law Admissions Consultative Committee have proposed reforms to practical legal training, including supervision of early career lawyers. The target start is the beginning of 2029."
+      }
+    ],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Chair’s blog: stronger oversight in 2026, better protection for consumers in 2027",
+        "url": "https://legalservicesboard.org.uk/news/chairs-blog-stronger-oversight-in-2026-better-protection-for-consumers-in-2027",
+        "reason": "This is a chair's blog looking back on the year. It contains no new or amended rule, decision or guidance that changes how law firms must operate.",
+        "country": "uk",
+        "source": "lsb-news"
+      },
+      {
+        "title": "Consultation on the Legal Profession Uniform General Amendment (Related Entities) Rule 2026",
+        "url": "https://legalservicescouncil.org.au/highlights/consultation-on-the-legal-profession-uniform-general-amendment--.html",
+        "reason": "The draft rule only concerns which related entities in-house (corporate) legal practitioners at non-company employers may advise, so it does not affect how law firms must operate.",
+        "country": "au",
+        "source": "lsc-news"
+      },
+      {
+        "title": "Lawyer faces strike-off recommendation",
+        "url": "https://lsbc.vic.gov.au/news-updates/news/lawyer-faces-strike-recommendation",
+        "reason": "This is enforcement against a named individual lawyer, not a change to rules or guidance for law firms.",
+        "country": "au",
+        "source": "vlsbc-news"
+      },
+      {
+        "title": "Website offline during office closure period",
+        "url": "https://www.lpbwa.org.au/website-offline-during-office-closure-period",
+        "reason": "This is an operational notice that the Board's website will be offline over the holiday closure; it does not change how law firms must operate.",
+        "country": "au",
+        "source": "lpbwa-news"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 87,
+    "cost_usd": 0.45,
+    "stopped_early": null,
+    "finished_at": "2026-12-21T06:37:03.062Z"
+  }
+]
