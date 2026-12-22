@@ -5554,6 +5554,13 @@
     "source": "sra-news",
     "hash": "7447c5a99e661882"
   },
+  "https://www.sra.org.uk/news/news/sra-writes-risks-hvcc": {
+    "decision": "new",
+    "record_id": "uk-sra-hvcc-risks-letter",
+    "date": "2026-12-22",
+    "source": "sra-news",
+    "hash": "b727afe1cdd9219c"
+  },
   "https://www.sra.org.uk/sra/consultations/consultation-listing/business-plan-budget-2025-26/?s=c": {
     "decision": "ignored",
     "reason": "This is a closed consultation on the SRA's business plan, budget and practising fees for 2025-26, which is a fee and planning item rather than a change to how law firms must operate.",

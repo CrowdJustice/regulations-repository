@@ -1,0 +1,117 @@
+[
+  {
+    "date": "2026-12-22",
+    "since": "2026-10-23",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 1
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 14,
+        "read": 0
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 0
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 1,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 8,
+        "relevant": 8,
+        "read": 0
+      },
+      {
+        "id": "lsc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 0
+      }
+    ],
+    "published": [
+      {
+        "id": "uk-sra-hvcc-risks-letter",
+        "country": "uk",
+        "title": "SRA letter on consumer protection risks in high-volume consumer claims",
+        "regulator": "SRA",
+        "stage": "guidance",
+        "source": "https://www.sra.org.uk/news/news/sra-writes-risks-hvcc",
+        "summary": "The SRA has written to 460 firms doing high-volume consumer claims work. It says parts of the market pose a serious risk to consumer protection and requires firms to review their governance, systems and controls."
+      }
+    ],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [],
+    "due_check": [],
+    "source_problems": [],
+    "already_seen": 91,
+    "cost_usd": 0.2,
+    "stopped_early": null,
+    "finished_at": "2026-12-22T06:29:17.952Z"
+  }
+]
