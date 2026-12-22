@@ -1,0 +1,36 @@
+{
+  "id": "uk-sra-hvcc-risks-letter",
+  "country": "uk",
+  "status": "live",
+  "regulator": "SRA",
+  "title": "SRA letter on consumer protection risks in high-volume consumer claims",
+  "summary": "The SRA has written to 460 firms doing high-volume consumer claims work. It says parts of the market pose a serious risk to consumer protection and requires firms to review their governance, systems and controls.",
+  "what_changes": [
+    "Risks the SRA names include financial resilience, governance and oversight, and consumer interests.",
+    "It also names third-party litigation funding and the use of third-party managed accounts.",
+    "The SRA says firms must review their governance, systems and controls, and act promptly where they find weaknesses.",
+    "Senior managers and compliance officers must maintain effective oversight, according to the SRA."
+  ],
+  "applies_to": [
+    "claims"
+  ],
+  "who_it_applies_to": "SRA-regulated firms doing high-volume consumer claims work, including motor finance claims.",
+  "topic": "Consumer claims",
+  "stage": "guidance",
+  "dates": {
+    "published": "2026-12-21"
+  },
+  "source": {
+    "name": "SRA",
+    "url": "https://www.sra.org.uk/news/news/sra-writes-risks-hvcc"
+  },
+  "last_checked": "2026-12-22",
+  "history": [
+    {
+      "date": "2026-12-21",
+      "event": "SRA wrote to 460 firms doing high-volume consumer claims work about serious consumer protection risks.",
+      "url": "https://www.sra.org.uk/news/news/sra-writes-risks-hvcc"
+    }
+  ],
+  "admin_notes": []
+}
