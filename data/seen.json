@@ -3735,6 +3735,14 @@
     "hash": "93a792842db671a1",
     "listed": "2026-03-25"
   },
+  "https://www.gov.uk/government/publications/global-human-rights-and-ihl-sanctions-guidance": {
+    "decision": "ignored",
+    "reason": "This is statutory guidance on the Global Human Rights and IHL sanctions regime, which is already tracked as in force, and its summary adds no new fact about stage, dates, scope or requirements.",
+    "date": "2026-12-24",
+    "source": "ofsi",
+    "hash": "6534325f5fcd3437",
+    "listed": "2026-12-23"
+  },
   "https://www.gov.uk/government/publications/global-human-rights-sanctions-guidance": {
     "decision": "ignored",
     "reason": "The 25 March 2026 update only adds a short overview to guidance on the 2020 Global Human Rights sanctions regime, and changes nothing about what firms must do.",
@@ -4164,11 +4172,11 @@
   },
   "https://www.gov.uk/government/publications/register-of-people-with-significant-control": {
     "decision": "ignored",
-    "reason": "This is general guidance explaining existing PSC register duties, with no new rule, date or requirement, and PSC identity verification is already covered by uk-ch-identity-verification.",
-    "date": "2026-11-20",
+    "reason": "The only change on 23 December 2026 was a small edit to show the department's new name. The PSC requirements themselves did not change.",
+    "date": "2026-12-24",
     "source": "companies-house",
-    "hash": "c69314e23db9154b",
-    "listed": "2025-11-19"
+    "hash": "c59069d63c317f47",
+    "listed": "2026-12-23"
   },
   "https://www.gov.uk/government/publications/register-particulars-of-a-charge-created-by-a-limited-liability-partnership-ll-mr01": {
     "decision": "ignored",

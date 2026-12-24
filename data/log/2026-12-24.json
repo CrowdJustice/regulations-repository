@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-12-24",
+    "since": "2026-10-25",
+    "countries": [
+      "uk",
+      "au"
+    ],
+    "sources": [
+      {
+        "id": "sra-news",
+        "country": "uk",
+        "listed": 11,
+        "relevant": 11,
+        "read": 0
+      },
+      {
+        "id": "sra-consultations",
+        "country": "uk",
+        "listed": 3,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "lsb-news",
+        "country": "uk",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "hmt-aml",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 3,
+        "read": 0
+      },
+      {
+        "id": "companies-house",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 14,
+        "read": 1
+      },
+      {
+        "id": "ofsi",
+        "country": "uk",
+        "listed": 40,
+        "relevant": 19,
+        "read": 1
+      },
+      {
+        "id": "legislation-new",
+        "country": "uk",
+        "listed": 20,
+        "relevant": 0,
+        "read": 0
+      },
+      {
+        "id": "agd-consultations",
+        "country": "au",
+        "listed": 7,
+        "relevant": 7,
+        "read": 0
+      },
+      {
+        "id": "vlsbc-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "lpbwa-news",
+        "country": "au",
+        "listed": 10,
+        "relevant": 10,
+        "read": 0
+      },
+      {
+        "id": "qls-news",
+        "country": "au",
+        "listed": 6,
+        "relevant": 6,
+        "read": 0
+      }
+    ],
+    "published": [],
+    "updated": [],
+    "now_in_force": [],
+    "held": [],
+    "ignored": [
+      {
+        "title": "Register of people with significant control",
+        "url": "https://www.gov.uk/government/publications/register-of-people-with-significant-control",
+        "reason": "The only change on 23 December 2026 was a small edit to show the department's new name. The PSC requirements themselves did not change.",
+        "country": "uk",
+        "source": "companies-house"
+      },
+      {
+        "title": "Global human rights and IHL sanctions: guidance",
+        "url": "https://www.gov.uk/government/publications/global-human-rights-and-ihl-sanctions-guidance",
+        "reason": "This is statutory guidance on the Global Human Rights and IHL sanctions regime, which is already tracked as in force, and its summary adds no new fact about stage, dates, scope or requirements.",
+        "country": "uk",
+        "source": "ofsi"
+      }
+    ],
+    "due_check": [],
+    "source_problems": [
+      {
+        "source": "lsc-news",
+        "country": "au",
+        "url": "https://legalservicescouncil.org.au/highlights.html",
+        "problem": "HTTP 403"
+      }
+    ],
+    "already_seen": 79,
+    "cost_usd": 0.24,
+    "stopped_early": null,
+    "finished_at": "2026-12-24T06:29:13.959Z"
+  }
+]
