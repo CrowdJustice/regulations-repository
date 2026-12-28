@@ -56,12 +56,11 @@
     "listed": "2025-10-31"
   },
   "http://www.legislation.gov.uk/ssi/2026/357/made": {
-    "decision": "new",
-    "record_id": "uk-scotgov-legal-services-act-commencement",
-    "date": "2026-12-04",
-    "source": "legislation-new",
-    "hash": "de8ca40faa847aae",
-    "listed": "2026-12-03"
+    "decision": "ignored",
+    "reason": "This is the original as-made text of regulations already tracked; it adds no new fact, and its 1 January date for publication of decisions was later moved to 1 July 2027.",
+    "date": "2026-12-28",
+    "source": "recheck uk-scotgov-legal-services-act-commencement",
+    "hash": "2638b80ac6fd085c"
   },
   "http://www.legislation.gov.uk/ssi/2026/372/made": {
     "decision": "updated",
