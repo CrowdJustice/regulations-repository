@@ -4251,10 +4251,11 @@
   },
   "https://www.gov.uk/government/publications/russian-oil-services-ban": {
     "decision": "ignored",
-    "reason": "The 1 October 2026 change only updates publication notices and the exempt-projects general licence for the maritime oil industry. The page gives no detail of what changed, and the change does not affect how law firms must operate.",
-    "date": "2026-11-16",
+    "reason": "The only new fact is an extension of OFSI General Licence INT/2022/2470156 for exempt oil projects, a maritime and oil-sector licence that does not change how law firms must operate.",
+    "date": "2026-12-30",
     "source": "ofsi",
-    "hash": "75bf1cd5f8e0c3d4"
+    "hash": "c5b59ffa15730ea9",
+    "listed": "2026-12-29"
   },
   "https://www.gov.uk/government/publications/sanctions-compliance-in-the-legal-services-sector-threat-assessment": {
     "decision": "ignored",
